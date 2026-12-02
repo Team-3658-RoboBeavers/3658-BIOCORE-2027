@@ -1,8 +1,61 @@
 # Software Compatibility Snapshot
 
-Checked November 17, 2026 against the official Systemcore testing matrix and release notes.
+Last checked December 2, 2026 against the official Systemcore testing matrix, release pages, and
+FIRST blog. The original November 17 review is kept below for history.
 
-## Pinned set
+## December 2, 2026 review
+
+**Result: no WPILib, Phoenix, or Choreo upgrade is available or needed.** PhotonLib is the only
+pin that is no longer the latest compatible build.
+
+| Component | Repo pin | Latest found Dec 2 | Action |
+| --- | --- | --- | --- |
+| WPILib / GradleRIO | 2027.0.0-alpha-8 | alpha-8 (Oct 30) is still the newest release | None |
+| Phoenix 6 | 26.70.0-alpha-2 | Matrix still lists 26.70.0-alpha-2 for Alpha 7/8 | None |
+| ChoreoLib | 2027.0.0-alpha-3 | alpha-3 is still the newest | None |
+| PhotonLib | dev-…-89-g4b8d9b50 | Matrix says "latest dev release", now `dev-v2027.0.0-alpha-2-90-g36248706` | Update on the day the Orange Pis are flashed (see [PhotonVision Setup](PhotonVision-Setup.md) Step 1) |
+| Systemcore OS | Image 14 or later | Image 18 (alpha18 / beta18, Oct 28); production units will have their own images | Flash the latest image for the unit's hardware revision on arrival |
+| 2027 Driver Station | Alpha 7 or later | alpha-8 (Sep 14) | Install alpha-8 on driver laptops |
+| AdvantageScope | Bundled with the WPILib installer | SystemcoreTesting now recommends the **2027 beta** (v27.0.0-beta-X) | Install the beta for viewing telemetry |
+
+Programming laptops should run the **WPILib 2027 Alpha 8 installer**. A laptop with only the Alpha 7
+install still builds this project, because Gradle downloads Alpha 8, but its VS Code and tools are
+older.
+
+### New information since November 17
+
+- **Kickoff is January 9, 2027.** The BIOCORE Game Manual comes with Kickoff. No 2027 field or
+  AprilTag layout has been published yet.
+- **Systemcore shipping (FIRST, Dec 2):** secured teams can buy 4 GB units starting December 3, and
+  shipping is expected in late December. All units ship with power input cables.
+- **Systemcore power (SystemcoreTesting):** Systemcore expects battery voltage directly. Do **not**
+  power it from a regulator (for example a VRM).
+- **Known hardware issues** (USB 3 instability, eMMC stuck, lockups) are listed for alpha/beta/test
+  units, **not production units**.
+- **Wi-Fi:** from image 17, the Systemcore access point is `SYSTEMCORE-[RANDOM]`, with the password
+  shown on the unit's display.
+- **Rule previews (Aug 31 and Oct 22):** at most 18 motors per robot; CANivore is allowed for extra
+  buses in 2027 only (removed for 2028); Systemcore can't power servos or trigger relays, so use a
+  listed servo power device; the Robot Radio V2 (VH-109, 5 GHz, PoE) is new and V1/V1.5 stay legal.
+  Confirm everything against the Game Manual at Kickoff.
+- **WPILib 2027 changes that this project already handles:** NetworkTables 3, SmartDashboard, and
+  Shuffleboard are removed (we use NT4, Tunables, and the new `Telemetry` API). An `OpModeRobot`
+  framework exists alongside `TimedRobot`; this project stays on `TimedRobot` until Kickoff-era
+  docs say otherwise. Windows 10 is no longer supported.
+
+### December 2 references
+
+- [FIRST: Systemcore shipping details (Dec 2, 2026)](https://www.firstinspires.org/community-blog/2026-systemcore-shipping-details)
+- [FIRST: 2027 Kit of Parts reminders (Kickoff date)](https://www.firstinspires.org/community-blog/2026-kit-of-parts-reminder-for-2027)
+- [FIRST: 2027 robot rule preview, part 2](https://www.firstinspires.org/community-blog/2026-event-robot-rule-preview-for-2027-season-part-2)
+- [WPILib: New for 2027](https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html)
+- [Systemcore OS releases](https://github.com/LimelightVision/systemcore-os-public/releases)
+- [2027 FIRST Driver Station releases](https://github.com/wpilibsuite/FirstDriverStation-Public/releases)
+- [AdvantageScope 2027 (SystemcoreTesting)](https://github.com/wpilibsuite/SystemcoreTesting/blob/main/AdvantageScope.md)
+
+## November 17, 2026 snapshot (history)
+
+### Pinned set
 
 | Component | Repository version | Requirement |
 | --- | --- | --- |
@@ -24,7 +77,7 @@ in-place compatible upgrade of Alpha 7. The WPILib projectYear value likewise id
 generation; build.gradle pins the actual Alpha 8 dependency version. An Alpha 8 desktop build does
 not install or upgrade the IDE, robot image, Driver Station, or firmware.
 
-## Current findings
+### Findings (November 17)
 
 - FIRST's November 17 update supersedes the September sales announcement: Systemcore ordering now
   opens December 3, 2026, with shipping later in December. The 2 GB model is delayed to 2027.
@@ -44,7 +97,7 @@ not install or upgrade the IDE, robot image, Driver Station, or firmware.
 - All of this remains prerelease software. The existing real-hardware startup guard and
   pose-fusion guard remain false pending commissioning.
 
-## Primary references
+### Primary references (November 17)
 
 - [FIRST November 17 Systemcore update](https://www.firstinspires.org/community-blog/2026-systemcore-on-sale-date-update)
 - [FIRST Systemcore pricing and kit inclusion](https://community.firstinspires.org/2026-systemcore-pricing-and-availability)

@@ -29,7 +29,7 @@ workflow. Its initial server must initialize the required devices without comman
 Retain its source/commit; do not bypass the main startup guard just to discover devices.
 
 The repository has no dedicated bench speed governor, robot-centric driver binding, hardware
-test command suite, or live camera-health dashboard. Required diagnostic instrumentation and
+test command suite. (Camera health is published to `/Telemetry/Vision/`; see README.) Required diagnostic instrumentation and
 bench caps need a separate reviewed commissioning change. Mark unavailable tests BLOCKED.
 
 ## Step 0 — Freeze software, tools, and limits
@@ -38,8 +38,9 @@ bench caps need a separate reviewed commissioning change. Mark unavailable tests
 2. Collect meter, tape/calipers, angle reference, wheel marks, supports, a flat camera-calibration
    board, known-size/tag-family AprilTag target, and compatible programming/Tuner tools.
 3. Record actual versions using [Software Compatibility](Software-Compatibility.md):
-   WPILib/GradleRIO 2027 Alpha 8, Java 25, Systemcore image 14 or later for its hardware revision,
-   FIRST Driver Station Alpha 7 or later, Phoenix API 26.70.0-alpha-2 and firmware 26.70.x.
+   WPILib/GradleRIO 2027 Alpha 8, Java 25, Systemcore image 14 or later for its hardware revision
+   (latest image recorded in the Software Compatibility review), FIRST Driver Station Alpha 7 or
+   later, Phoenix API 26.70.0-alpha-2 and firmware 26.70.x.
    Record Tuner X Preview and feature licenses. Both Orange Pis must match the pinned PhotonLib
    development build. Recheck the official matrix before upgrading.
 4. Run the normal build/tests and record its CI link. Identify the Tuner plots, Driver Station
@@ -266,9 +267,10 @@ Keep motors disabled; use [PhotonVision Setup](PhotonVision-Setup.md) alongside 
    verify calibration/name persistence and stream recovery.
 7. Disconnect/reconnect each camera, then each entire processor, while disabled.
    Unaffected clients must keep working and robot polling must not stall.
-8. Observe getCameraStatuses() through a reviewed logger/debugger; it is not currently published
-   to a dashboard. The one-second stale threshold measures time since last unread frame receipt,
-   not pose validity. Record actual stale/recovery times including loop/network delay.
+8. Watch `/Telemetry/Vision/<camera>/receivingFrames`, `frameAgeSeconds`, and `camerasReceiving`
+   in AdvantageScope or Elastic. The one-second stale threshold measures time since last unread
+   frame receipt, not pose validity. Use `frameAgeSeconds` to record actual stale/recovery times,
+   including loop/network delay.
 
 **PASS:** four unique mappings, accepted independent calibrations/transforms, acceptable simultaneous
 FPS/latency, and isolated disconnect/recovery. **FAIL/BLOCKED:** mismatched software, duplicate

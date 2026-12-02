@@ -157,7 +157,9 @@ real-robot code currently stops at startup until the drivetrain is commissioned.
    .\gradlew.bat simulateJava
    ```
 
-4. Open AdvantageScope, OutlineViewer, or another NetworkTables viewer pointed at `localhost`.
+4. Open AdvantageScope (2027 beta), or another NetworkTables viewer, pointed at `localhost`.
+   Under `/Telemetry/Vision/`, the robot code's own view should show `camerasReceiving` = 4 and
+   each camera's `receivingFrames` = `true`. Use `frameAgeSeconds` to time recoveries in step 6.
    Under `/photonvision/`, you should see all four camera names updating, plus
    `/photonvision/.timesync/` entries for each Pi.
 5. Hold an AprilTag in front of each camera in turn. Confirm targets appear for **that** camera's
@@ -203,7 +205,8 @@ Enter those values in `Constants.Vision`. All four transforms are currently zero
 - single-camera and multi-camera tests agree with known field measurements;
 - disconnecting any camera does not disturb odometry or robot control.
 
-The initial `VisionSubsystem` only verifies that frames arrive under all four configured names. Pose
+The initial `VisionSubsystem` only verifies that frames arrive under all four configured names, and
+publishes that health under `/Telemetry/Vision/`. Pose
 estimation and drivetrain fusion are deliberately unfinished.
 
 ## Record sheet
