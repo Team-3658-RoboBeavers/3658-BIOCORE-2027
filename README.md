@@ -19,7 +19,8 @@ Completed work includes:
 - Brake priority above heading reset, so pressing left bumper cannot release a held A brake.
 - Explicit neutral output to all drive and steer motors when a drivetrain request exits and
   whenever the idle default runs. Phoenix's Idle request alone leaves module state unchanged.
-- Four PhotonVision camera clients on two Orange Pi 5 processors, with frame-receipt health checks.
+- Four PhotonVision camera clients on two Orange Pi 5 processors, with frame-receipt health checks
+  published to `/Telemetry/Vision/` through the WPILib 2027 `Telemetry` API.
 - The official CameraServer dependency, supplying cscore and OpenCV native libraries required
   for PhotonLib startup on desktop and Systemcore.
 - Choreo Alpha 3 trajectory loading, a native Commands v3 follower, routine selection, explicit
@@ -134,6 +135,17 @@ Both processors use Ethernet. Install the same PhotonVision development build as
 PhotonLib on both processors. The robot drains unread camera results once per input update
 and reports whether frames have arrived within the last second.
 
+Camera health telemetry, viewable in AdvantageScope or Elastic:
+
+| Path under `/Telemetry/Vision/` | Meaning |
+| --- | --- |
+| `<camera>/receivingFrames` | `true` if a frame arrived within the last 1.0 s |
+| `<camera>/frameAgeSeconds` | Seconds since the last frame; `-1` means no frame since startup |
+| `<camera>/processor` | `Orange Pi A` or `Orange Pi B` |
+| `camerasReceiving` | How many of the four cameras are currently receiving (0–4) |
+
+`<camera>` is the PhotonVision name, for example `3658-front`. Frame receipt is not pose validity.
+
 Camera transforms are placeholders. No poses are fused, no official 2027 AprilTag field layout
 is installed, and Constants.Vision.POSE_FUSION_VERIFIED remains false. Follow
 [PhotonVision Setup](docs/PhotonVision-Setup.md) before implementing pose fusion.
@@ -147,11 +159,11 @@ is installed, and Constants.Vision.POSE_FUSION_VERIFIED remains false. Follow
 | ChoreoLib / Choreo GUI | 2027.0.0-alpha-3 |
 | Java | 25 |
 | Gradle wrapper | 9.4.1 |
-| Systemcore image | 14 or later, for the actual hardware revision |
-| FIRST Driver Station | Alpha 7 or later for the Alpha 8 baseline |
+| Systemcore image | 14 or later; latest seen Dec 2 is image 18. Use the image for the unit's hardware revision |
+| FIRST Driver Station | Alpha 7 or later; alpha-8 is current |
 | Phoenix 6 API | 26.70.0-alpha-2 |
 | Phoenix device firmware | 26.70.x |
-| PhotonLib / PhotonVision | dev-v2027.0.0-alpha-2-89-g4b8d9b50 |
+| PhotonLib / PhotonVision | dev-v2027.0.0-alpha-2-89-g4b8d9b50 (update to the build flashed on the Orange Pis) |
 | CameraServer / OpenCV | Alpha 8 / 2027-4.13.0-3 |
 
 The official manifests and project import metadata retain the 2027_alpha7 compatibility identifier.
@@ -207,9 +219,16 @@ Ubuntu; no workflow deploys to hardware.
 
 ## Latest FIRST Systemcore information
 
+**Kickoff is January 9, 2027.** FIRST's
+[December 2 shipping update](https://www.firstinspires.org/community-blog/2026-systemcore-shipping-details)
+confirms that 4 GB Systemcore orders open December 3, 2026, that shipping is expected in late
+December, and that every unit ships with power input cables. Systemcore takes battery voltage
+directly; do not power it from a regulator. See the
+[December 2 review](docs/Software-Compatibility.md#december-2-2026-review) for rule-preview and
+tooling changes.
+
 FIRST's [November 17 update](https://www.firstinspires.org/community-blog/2026-systemcore-on-sale-date-update)
-moves Systemcore ordering to December 3, 2026, with shipping later in December; the 2 GB model
-will follow in 2027. It also updates Black Tote cabling contents. The earlier
+moved Systemcore ordering to December 3, 2026; the 2 GB model will follow in 2027. It also updates Black Tote cabling contents. The earlier
 [pricing announcement](https://community.firstinspires.org/2026-systemcore-pricing-and-availability)
 describes the 4 GB Systemcore included in each team's Season Specific Box.
 

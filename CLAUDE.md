@@ -65,6 +65,10 @@ that test with the commissioning evidence. Never just flip the boolean or skip t
 - Use WPILib units and geometry types. Document coordinate frames (+X forward, +Y left, +Z up,
   CCW positive), signs, and units (rotations vs. degrees vs. radians) where values enter the code.
 - No blocking calls or file parsing in periodic or command loops.
+- Dashboard data goes through `org.wpilib.telemetry.Telemetry.log(...)` under a per-mechanism
+  prefix (e.g. `Vision/...` → `/Telemetry/Vision/...`). Repeated identical values are skipped, so
+  logging every loop is fine. Tests can assert published values with `MockTelemetryBackend`;
+  note that it stores strings as `LogStringValue`.
 - New mechanisms need current/output limits, travel limits or homing, interlocks, and a defined
   disabled behavior before any operator binding.
 
