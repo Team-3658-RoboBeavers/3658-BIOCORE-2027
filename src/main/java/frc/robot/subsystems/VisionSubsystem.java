@@ -3,6 +3,7 @@ package frc.robot.subsystems;
 import frc.robot.Constants;
 import java.util.List;
 import org.photonvision.PhotonCamera;
+import org.photonvision.targeting.PhotonPipelineResult;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.system.Timer;
 import org.wpilib.telemetry.Telemetry;
@@ -33,12 +34,55 @@ public class VisionSubsystem implements Mechanism, AutoCloseable {
 
   /** Drain unread camera results and publish health. Call once per loop, in every robot mode. */
   public void updateInputs() {
-    double now = Timer.getTimestamp();
+    // Monotonic, matching the drivetrain's timing checks, so ages can't jump if the clock is reset.
+    // This is the loop time a batch arrived, for health only. Fusion must use each result's own
+    // getTimestampSeconds(), converted to the drivetrain's time base.
+    double now = Timer.getMonotonicTimestamp();
+    for (CameraHealth camera : cameras) {
+      // getAllUnreadResults() hands each result out only once, so this is the single place that
+      // drains it; fusion must read the kept batch through getLatestResults().
+      recordResults(camera, camera.camera.getAllUnreadResults(), now);
+    }
+    publishHealth(now);
+  }
+
+  /**
+   * Results drained from one camera during the most recent {@link #updateInputs()}; empty when no
+   * new frame arrived that loop. Unknown names return an empty list so a typo degrades to "no
+   * vision" rather than crashing the robot loop. Any caller that feeds these into pose estimation
+   * must stay behind {@code Constants.Vision.POSE_FUSION_VERIFIED}.
+   */
+  public List<PhotonPipelineResult> getLatestResults(String cameraName) {
+    for (CameraHealth camera : cameras) {
+      if (camera.camera.getName().equals(cameraName)) {
+        return camera.latestResults;
+      }
+    }
+    return List.of();
+  }
+
+  /** Test seam: same bookkeeping as {@link #updateInputs()} for one camera, by name. */
+  void recordResults(String cameraName, List<PhotonPipelineResult> results, double nowSeconds) {
+    for (CameraHealth camera : cameras) {
+      if (camera.camera.getName().equals(cameraName)) {
+        recordResults(camera, results, nowSeconds);
+        return;
+      }
+    }
+    throw new IllegalArgumentException("Unknown camera: " + cameraName);
+  }
+
+  private static void recordResults(
+      CameraHealth camera, List<PhotonPipelineResult> results, double nowSeconds) {
+    camera.latestResults = List.copyOf(results);
+    if (!results.isEmpty()) {
+      camera.lastFrameSeconds = nowSeconds;
+    }
+  }
+
+  void publishHealth(double now) {
     int receivingCount = 0;
     for (CameraHealth camera : cameras) {
-      if (!camera.camera.getAllUnreadResults().isEmpty()) {
-        camera.lastFrameSeconds = now;
-      }
       boolean receiving = isReceiving(now, camera.lastFrameSeconds);
       if (receiving) {
         receivingCount++;
@@ -56,19 +100,7 @@ public class VisionSubsystem implements Mechanism, AutoCloseable {
     cameras.forEach(camera -> camera.camera.close());
   }
 
-  public List<CameraStatus> getCameraStatuses() {
-    double now = Timer.getTimestamp();
-    return cameras.stream()
-        .map(
-            camera ->
-                new CameraStatus(
-                    camera.camera.getName(),
-                    camera.processor,
-                    isReceiving(now, camera.lastFrameSeconds)))
-        .toList();
-  }
-
-  /** True when the last frame (seconds, WPILib timestamp) is no older than {@link #STALE_SECONDS}. */
+  /** True when the last frame (seconds, monotonic) is no older than {@link #STALE_SECONDS}. */
   static boolean isReceiving(double nowSeconds, double lastFrameSeconds) {
     return nowSeconds - lastFrameSeconds <= STALE_SECONDS;
   }
@@ -78,12 +110,11 @@ public class VisionSubsystem implements Mechanism, AutoCloseable {
     return Double.isFinite(lastFrameSeconds) ? nowSeconds - lastFrameSeconds : NO_FRAME_YET;
   }
 
-  public record CameraStatus(String name, String processor, boolean receivingFrames) {}
-
   private static final class CameraHealth {
     private final PhotonCamera camera;
     private final String processor;
     private double lastFrameSeconds = Double.NEGATIVE_INFINITY;
+    private List<PhotonPipelineResult> latestResults = List.of();
 
     private CameraHealth(String cameraName, String processor) {
       camera = new PhotonCamera(cameraName);

@@ -8,6 +8,7 @@ import frc.robot.Constants;
 import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.photonvision.targeting.PhotonPipelineResult;
 import org.wpilib.hardware.hal.HAL;
 import org.wpilib.telemetry.MockTelemetryBackend;
 import org.wpilib.telemetry.TelemetryRegistry;
@@ -68,6 +69,41 @@ class VisionSubsystemTest {
           telemetry.getLastValue("/Vision/" + Constants.Vision.RIGHT_NAME + "/processor",
               MockTelemetryBackend.LogStringValue.class).value());
       assertEquals(0, telemetry.getLastValue("/Vision/camerasReceiving", Integer.class));
+    }
+  }
+
+  @Test
+  void frameArrivalMarksReceivingThenGoesStaleAndKeepsBatchForFusion() {
+    assertTrue(HAL.initialize());
+    TelemetryRegistry.reset();
+    var telemetry = new MockTelemetryBackend();
+    TelemetryRegistry.registerBackend("", telemetry);
+    String front = "/Vision/" + Constants.Vision.FRONT_NAME + "/";
+
+    try (var vision = new VisionSubsystem()) {
+      var frame = new PhotonPipelineResult();
+      vision.recordResults(Constants.Vision.FRONT_NAME, List.of(frame), 100.0);
+      vision.publishHealth(100.25);
+
+      assertEquals(Boolean.TRUE, telemetry.getLastValue(front + "receivingFrames", Boolean.class));
+      assertEquals(0.25, telemetry.getLastValue(front + "frameAgeSeconds", Double.class), 1e-9);
+      assertEquals(1, telemetry.getLastValue("/Vision/camerasReceiving", Integer.class));
+      assertEquals(List.of(frame), vision.getLatestResults(Constants.Vision.FRONT_NAME));
+      assertEquals(List.of(), vision.getLatestResults(Constants.Vision.REAR_NAME));
+      assertEquals(List.of(), vision.getLatestResults("not-a-camera"), "Unknown name fails soft");
+
+      // Next loop with no new frame: the batch empties, and health goes stale after the threshold.
+      vision.recordResults(Constants.Vision.FRONT_NAME, List.of(), 101.5);
+      vision.publishHealth(101.5);
+      assertEquals(List.of(), vision.getLatestResults(Constants.Vision.FRONT_NAME));
+      assertEquals(Boolean.FALSE, telemetry.getLastValue(front + "receivingFrames", Boolean.class));
+      assertEquals(1.5, telemetry.getLastValue(front + "frameAgeSeconds", Double.class), 1e-9);
+      assertEquals(0, telemetry.getLastValue("/Vision/camerasReceiving", Integer.class));
+
+      // Recovery: a new frame makes it receiving again.
+      vision.recordResults(Constants.Vision.FRONT_NAME, List.of(new PhotonPipelineResult()), 102.0);
+      vision.publishHealth(102.0);
+      assertEquals(Boolean.TRUE, telemetry.getLastValue(front + "receivingFrames", Boolean.class));
     }
   }
 }
