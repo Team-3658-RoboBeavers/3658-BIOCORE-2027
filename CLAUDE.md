@@ -82,3 +82,13 @@ Do not reuse previous-season field geometry.
 
 Never deploy, enable the robot, actuate hardware, flash firmware, or change device configuration
 without explicit approval from a team member for that specific action.
+
+## Claude tooling in this repo
+
+- `.claude/skills/frc-java/`: the team's FRC Java skill (safety rules, verification, Commands v3
+  patterns, review checklist). It loads automatically for FRC work or with `/frc-java`.
+- `.claude/agents/frc-code-reviewer.md`: a read-only robot-safety reviewer. Give it the
+  `git diff main...HEAD` output (it can't run git) before opening a PR.
+
+Both also exist as personal copies on the lead programmer's laptop. Change them here through a PR
+first, then copy the change to the personal copies so they stay identical.
