@@ -90,5 +90,7 @@ without explicit approval from a team member for that specific action.
 - `.claude/agents/frc-code-reviewer.md`: a read-only robot-safety reviewer. Give it the
   `git diff main...HEAD` output (it can't run git) before opening a PR.
 
-Both also exist as personal copies on the lead programmer's laptop. Change them here through a PR
-first, then copy the change to the personal copies so they stay identical.
+This repo is the source of truth. The skill is also uploaded to the lead programmer's claude.ai
+account (so it works in chat on any device), and the agent has a personal copy on their laptop.
+Change either one here through a PR first, then re-upload the skill and copy the agent so they
+stay identical.
