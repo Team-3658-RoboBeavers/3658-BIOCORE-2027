@@ -1,13 +1,17 @@
 package frc.robot;
 
 import static org.wpilib.units.Units.Inches;
+import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.Rotations;
+import static org.wpilib.units.Units.RotationsPerSecond;
 
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
 import org.wpilib.math.geometry.Translation3d;
 import org.wpilib.units.measure.Angle;
+import org.wpilib.units.measure.AngularVelocity;
 import org.wpilib.units.measure.Distance;
+import org.wpilib.units.measure.LinearVelocity;
 
 /** Values that are not produced by Phoenix Tuner X or mechanism-specific classes. */
 public final class Constants {
@@ -17,6 +21,18 @@ public final class Constants {
     public static final int DRIVER_PORT = 0;
     public static final int OPERATOR_PORT = 1;
     public static final double DEADBAND = 0.08;
+
+    // Teleop drive limits: full stick deflection (after the deadband) commands these values.
+    // Field-centric frame: +X forward, +Y left; rotation is CCW positive (viewed from above).
+    // TODO(commissioning): placeholders. TELEOP_MAX_SPEED matches TunerConstants'
+    // speedAt12Volts placeholder; replace both with the measured free speed from drivetrain
+    // characterization, then pick a driver-comfortable rotation rate during driver practice.
+
+    /** Speed for each translation axis (X and Y) at full stick deflection. */
+    public static final LinearVelocity TELEOP_MAX_SPEED = MetersPerSecond.of(5.0);
+
+    /** Rotation rate at full right-stick X. 0.75 rot/s = 270 deg/s. */
+    public static final AngularVelocity TELEOP_MAX_ANGULAR_RATE = RotationsPerSecond.of(0.75);
 
     private Operator() {}
   }
