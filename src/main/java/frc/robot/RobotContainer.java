@@ -2,7 +2,6 @@ package frc.robot;
 
 import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.RadiansPerSecond;
-import static org.wpilib.units.Units.RotationsPerSecond;
 
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
@@ -19,9 +18,9 @@ import org.wpilib.math.util.MathUtil;
 
 public class RobotContainer implements AutoCloseable {
   private static final double MAX_SPEED_METERS_PER_SECOND =
-      MetersPerSecond.of(5.0).in(MetersPerSecond);
+      Constants.Operator.TELEOP_MAX_SPEED.in(MetersPerSecond);
   private static final double MAX_ANGULAR_RATE_RADIANS_PER_SECOND =
-      RotationsPerSecond.of(0.75).in(RadiansPerSecond);
+      Constants.Operator.TELEOP_MAX_ANGULAR_RATE.in(RadiansPerSecond);
 
   private final CommandXboxController driver =
       new CommandXboxController(Constants.Operator.DRIVER_PORT);
