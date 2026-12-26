@@ -38,7 +38,7 @@ The team's CAD platform is still an open question (docs/engineering/knowledge-ba
    grid (0.5 in pitch for 2×1 tube and MK5i mounting).
 5. **Export:** STEP for Onshape, CAM or other CAD. STL or 3MF for 3D printing. Say which export
    was verified and which was not.
-6. **Hand-off:** the team imports the STEP into its main CAD (Onshape?) for drawings, robot
+6. **Hand-off:** the team imports the STEP into **Onshape** (the team's CAD, team-profile.md) for drawings, robot
    assembly and BOM. Mark every guessed size `// rough:` in the model and in the table.
 
 ## Vendor CAD

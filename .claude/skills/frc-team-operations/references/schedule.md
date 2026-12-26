@@ -1,6 +1,7 @@
 # Build schedule
 
-Kickoff: 2027-01-09. Event dates: OPEN (team-profile.md). Count weeks back from the first event
+Kickoff: 2027-01-09. Event dates: registered, not yet recorded (team-profile.md). Team under 15
+students: plan at most 2–3 mechanism workstreams in parallel. Count weeks back from the first event
 once it's known. Each milestone below is a gate (frc-robot-architecture gates.md) with an owner.
 
 | Week (from Kickoff) | Milestone | Gate evidence |

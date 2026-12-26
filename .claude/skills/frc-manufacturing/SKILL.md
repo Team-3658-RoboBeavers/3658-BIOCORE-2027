@@ -7,10 +7,11 @@ description: FRC robot manufacturing and fabrication for Team 3658 - design for 
 
 ## Shop gate: check first
 Read `docs/engineering/knowledge-base/team-profile.md` for shop tools, materials on hand and skill
-levels. **Today only the 3D-printing slicers (Bambu Studio, Creality) are recorded. The router,
-mill, lathe, laser and printers themselves are OPEN.** Don't plan a process the team may not have.
-If the tool is unknown, give the process options (for example "router if you have one, otherwise
-a sponsor waterjet or a hand-drilled template") and ask.
+levels. **The team has a CNC router, 3D printers (Bambu and Creality), a manual mill and lathe, and a drill
+press and bandsaw. No laser is listed.** Machine models, router work area and which materials the
+router can cut (aluminum or only plastics) aren't recorded. Ask before assuming those. With a
+budget under $5k and fewer than 15 students, prefer COTS parts and simple router plates over
+long machining jobs.
 
 ## Rules
 1. **Buy before make** when a COTS part exists and fits budget and lead time (vendor shafts,

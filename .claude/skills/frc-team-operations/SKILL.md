@@ -6,9 +6,11 @@ description: FRC team operations for Team 3658 - bill of materials and budget tr
 # FRC team operations (Team 3658)
 
 ## Facts gate: check first
-`docs/engineering/knowledge-base/team-profile.md` records **season budget, team size, events
-attending and shop tools as OPEN.** Don't invent dates, dollar amounts, headcounts or event
-names. Build templates with placeholders and ask for the real values. Kickoff is 2027-01-09
+`docs/engineering/knowledge-base/team-profile.md`: robot budget **under $5,000**, **under 15
+students**, events registered but names and dates not yet recorded. Don't invent dates, exact
+dollar amounts or event names. With a small team and tight budget, keep parallel workstreams
+few, reuse last season's parts where legal, and spend on the drivetrain, spares and batteries
+first. Build templates with placeholders and ask for the real values. Kickoff is 2027-01-09
 (FIRST, in docs/Software-Compatibility.md). Event dates come from the team's registrations.
 
 Cost-accounting and purchasing **rules** (cost limits, what counts toward them) come from the

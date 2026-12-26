@@ -22,8 +22,10 @@ Read the `Manual status:` line in `docs/engineering/knowledge-base/game/README.m
 - CAN: five independent Systemcore buses, `CAN_S0`–`CAN_S4`, owned per docs/CAN-Networks.md. IDs must be
   unique per bus only. The drivetrain's 13 devices are on `CAN_S0`.
 - Vision: 2× Orange Pi 5 on regulated 5 V, not raw battery (docs/PhotonVision-Setup.md).
-- **Power-distribution device, breakers, radio model and battery stock aren't recorded**
-  (team-profile.md, OPEN). Ask; don't assume a specific PDH/PDP.
+- Power distribution: **CTRE PDP 2.0**. Radio: **Robot Radio V2 (VH-109)**. Batteries: **4–7 plus a
+  battery analyzer**, so use measured resistance per battery ID (team-profile.md). Read channel
+  counts, breaker ratings and radio power wiring from the CTRE and radio docs before quoting them
+  (TODO: VERIFY). Never from memory.
 
 ## Method
 1. **Inventory loads:** every motor (model, mechanism, expected peak and continuous current), the

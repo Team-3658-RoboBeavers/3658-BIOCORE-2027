@@ -1,7 +1,7 @@
 # 3D printing
 
 Slicers recorded on the lead laptop: Bambu Studio and Creality Print (team-profile.md). Printer
-models, nozzle sizes and the materials on hand are OPEN. Ask before assuming an enclosed printer,
+models, nozzle sizes and the materials on hand aren't recorded (the team has printers). Ask before assuming an enclosed printer,
 a hardened nozzle or a large build volume.
 
 ## Material choice (qualitative; check the filament maker's datasheet for numbers)
