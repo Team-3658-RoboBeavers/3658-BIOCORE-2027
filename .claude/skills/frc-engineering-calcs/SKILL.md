@@ -41,11 +41,11 @@ repo CLAUDE.md). For any motor sizing:
 - Use `fc.team_motor("x60")` or `fc.team_motor("x44")` (FOC data by default). Compare both when the choice isn't
   obvious, and pick the smaller one only if it meets the requirement with margin. That saves
   weight: about 1.2 lb vs. 0.75 lb each, including the Talon FX.
-- **FOC data is the default.** The team has a Phoenix Pro license (team-profile.md), and FOC is a
-  Pro feature (CTRE feature breakdown, S-013). Also check the design still works on the
-  trapezoidal data (`foc=False`). If a device's license isn't active or doesn't match its firmware
-  year, the motor won't get FOC performance, so that check is the safety margin. Say which data
-  each result uses.
+- **FOC data is the default.** Every CTRE device on the robot has a 2027 Phoenix Pro license
+  (team-profile.md), and FOC is a Pro feature (CTRE feature breakdown, S-013). Say which data each
+  result uses. For mechanisms where losing torque would be unsafe (climber, elevator holding a
+  load), also report the trapezoidal result (`foc=False`) as a degraded-mode check, e.g. if a
+  replacement motor isn't licensed yet.
 - Don't size with any other motor. If no Kraken configuration can meet the requirement, say so
   and suggest more motors, a different ratio, or a counterbalance. A different motor would need a
   change request.

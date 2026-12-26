@@ -24,7 +24,8 @@ skill holds the design method. Numbers come from **frc-engineering-calcs**, deci
    CLAUDE.md conventions, and the frc-java skill writes the code.
 5. **Motors: Kraken X60 or Kraken X44 only** (team decision 2026-12-26), each with its integrated
    Talon FX on CAN. Size both with `fc.team_motor(...)` and pick by margin, weight and packaging.
-   Size with FOC data (the team has Phoenix Pro), and confirm it still works on trapezoidal data. If neither
+   Size with FOC data (all CTRE devices are Pro-licensed for 2027). For load-holding mechanisms,
+   also check the trapezoidal case so an unlicensed replacement motor isn't a safety problem. If neither
    fits, change the ratio, add a motor, or counterbalance. Never switch motor families without a
    change request. Leave room for the motor body and its wiring: X60 is 60 mm in diameter, X44 is
    44 mm, both about 75 mm long including the Talon FX (WCP specs).

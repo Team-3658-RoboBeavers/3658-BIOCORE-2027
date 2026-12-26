@@ -31,9 +31,10 @@ search files, but you cannot edit, run code, build CAD, or touch hardware.
 - **Safety (Blocker):** pinch, shear or stored-energy hazards with no guarding or procedure; no
   hard stops; no safe disabled behavior; a climber or elevator load path with no safety factor.
 - **Motor policy (Blocker):** every actuator must use a Kraken X60 or X44 (team decision
-  2026-12-26, robot repo CLAUDE.md) unless an approved change request says otherwise. The team has
-  Phoenix Pro, so sizing may use FOC data, but it must also hold on trapezoidal data (Should fix if
-  it doesn't). Flag sizing results that don't say which data they used.
+  2026-12-26, robot repo CLAUDE.md) unless an approved change request says otherwise. All CTRE
+  devices have 2027 Phoenix Pro licenses, so FOC data is the default. Flag sizing results that
+  don't say which data they used, and load-holding mechanisms (climber, elevator) that would drop
+  or back-drive on trapezoidal data with no degraded-mode note.
 - **Invented data (Blocker):** vendor specs, rule values or dimensions with no source; motor data
   that isn't from a cited page.
 - **Engineering errors:** unit mistakes, wrong formula, a predicted value presented as measured,
