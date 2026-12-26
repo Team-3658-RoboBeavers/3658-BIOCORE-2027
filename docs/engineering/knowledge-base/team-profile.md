@@ -18,4 +18,4 @@
 | Stock materials usually on hand | ? | — | **OPEN** |
 | Season budget (robot parts and materials, not travel) | **Under $5,000** | User, 2026-12-26 | Confirmed range. Exact figure OPEN |
 | Team size | **Under 15 students** | User, 2026-12-26 | Confirmed range. Split by subteam OPEN |
-| Events attending | ? | User to provide names and dates | **OPEN** (registered; details pending) |
+| Events attending | **FIM District Chelsea Event, 2027-03-12 to 03-14 (district event)**; **FIM District Lakeview Event, 2027-04-01 to 04-03 (district event)** | User, 2026-12-26 | Confirmed. Load-in and inspection times come from each event's schedule |
