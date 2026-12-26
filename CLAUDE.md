@@ -108,6 +108,9 @@ without explicit approval from a team member for that specific action.
   logs and tests to ranked improvements) and `frc-docs-auditor` (stale facts, sources, untested
   claims). When to run each: `docs/engineering/agent-workflow.md`. Agent verdicts are advice;
   mentors and students decide.
+- Master skills index: `docs/engineering/MASTER-INDEX.md`, generated from
+  `docs/engineering/skills-index.json` by `.claude/skills/frc-team-operations/scripts/build_index.py`
+  (never edit the index by hand).
 - Quality standards (mandatory for all engineering outputs, with evidence labels):
   `docs/engineering/quality-standards.md`. CI job "engineering-checks" runs the skill tests and checkers.
 - Season workflow: `docs/engineering/robot-workflow.md` (13 stages from game analysis to at-event

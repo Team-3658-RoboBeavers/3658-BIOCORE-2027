@@ -39,6 +39,8 @@ The team's sources live in `docs/engineering/knowledge-base/` (catalog.md, sourc
 engineering-standards.md). When a source is added or reviewed, update its row and run
 `python -I .claude/skills/frc-team-operations/scripts/check_sources.py` (add `--online` at Kickoff,
 after Team Updates and before events). Record decided standards only; leave OPEN items to the team.
+The master skills index is generated: edit `docs/engineering/skills-index.json`, then run
+`python -I .claude/skills/frc-team-operations/scripts/build_index.py` (CI runs it with `--check`).
 
 ## Related
 frc-cad (BOM from CAD) · frc-manufacturing (part log) · frc-test-and-reliability (readiness) ·
