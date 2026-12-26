@@ -22,6 +22,7 @@
 | 2026-12-26 | Revisions | **PASS**: v1 (4 in legs) and v2 (5 in legs) saved as separate versions with change notes | Artifact version history |
 | — | 3MF export | NOT TESTED (needs a `made by print` part) | — |
 | 2026-12-26 | Onshape client offline tests (URL parsing, documented signature string, nonce rules, no key leak, GET-only) | **PASS** 6/6 | `scripts/test_onshape_client.py` |
-| — | Onshape live read (whoami, documents, Part Studio mass) | NOT TESTED (waiting for an API key) | — |
+| 2026-12-26 | Onshape live read: `whoami` (request-signature auth) and `docs` (document list) with a read-only key from user env vars | **PASS**: signed GET accepted; 20 documents listed. Key never printed | `onshape_client.py whoami`, `docs` |
+| — | Onshape live Part Studio mass vs. Onshape's Mass Properties tool | NOT TESTED (waiting for a scratch Part Studio link) | — |
 
 Add a row each time a CAD capability is used for the first time or a tool version changes.

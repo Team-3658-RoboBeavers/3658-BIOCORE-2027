@@ -48,8 +48,8 @@ until it's imported and reviewed there.
 
 ## Enabling Onshape automation
 Started 2026-12-26: read-only client `scripts/onshape_client.py` (GET only, request-signature
-auth, endpoints from Onshape's OpenAPI spec, server `api/v17`; 6 offline tests pass). Live calls
-NOT TESTED until a key exists. Setup: references/onshape-setup.md.
+auth, endpoints from Onshape's OpenAPI spec, server `api/v17`; 6 offline tests pass). Live auth and
+document listing PASS (2026-12-26); live mass properties NOT TESTED yet. Setup: references/onshape-setup.md.
 
 Original plan:
 1. A mentor creates API keys in Onshape's developer portal (individual accounts: max 2 keys) and
