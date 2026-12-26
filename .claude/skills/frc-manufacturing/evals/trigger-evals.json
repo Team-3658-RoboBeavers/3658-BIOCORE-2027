@@ -1,0 +1,12 @@
+[
+  {"query": "What material and orientation should we print the intake roller brackets in?", "should_trigger": true},
+  {"query": "How do we make the gusset plates if we don't have a CNC router?", "should_trigger": true},
+  {"query": "Our printed bearing pockets come out too tight. How do we fix that?", "should_trigger": true},
+  {"query": "Make vs buy: should we machine our own spacers?", "should_trigger": true},
+  {"query": "Write a QC checklist for parts before they go on the robot.", "should_trigger": true},
+  {"query": "Rivets or bolts for the elevator carriage frame?", "should_trigger": true},
+  {"query": "How much torque does our arm need?", "should_trigger": false},
+  {"query": "Our CAN bus keeps dropping devices.", "should_trigger": false},
+  {"query": "Create a build-season schedule from Kickoff to our first event.", "should_trigger": false},
+  {"query": "Fix the swerve odometry drift in code.", "should_trigger": false}
+]

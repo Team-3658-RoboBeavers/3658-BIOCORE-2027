@@ -279,6 +279,18 @@ def wire_voltage_drop(current_a: float, length_m_round_trip: float, ohm_per_m: f
     return current_a * length_m_round_trip * ohm_per_m
 
 
+def awg_ohm_per_m(awg: int, temp_c: float = 20.0) -> float:
+    """Resistance of solid-equivalent annealed copper of a given AWG size.
+
+    Diameter from the AWG definition (ASTM B258): d = 0.127 mm * 92**((36 - n) / 39).
+    Resistivity: IACS annealed copper, 1.7241e-8 ohm*m at 20 C, coefficient 0.00393 per C.
+    Stranded wire runs a few percent higher; prefer the wire maker's ohm/m when it's known.
+    """
+    d_m = 0.127e-3 * 92 ** ((36 - awg) / 39)
+    rho = 1.7241e-8 * (1 + 0.00393 * (temp_c - 20.0))
+    return rho / (math.pi * d_m ** 2 / 4)
+
+
 # ---------------------------------------------------------------- sensitivity
 def sensitivity(fn, params: dict, key: str, pct: float = 10.0) -> dict:
     """Output at params[key] -pct/0/+pct. fn takes **params and returns a number."""

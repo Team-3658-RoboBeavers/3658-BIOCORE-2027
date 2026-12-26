@@ -104,8 +104,8 @@ without explicit approval from a team member for that specific action.
   there, it reports every game claim as unverified.
 - Engineering skills (not robot code): `.claude/skills/frc-engineering-calcs/` (tested Python
   calculations; run `python -I .claude/skills/frc-engineering-calcs/scripts/test_frc_calcs.py`
-  after changing them), `frc-robot-architecture/`, `frc-test-and-reliability/`, `frc-mechanism-design/`, `frc-cad/` and
-  `frc-game-strategy/`. Their sources,
+  after changing them), `frc-robot-architecture/`, `frc-test-and-reliability/`, `frc-mechanism-design/`, `frc-cad/`,
+  `frc-game-strategy/`, `frc-electrical/`, `frc-manufacturing/` and `frc-team-operations/`. Their sources,
   the team profile and the master skills index are in `docs/engineering/`.
 
 This repo is the source of truth. The skill is also uploaded to the lead programmer's claude.ai

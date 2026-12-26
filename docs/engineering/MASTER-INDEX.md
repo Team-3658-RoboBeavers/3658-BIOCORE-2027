@@ -1,19 +1,19 @@
-# Master skills index, v3 (2026-12-26, Phase 2c pre-Kickoff)
+# Master skills index, v4 (2026-12-26, Phase 2d)
 
 ## Skills
 
 | Skill | Category | Status | Activates on | Depends on | Agents | Verification |
 |---|---|---|---|---|---|---|
-| frc-java | B, H05–H07 | Live (claude.ai + robot repo). Enhancement planned for 2d | Any FRC/WPILib Java code work | Robot repo CLAUDE.md and docs | frc-code-reviewer | In use since 2026-12-03 |
+| frc-java | B, H05–H07 | Live (claude.ai + robot repo). **2d: control-tuning, pose-fusion, log-analysis references** | Any FRC/WPILib Java code work | Robot repo CLAUDE.md and docs | frc-code-reviewer | In use since 2026-12-03 |
 | frc-engineering-calcs | D, A24–A25, H11 | **Built 2a**, MK5i data added 2b | Design questions needing numbers | docs/engineering/knowledge-base/sources.md | frc-design-reviewer | 25/25 script tests pass (incl. SDS published MK5i free speeds); triggering NOT TESTED |
 | frc-robot-architecture | A01, A26–A27, E25, F01–F07, F11–F12, F17–F18 | **Built 2a** (`.claude/skills/`) | Robot concept, requirements, trade studies, budgets, freeze | calcs, game manual (after Kickoff) | (frc-design-reviewer) | Content review only; triggering NOT TESTED |
 | frc-test-and-reliability | A36, A39–A40, F08–F10, F13–F16, F19, D18–D19 | **Built 2a** (`.claude/skills/`) | Test plans, FMEA, failure analysis, design reviews, readiness | calcs, architecture | frc-code-reviewer, (frc-design-reviewer) | Content review only; triggering NOT TESTED |
 | frc-mechanism-design | A08–A23, A35 | **Built 2b** | Mechanism design questions | calcs, architecture | frc-design-reviewer | Content review only; triggering NOT TESTED |
 | frc-cad | A02–A07, A33, A37–A38 | **Built 2b** | CAD models, drawings, exports, BOM structure | 3D Builds artifact (verified), Onshape (NOT TESTED) | frc-design-reviewer | 3D Builds part, mass, STEP export and round trip PASS (references/cad-validation.md); triggering NOT TESTED |
 | frc-game-strategy | E01–E12, E18–E24 | **Shell 2b; intake + citation checker 2c**; game content after Kickoff | Rules, scoring, match strategy | Official manual (S-009), knowledge-base/game/ | frc-rules-checker | 4/4 scoring-model + 6/6 citation-checker tests pass; triggering NOT TESTED |
-| frc-electrical | C01–C20, B38 | Planned 2d | Wiring, power, CAN, inspection | Manual electrical rules, repo CAN docs | frc-design-reviewer | — |
-| frc-manufacturing | A28–A32, A34, G01–G02, G10–G11 | Planned 2d | DFM, machining, printing, QC | team-profile.md shop tools | — | — |
-| frc-team-operations | G03–G09, G12–G17, G20 | Planned 2d | BOM, budget, schedule, pit, spares, packing | xlsx skill | — | — |
+| frc-electrical | C01–C20, B38 | **Built 2d**; rule values after Kickoff | Wiring, power, CAN, inspection | Manual electrical rules, repo CAN docs | frc-design-reviewer, frc-rules-checker | awg_ohm_per_m test passes; triggering NOT TESTED |
+| frc-manufacturing | A28–A32, A34, G01–G02, G10–G11 | **Built 2d**; tool-specific detail after shop inventory | DFM, machining, printing, QC | team-profile.md shop tools (OPEN) | frc-design-reviewer | Content review only; triggering NOT TESTED |
+| frc-team-operations | G03–G09, G12–G17, G20 | **Built 2d**; dates and budget OPEN | BOM, budget, schedule, pit, spares, packing | xlsx skill | — | Content review only; triggering NOT TESTED |
 | frc-scouting-analytics | E13–E17, F20, H13, B50 | Planned 2e | Scouting, pick lists, match data | Manual | — | — |
 | Teaching (G18–G19) | — | Folded into every skill ("Explaining to students") | — | — | — | — |
 | Advanced research (H01–H04, H08–H10, H12, H14–H15) | H | Deferred: needs a competitive-benefit case first | — | — | — | — |
@@ -35,7 +35,7 @@
 | "Create a CAD-ready intake mechanism." | **frc-cad** | frc-mechanism-design, calcs |
 | "Calculate the optimal gear ratio for this elevator." | **frc-engineering-calcs** | — |
 | "Develop an autonomous scoring routine." | frc-java | frc-game-strategy (once the manual is out) |
-| "Analyze our robot logs and identify performance problems." | frc-java (log analysis, 2d) | frc-test-and-reliability (failure analysis) |
+| "Analyze our robot logs and identify performance problems." | **frc-java** (references/log-analysis.md) | frc-test-and-reliability (failure analysis) |
 | "Evaluate our robot against the BIOCORE scoring objectives." | frc-game-strategy (after Kickoff) | **frc-robot-architecture** |
 | "Generate a manufacturing-ready bill of materials." | frc-team-operations / frc-cad | xlsx |
 | "Recommend the highest-value improvement before our next competition." | **frc-robot-architecture** (decision matrix) | **frc-test-and-reliability** (readiness, FMEA), scouting |

@@ -46,5 +46,7 @@ Standard textbook mechanics. Symbols in SI. g = 9.80665 m/s².
 
 ## 8. Electrical
 - V_terminal = V_oc − I_total·R_internal. R comes from a battery analyzer. No default.
+- Copper wire Ω/m by gauge: `fc.awg_ohm_per_m(awg, temp_c)` (ASTM B258 diameter, IACS resistivity;
+  solid-equivalent, so stranded wire is a few percent higher).
 - Wire drop: ΔV = I · L_round-trip · (Ω/m). Ω/m comes from the wire manufacturer or a gauge table
   with a cited source.

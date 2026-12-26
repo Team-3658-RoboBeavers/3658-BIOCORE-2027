@@ -72,6 +72,9 @@ performance, (3) code students can maintain, (4) fast practical progress.**
   `org.wpilib.telemetry.Telemetry.log(...)` (duplicates are skipped automatically).
 - Comments explain *why* (a non-obvious decision or workaround), not *what*.
 - For framework-specific patterns see [references/commands-v3.md](references/commands-v3.md).
+- Motor control, FOC, gains and current limits: [references/control-tuning.md](references/control-tuning.md).
+  Vision pose fusion: [references/pose-fusion.md](references/pose-fusion.md). Logs:
+  [references/log-analysis.md](references/log-analysis.md). Autonomous: repo `docs/Choreo-Autonomous.md`.
 
 ## 5. Workflow for a change
 

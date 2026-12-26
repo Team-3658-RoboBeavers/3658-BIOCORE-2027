@@ -32,6 +32,12 @@ class MotorModel(unittest.TestCase):
         self.assertAlmostEqual(g.free_speed_rpm, 6000)
         self.assertAlmostEqual(g.kt, X60.kt)
 
+    def test_awg_resistance_matches_standard_table(self):
+        # Standard solid-copper values at 20 C (mohm/m): 6 AWG 1.296, 10 AWG 3.277, 12 AWG 5.211, 18 AWG 20.95
+        for awg, mohm in ((6, 1.296), (10, 3.277), (12, 5.211), (18, 20.95)):
+            self.assertAlmostEqual(fc.awg_ohm_per_m(awg) * 1000, mohm, delta=mohm * 0.005)
+        self.assertGreater(fc.awg_ohm_per_m(12, temp_c=60), fc.awg_ohm_per_m(12))
+
     def test_team_motor_policy(self):
         self.assertIs(fc.team_motor("x60"), fc.MOTORS["kraken_x60_foc"])  # Pro licensed: FOC default
         self.assertIs(fc.team_motor("Kraken X44", foc=False), fc.MOTORS["kraken_x44"])
