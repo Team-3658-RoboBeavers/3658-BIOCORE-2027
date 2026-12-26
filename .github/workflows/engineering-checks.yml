@@ -32,3 +32,5 @@ jobs:
         run: python -I -B .claude/skills/frc-robot-architecture/scripts/check_workflow.py
       - name: Master skills index check
         run: python -I -B .claude/skills/frc-team-operations/scripts/build_index.py --check
+      - name: Pinned version consistency check (offline)
+        run: python -I -B .claude/skills/frc-team-operations/scripts/check_versions.py

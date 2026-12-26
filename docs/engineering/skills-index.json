@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "updated": "2026-12-26",
   "phase": "Phase 8 master index",
   "skills": [
@@ -309,8 +309,8 @@
     {
       "name": "frc-team-operations",
       "category": "G03–G09, G12–G17, G20",
-      "purpose": "BOM and budget (under $5k), ordering and lead times, build schedule to Chelsea (Mar 12–14) and Lakeview (Apr 1–3), pit operations, spares, packing, and knowledge-base upkeep.",
-      "activates_on": "BOM, budget, ordering, schedule, pit, spares, packing lists, source registry upkeep. Master skills index upkeep.",
+      "purpose": "BOM and budget (under $5k), ordering and lead times, build schedule to Chelsea (Mar 12–14) and Lakeview (Apr 1–3), pit operations, spares, packing, and knowledge-base upkeep, and the season maintenance process (version drift, Team Updates, skill issues).",
+      "activates_on": "BOM, budget, ordering, schedule, pit, spares, packing lists, source registry upkeep. Master skills index upkeep. Version drift and weekly maintenance checks.",
       "depends_on": [
         "docs/engineering/knowledge-base/team-profile.md",
         "docs/engineering/knowledge-base/sources.md"
@@ -321,14 +321,16 @@
       "tools": [
         ".claude/skills/frc-team-operations/scripts/check_sources.py",
         ".claude/skills/frc-team-operations/scripts/build_index.py",
+        ".claude/skills/frc-team-operations/scripts/check_versions.py",
         "xlsx skill (spreadsheets)"
       ],
       "verification": {
-        "summary": "Source checker tests PASS 6/6; index builder tests PASS 5/5; registry and index checks PASS. Triggering measured: 6/6 should-load, 4/4 should-not-load (Phase 9, 2026-12-26).",
+        "summary": "Source checker tests PASS 6/6; index builder tests PASS 5/5; version checker tests PASS 6/6; registry and index checks PASS. Triggering measured: 6/6 should-load, 4/4 should-not-load (Phase 9, 2026-12-26).",
         "evidence": [
           "docs/engineering/records/test-log.md",
           ".claude/skills/frc-team-operations/scripts/test_check_sources.py",
           ".claude/skills/frc-team-operations/scripts/test_build_index.py",
+          ".claude/skills/frc-team-operations/scripts/test_check_versions.py",
           "docs/engineering/validation/validation-report.md"
         ]
       },
@@ -337,9 +339,12 @@
         ".claude/skills/frc-team-operations/references/schedule.md",
         ".claude/skills/frc-team-operations/references/pit-and-events.md",
         ".claude/skills/frc-team-operations/references/spares-packing.md",
-        "docs/engineering/knowledge-base/catalog.md"
+        "docs/engineering/knowledge-base/catalog.md",
+        "docs/engineering/maintenance.md",
+        "docs/engineering/records/skill-issues.md",
+        "docs/engineering/final-deliverables/README.md"
       ],
-      "maintenance": "Run the source checker (with --online) at Kickoff, after Team Updates and before events."
+      "maintenance": "Weekly: check_versions.py --online and check_sources.py --online (docs/engineering/maintenance.md); review records/skill-issues.md."
     },
     {
       "name": "frc-scouting-analytics",
@@ -574,7 +579,8 @@
     "Edit docs/engineering/skills-index.json, then run python -I .claude/skills/frc-team-operations/scripts/build_index.py to regenerate MASTER-INDEX.md. Never edit MASTER-INDEX.md by hand.",
     "CI (engineering-checks) fails if the index is stale, a skill or agent is missing, a path doesn't exist, or a PASS claim has no test-log row.",
     "After any skill change: run its script tests and update its verification entry. Trigger evals: rerun docs/engineering/validation/run_trigger_evals.py after changing a skill description.",
-    "Re-verify sources at Kickoff, each Team Update and each vendor release (sources.md)."
+    "Re-verify sources at Kickoff, each Team Update and each vendor release (sources.md).",
+    "Continuous improvement process and event freeze: docs/engineering/maintenance.md."
   ],
   "not_built": [
     {
