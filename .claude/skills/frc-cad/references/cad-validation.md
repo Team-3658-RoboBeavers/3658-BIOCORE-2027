@@ -21,5 +21,7 @@
 | 2026-12-26 | STL export (one part) | **PASS**: binary, 2,128 triangles, mesh volume 40,267 mm³ vs. exact 40,263 (0.01%) | `--stl` output |
 | 2026-12-26 | Revisions | **PASS**: v1 (4 in legs) and v2 (5 in legs) saved as separate versions with change notes | Artifact version history |
 | — | 3MF export | NOT TESTED (needs a `made by print` part) | — |
+| 2026-12-26 | Onshape client offline tests (URL parsing, documented signature string, nonce rules, no key leak, GET-only) | **PASS** 6/6 | `scripts/test_onshape_client.py` |
+| — | Onshape live read (whoami, documents, Part Studio mass) | NOT TESTED (waiting for an API key) | — |
 
 Add a row each time a CAD capability is used for the first time or a tool version changes.

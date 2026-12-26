@@ -46,7 +46,12 @@ Investigated 2026-12-26. Re-check when a tool, plan or connector changes.
 Rule: Onshape is the **source of truth** for the robot. A 3D Builds model is a design study
 until it's imported and reviewed there.
 
-## Enabling Onshape automation (optional, needs a decision)
+## Enabling Onshape automation
+Started 2026-12-26: read-only client `scripts/onshape_client.py` (GET only, request-signature
+auth, endpoints from Onshape's OpenAPI spec, server `api/v17`; 6 offline tests pass). Live calls
+NOT TESTED until a key exists. Setup: references/onshape-setup.md.
+
+Original plan:
 1. A mentor creates API keys in Onshape's developer portal (individual accounts: max 2 keys) and
    stores them as environment variables on the lead laptop. Never in the repo or chat.
 2. Claude writes a small client against the **API Explorer's** documented endpoints, starting
