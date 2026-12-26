@@ -102,12 +102,25 @@ without explicit approval from a team member for that specific action.
 - `.claude/agents/frc-rules-checker.md`: a read-only checker of game-rule claims against
   `docs/engineering/knowledge-base/game/` (manual, Team Updates, Q&A). Until the manual is added
   there, it reports every game claim as unverified.
+- More read-only agents (Phase 4): `frc-integration-auditor` (whole-robot budgets, CAN map,
+  interfaces), `frc-calc-verifier` (recomputes calculations with frc_calcs.py),
+  `frc-readiness-auditor` (safety, FMEA, event readiness), `frc-performance-analyst` (scouting,
+  logs and tests to ranked improvements) and `frc-docs-auditor` (stale facts, sources, untested
+  claims). When to run each: `docs/engineering/agent-workflow.md`. Agent verdicts are advice;
+  mentors and students decide.
 - Engineering skills (not robot code): `.claude/skills/frc-engineering-calcs/` (tested Python
   calculations; run `python -I .claude/skills/frc-engineering-calcs/scripts/test_frc_calcs.py`
   after changing them), `frc-robot-architecture/`, `frc-test-and-reliability/`, `frc-mechanism-design/`, `frc-cad/`,
   `frc-game-strategy/`, `frc-electrical/`, `frc-manufacturing/`, `frc-team-operations/` and
   `frc-scouting-analytics/`. Their sources,
   the team profile and the master skills index are in `docs/engineering/`.
+
+## Mentor mode
+
+When a student asks to learn ("teach me", "explain why", "help me figure out") rather than to get
+an answer: explain the principle first, ask them to predict the result before showing it, let
+them make the choice and explain the trade-offs of it, point out what to measure to check it, and
+leave the decision with them. Keep the same accuracy rules: no invented numbers or rules.
 
 This repo is the source of truth. The skill is also uploaded to the lead programmer's claude.ai
 account (so it works in chat on any device), and the agent has a personal copy on their laptop.

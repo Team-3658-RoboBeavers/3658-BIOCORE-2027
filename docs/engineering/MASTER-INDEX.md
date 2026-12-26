@@ -1,4 +1,4 @@
-# Master skills index, v6 (2026-12-26, Phase 3 CAD)
+# Master skills index, v7 (2026-12-26, Phase 4 agents)
 
 ## Skills
 
@@ -26,6 +26,13 @@
 | frc-code-reviewer | Java robot code (PRs) | In use since 2026-12-03 |
 | frc-design-reviewer | Mechanism, CAD, electrical, calculation packages (read-only, recomputes critical numbers) | **Built 2b**; loads in new sessions. NOT TESTED |
 | frc-rules-checker | Rule claims vs. the stored official manual, Team Updates, Q&A | **Built 2c**; status-gated until the manual is added. NOT TESTED |
+| frc-integration-auditor | Whole robot: budgets, CAN map, power channels, interfaces, conflicting facts | **Built 4**; read-only |
+| frc-calc-verifier | Recomputes calculations with frc_calcs.py (Python only) | **Built 4** |
+| frc-readiness-auditor | Safety, FMEA, batteries, spares, checklists before inspection and events | **Built 4**; read-only |
+| frc-performance-analyst | Scouting, match, log and test data to ranked improvements (Python only) | **Built 4** |
+| frc-docs-auditor | Sources, untested claims, stale facts, links, secrets (citation checker only) | **Built 4** |
+
+Roles, gates and sign-offs: `agent-workflow.md`. Education mentor role: "Mentor mode" in the robot repo `CLAUDE.md`.
 
 ## Routing: which skill for which request
 
