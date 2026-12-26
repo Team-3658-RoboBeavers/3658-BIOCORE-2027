@@ -99,6 +99,9 @@ without explicit approval from a team member for that specific action.
   `git diff main...HEAD` output (it can't run git) before opening a PR.
 - `.claude/agents/frc-design-reviewer.md`: a read-only reviewer for mechanism, CAD, electrical and
   calculation packages (not Java). Give it the design write-up, parameter table and calculations.
+- `.claude/agents/frc-rules-checker.md`: a read-only checker of game-rule claims against
+  `docs/engineering/knowledge-base/game/` (manual, Team Updates, Q&A). Until the manual is added
+  there, it reports every game claim as unverified.
 - Engineering skills (not robot code): `.claude/skills/frc-engineering-calcs/` (tested Python
   calculations; run `python -I .claude/skills/frc-engineering-calcs/scripts/test_frc_calcs.py`
   after changing them), `frc-robot-architecture/`, `frc-test-and-reliability/`, `frc-mechanism-design/`, `frc-cad/` and

@@ -30,7 +30,8 @@ Open questions -> Q&A candidates
 |---|---|---|---|---|---|
 
 After each Team Update, re-check every requirement and strategy claim that cites a changed rule.
-The frc-rules-checker agent (planned) automates the cross-check.
+Log rows go in `docs/engineering/knowledge-base/game/team-updates.md`. `scripts/check_citations.py`
+lists stale citations mechanically. The frc-rules-checker agent checks the claims themselves.
 
 ## Field coordinates warning (software)
 WPILib 2027.1 beta moved the field origin to the field center with +X toward blue (see

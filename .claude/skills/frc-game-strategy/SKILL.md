@@ -7,12 +7,13 @@ description: 2027 FRC BIOCORE game analysis and match strategy for Team 3658 - r
 
 ## Status gate: check first
 
-Before answering, check `docs/engineering/knowledge-base/game/` and sources.md (S-009, S-010).
-- **If the official 2027 manual is not there:** say so. Do not invent field geometry, scoring
+Before answering, read the `Manual status:` line in `docs/engineering/knowledge-base/game/README.md`
+and check sources.md (S-009, S-010).
+- **If it says NOT YET ADDED:** say so. Do not invent field geometry, scoring
   values, match timing, robot limits, game pieces or game-specific mechanisms. Not even
   "probably", and never from earlier seasons. Offer the methods and templates below with
   placeholders, or help set up for Kickoff.
-- **If it is there:** every rule claim cites the manual section or rule number and the manual
+- **If it names a manual version:** every rule claim cites the manual section or rule number and the manual
   version or Team Update that last changed it.
 
 ## Rules
@@ -37,8 +38,15 @@ Before answering, check `docs/engineering/knowledge-base/game/` and sources.md (
    candidate robot capability sets.
 4. Rank capabilities by expected points per match and by risk. Hand the result to
    frc-robot-architecture.
-5. Start the Team Update log (manual-analysis.md §Tracking).
+5. Start the Team Update log (`game/team-updates.md`).
+
+## Checking citations
+- `python .claude/skills/frc-game-strategy/scripts/check_citations.py docs .claude` lists citations
+  with no version tag and citations older than a Team Update or Q&A that changed that rule. Run it
+  after every Team Update. It has 6 tests.
+- The **frc-rules-checker** agent (read-only) checks whether claims match the stored rules. Use it
+  before design reviews, design freeze and events.
 
 ## Related skills
 frc-robot-architecture · frc-engineering-calcs · frc-scouting-analytics (planned) ·
-frc-rules-checker agent (planned, after Kickoff)
+frc-rules-checker agent

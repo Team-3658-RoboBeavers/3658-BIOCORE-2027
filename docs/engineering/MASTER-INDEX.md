@@ -1,4 +1,4 @@
-# Master skills index, v2 (2026-12-26, Phase 2b)
+# Master skills index, v3 (2026-12-26, Phase 2c pre-Kickoff)
 
 ## Skills
 
@@ -10,7 +10,7 @@
 | frc-test-and-reliability | A36, A39–A40, F08–F10, F13–F16, F19, D18–D19 | **Built 2a** (`.claude/skills/`) | Test plans, FMEA, failure analysis, design reviews, readiness | calcs, architecture | frc-code-reviewer, (frc-design-reviewer) | Content review only; triggering NOT TESTED |
 | frc-mechanism-design | A08–A23, A35 | **Built 2b** | Mechanism design questions | calcs, architecture | frc-design-reviewer | Content review only; triggering NOT TESTED |
 | frc-cad | A02–A07, A33, A37–A38 | **Built 2b** | CAD models, drawings, exports, BOM structure | 3D Builds artifact (verified), Onshape (NOT TESTED) | frc-design-reviewer | 3D Builds part, mass, STEP export and round trip PASS (references/cad-validation.md); triggering NOT TESTED |
-| frc-game-strategy | E01–E12, E18–E24 | **Shell built 2b**; content after Kickoff (2c) | Rules, scoring, match strategy | Official manual (S-009) | frc-rules-checker (2c) | 4/4 scoring-model tests pass; triggering NOT TESTED |
+| frc-game-strategy | E01–E12, E18–E24 | **Shell 2b; intake + citation checker 2c**; game content after Kickoff | Rules, scoring, match strategy | Official manual (S-009), knowledge-base/game/ | frc-rules-checker | 4/4 scoring-model + 6/6 citation-checker tests pass; triggering NOT TESTED |
 | frc-electrical | C01–C20, B38 | Planned 2d | Wiring, power, CAN, inspection | Manual electrical rules, repo CAN docs | frc-design-reviewer | — |
 | frc-manufacturing | A28–A32, A34, G01–G02, G10–G11 | Planned 2d | DFM, machining, printing, QC | team-profile.md shop tools | — | — |
 | frc-team-operations | G03–G09, G12–G17, G20 | Planned 2d | BOM, budget, schedule, pit, spares, packing | xlsx skill | — | — |
@@ -25,7 +25,7 @@
 |---|---|---|
 | frc-code-reviewer | Java robot code (PRs) | In use since 2026-12-03 |
 | frc-design-reviewer | Mechanism, CAD, electrical, calculation packages (read-only, recomputes critical numbers) | **Built 2b**; loads in new sessions. NOT TESTED |
-| frc-rules-checker | Rule claims vs. the official manual | Planned 2c (after Kickoff) |
+| frc-rules-checker | Rule claims vs. the stored official manual, Team Updates, Q&A | **Built 2c**; status-gated until the manual is added. NOT TESTED |
 
 ## Routing: which skill for which request
 
