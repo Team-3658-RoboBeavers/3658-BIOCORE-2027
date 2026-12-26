@@ -17,6 +17,7 @@ Rate each line **Ready / At risk / Not ready / NOT TESTED**, with evidence.
       fail-stopped behavior verified.
 - [ ] Fallback autonomous (simple, reliable) selected and tested.
 - [ ] A known-good previous build is available for rollback.
+- [ ] Release steps in frc-java references/release.md done (tag, notes, offline deploy check).
 
 ## Drive team
 - [ ] Practice hours logged. Cycle times measured in practice.
@@ -27,6 +28,10 @@ Rate each line **Ready / At risk / Not ready / NOT TESTED**, with evidence.
 - [ ] Spares list and tool kit packed (frc-team-operations), including spare Kraken X60 and X44
       motors with Talon FX firmware matching the robot's Phoenix version.
 - [ ] Repair procedures for the top 5 failure modes.
+
+## Timing (team-profile.md events)
+Run this assessment in schedule week 8 (Mar 6–11) before Chelsea (Mar 12–14), and again in the
+week before Lakeview (Apr 1–3) after the Chelsea fixes.
 
 ## Summary format
 Overall: Ready / Ready with risks / Not ready. Then the top 3 risks, each with mitigation and

@@ -1,4 +1,4 @@
-# Master skills index, v4 (2026-12-26, Phase 2d)
+# Master skills index, v5 (2026-12-26, Phase 2e)
 
 ## Skills
 
@@ -14,7 +14,7 @@
 | frc-electrical | C01–C20, B38 | **Built 2d**; rule values after Kickoff | Wiring, power, CAN, inspection | Manual electrical rules, repo CAN docs | frc-design-reviewer, frc-rules-checker | awg_ohm_per_m test passes; triggering NOT TESTED |
 | frc-manufacturing | A28–A32, A34, G01–G02, G10–G11 | **Built 2d**; shop tools recorded (router, printers, mill, lathe, drill press) | DFM, machining, printing, QC | team-profile.md shop tools (OPEN) | frc-design-reviewer | Content review only; triggering NOT TESTED |
 | frc-team-operations | G03–G09, G12–G17, G20 | **Built 2d**; dates and budget OPEN | BOM, budget, schedule, pit, spares, packing | xlsx skill | — | Content review only; triggering NOT TESTED |
-| frc-scouting-analytics | E13–E17, F20, H13, B50 | Planned 2e | Scouting, pick lists, match data | Manual | — | — |
+| frc-scouting-analytics | E13–E17, F20, H13, B50 | **Built 2e** (core); game fields after Kickoff | Scouting, pick lists, match data | TBA API v3 (verified docs), manual | — | 5/5 analytics tests pass (OPR recovers known contributions); triggering NOT TESTED |
 | Teaching (G18–G19) | — | Folded into every skill ("Explaining to students") | — | — | — | — |
 | Advanced research (H01–H04, H08–H10, H12, H14–H15) | H | Deferred: needs a competitive-benefit case first | — | — | — | — |
 | Not our stack: B03 C++, B04 RobotPy, B22 Limelight, B32 AdvantageKit, B40 REV, B13 PathPlanner | B | Not needed. Verify against the stack before adopting | — | — | — | — |

@@ -75,6 +75,7 @@ performance, (3) code students can maintain, (4) fast practical progress.**
 - Motor control, FOC, gains and current limits: [references/control-tuning.md](references/control-tuning.md).
   Vision pose fusion: [references/pose-fusion.md](references/pose-fusion.md). Logs:
   [references/log-analysis.md](references/log-analysis.md). Autonomous: repo `docs/Choreo-Autonomous.md`.
+  Competition releases and event hotfixes: [references/release.md](references/release.md).
 
 ## 5. Workflow for a change
 

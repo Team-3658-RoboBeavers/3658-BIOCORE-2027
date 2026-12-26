@@ -1,0 +1,12 @@
+[
+  {"query": "Design a scouting form we can use at Chelsea.", "should_trigger": true},
+  {"query": "Compute OPR for every team at the event from the match results.", "should_trigger": true},
+  {"query": "Build our pick list for alliance selection.", "should_trigger": true},
+  {"query": "How should a team of 12 students staff scouting and the pit at the same time?", "should_trigger": true},
+  {"query": "Pull the team list and match results from The Blue Alliance.", "should_trigger": true},
+  {"query": "Write a strategy brief for our next qualification match against 33 and 67.", "should_trigger": true},
+  {"query": "What are the BIOCORE scoring rules?", "should_trigger": false},
+  {"query": "Tune the arm PID gains.", "should_trigger": false},
+  {"query": "Make a packing list for Lakeview.", "should_trigger": false},
+  {"query": "Which motor should drive the intake?", "should_trigger": false}
+]
