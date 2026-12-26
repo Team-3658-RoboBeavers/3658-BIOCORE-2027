@@ -108,6 +108,8 @@ without explicit approval from a team member for that specific action.
   logs and tests to ranked improvements) and `frc-docs-auditor` (stale facts, sources, untested
   claims). When to run each: `docs/engineering/agent-workflow.md`. Agent verdicts are advice;
   mentors and students decide.
+- Season workflow: `docs/engineering/robot-workflow.md` (13 stages from game analysis to at-event
+  improvement), outputs in `docs/engineering/season/` and `docs/engineering/records/`.
 - Engineering skills (not robot code): `.claude/skills/frc-engineering-calcs/` (tested Python
   calculations; run `python -I .claude/skills/frc-engineering-calcs/scripts/test_frc_calcs.py`
   after changing them), `frc-robot-architecture/`, `frc-test-and-reliability/`, `frc-mechanism-design/`, `frc-cad/`,

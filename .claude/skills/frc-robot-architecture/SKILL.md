@@ -60,3 +60,10 @@ discuss where they differ. The value is in the argument about the weights, not i
 
 frc-engineering-calcs · frc-test-and-reliability (prototype plans, FMEA, design reviews) ·
 frc-game-strategy (2b) · frc-mechanism-design (2b) · frc-cad (2b) · frc-java
+
+## Season workflow
+The 13-stage workflow (game → requirements → concepts → architecture → CAD → electrical →
+software → simulation → test → integration → optimization → competition prep → at-event
+improvement) is in `docs/engineering/robot-workflow.md`, with outputs in `docs/engineering/season/`
+and `records/`. Check the tracker with
+`python -I .claude/skills/frc-robot-architecture/scripts/check_workflow.py`.

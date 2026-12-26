@@ -1,4 +1,4 @@
-# Master skills index, v8 (2026-12-26, Phase 5 knowledge base)
+# Master skills index, v9 (2026-12-26, Phase 6 workflow)
 
 ## Skills
 
@@ -50,6 +50,10 @@ Roles, gates and sign-offs: `agent-workflow.md`. Education mentor role: "Mentor 
 | "Will the robot tip with the elevator up?" | **frc-engineering-calcs** | architecture budgets.md |
 
 Script test results: `records/test-log.md`.
+
+Workflow (Phase 6): `robot-workflow.md` (13 stages: outputs, skills, agents, done-when, sign-off),
+`season/` templates and `season/status.md` tracker (checked by
+`frc-robot-architecture/scripts/check_workflow.py`), record templates in `records/`.
 
 Knowledge base (Phase 5): `knowledge-base/catalog.md` (18 categories), `sources.md` (44 sources with
 season, hardware, software version, type, status, review date; checked by
