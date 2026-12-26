@@ -26,3 +26,6 @@ Thumbs.db
 # Phoenix desktop simulation state and signal logs.
 ctre_sim/
 logs/
+
+# Python bytecode from Claude skill scripts
+__pycache__/

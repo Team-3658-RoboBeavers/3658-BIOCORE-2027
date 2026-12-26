@@ -1,0 +1,42 @@
+[
+  {
+    "query": "Help us decide between an elevator and an arm for scoring high.",
+    "should_trigger": true
+  },
+  {
+    "query": "Kickoff is tomorrow, how should we go from the game to a robot design?",
+    "should_trigger": true
+  },
+  {
+    "query": "Build a weighted decision matrix for our three robot concepts.",
+    "should_trigger": true
+  },
+  {
+    "query": "Set up a weight budget for the robot.",
+    "should_trigger": true
+  },
+  {
+    "query": "Should we add a climber or spend the time on a faster intake?",
+    "should_trigger": true
+  },
+  {
+    "query": "Write measurable robot requirements from our strategy priorities.",
+    "should_trigger": true
+  },
+  {
+    "query": "What's the stall torque of a Kraken X44?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our intake bolt sheared, why?",
+    "should_trigger": false
+  },
+  {
+    "query": "Tune the swerve steering PID.",
+    "should_trigger": false
+  },
+  {
+    "query": "Make a spreadsheet of our budget expenses.",
+    "should_trigger": false
+  }
+]

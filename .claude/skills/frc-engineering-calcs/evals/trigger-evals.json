@@ -1,0 +1,42 @@
+[
+  {
+    "query": "What gear ratio should we use on a 2 Kraken X60 elevator lifting 12 kg 1.3 m with a 1 inch drum?",
+    "should_trigger": true
+  },
+  {
+    "query": "Will our robot tip if the CG is 0.6 m high and 0.3 m from the bumper edge when we brake hard?",
+    "should_trigger": true
+  },
+  {
+    "query": "How much will a 1x2 aluminum tube sag if it's a 30 inch cantilever with 20 lbs on the end?",
+    "should_trigger": true
+  },
+  {
+    "query": "What launch speed do we need to hit a target 4 m away and 2 m up at 50 degrees?",
+    "should_trigger": true
+  },
+  {
+    "query": "Check my math: I got 18 ft/s free speed for our swerve.",
+    "should_trigger": true
+  },
+  {
+    "query": "How many amps will the arm draw holding horizontal?",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a Commands v3 mechanism for the intake.",
+    "should_trigger": false
+  },
+  {
+    "query": "Make a pit packing list for our first event.",
+    "should_trigger": false
+  },
+  {
+    "query": "Summarize the rules about bumpers.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix this Java compile error in RobotContainer.",
+    "should_trigger": false
+  }
+]
