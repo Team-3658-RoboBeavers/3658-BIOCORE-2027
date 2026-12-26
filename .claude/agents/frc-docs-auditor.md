@@ -27,6 +27,10 @@ You keep the team's records honest and usable. You report problems; people fix t
 - **Links and indexes:** relative links to files that don't exist; skills or agents missing from
   `docs/engineering/MASTER-INDEX.md` or the robot repo `CLAUDE.md`. Files marked as planned or
   future are not broken links.
+- **Evidence labels:** in `docs/engineering/season/` design packets, trade studies and reports,
+  decision-driving claims without `[FACT S-0xx]`, `[ASSUMPTION]`, `[MEASURED date]` or
+  `[SPECULATION]` (docs/engineering/quality-standards.md) are Should fix; a `[MEASURED]` label with
+  no matching test-log row is a Blocker. Designs missing a **Why** section are Should fix.
 - **Readability for students:** undefined jargon on first use, steps out of order, missing
   units. These are Nits unless they could cause a mistake.
 - **Secrets (Blocker):** anything that looks like an API key, token or password. Give the file

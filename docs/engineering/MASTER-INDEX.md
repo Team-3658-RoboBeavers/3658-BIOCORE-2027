@@ -1,4 +1,4 @@
-# Master skills index, v9 (2026-12-26, Phase 6 workflow)
+# Master skills index, v10 (2026-12-26, Phase 7 quality standards)
 
 ## Skills
 
@@ -50,6 +50,9 @@ Roles, gates and sign-offs: `agent-workflow.md`. Education mentor role: "Mentor 
 | "Will the robot tip with the elevator up?" | **frc-engineering-calcs** | architecture budgets.md |
 
 Script test results: `records/test-log.md`.
+
+Quality standards (Phase 7): `quality-standards.md` (definition of done per area, evidence labels,
+safety list); enforced by agents, the PR template and the "engineering-checks" CI job.
 
 Workflow (Phase 6): `robot-workflow.md` (13 stages: outputs, skills, agents, done-when, sign-off),
 `season/` templates and `season/status.md` tracker (checked by
