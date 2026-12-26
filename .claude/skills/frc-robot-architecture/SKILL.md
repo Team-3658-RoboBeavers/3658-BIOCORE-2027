@@ -46,6 +46,8 @@ write down the weights *before* scoring.
 
 - Drivetrain: SDS MK5i swerve, Kraken X60 drive and X44 steer (robot repo CLAUDE.md, "proposed").
   Ratio not verified (see frc-engineering-calcs references/motor-data.md).
+- **Motors: Kraken X60 and X44 only** (team decision 2026-12-26). Count motors per concept in those
+  terms for weight (≈1.2 lb / 0.75 lb each), cost, CAN load and the current budget.
 - Controller: Systemcore. Vision: PhotonVision, 4 cameras on 2 Orange Pi 5s.
 - Shop tools, budget, team size: **not yet recorded** in `docs/engineering/knowledge-base/team-profile.md`. Ask before assuming.
 

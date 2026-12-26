@@ -89,6 +89,35 @@ MOTORS: dict[str, DCMotor] = {
 }
 
 
+# Team decision 2026-12-26: every motor is a Kraken X60 or X44, and the team has Phoenix Pro, so FOC
+# data is the default. Check designs with foc=False too, in case a device's license isn't active.
+TEAM_MOTORS = ("x60", "x44")
+
+
+def team_motor(model: str, foc: bool = True) -> DCMotor:
+    model = model.lower().replace("kraken", "").replace("_", "").strip()
+    if model not in TEAM_MOTORS:
+        raise ValueError(f"team uses only Kraken X60/X44, not {model!r}")
+    return MOTORS[f"kraken_{model}" + ("_foc" if foc else "")]
+
+
+_SDS_MK5I = ("SDS MK5i product page + gear-ratio image (MK5n_Gear_Ratios.png), read 2026-12-26: "
+             "https://www.swervedrivespecialties.com/products/mk5i-swerve-module")
+
+# Exact ratios from the published tooth counts; SDS rounds them to 7.03 / 6.03 / 5.27.
+# Wheel diameter is the nominal 4 in tread OD; effective diameter shrinks with wear, so measure it.
+SDS_MK5I = {
+    "drive_ratio": {
+        "R1": (54 / 12) * (25 / 32) * (30 / 15),
+        "R2": (54 / 14) * (25 / 32) * (30 / 15),
+        "R3": (54 / 16) * (25 / 32) * (30 / 15),
+    },
+    "steer_ratio": 26.0,
+    "wheel_diameter_m": 4 * 0.0254,
+    "source": _SDS_MK5I,
+}
+
+
 # ---------------------------------------------------------------- drivetrain
 def drive_free_speed_mps(motor: DCMotor, ratio: float, wheel_diameter_m: float) -> float:
     """Theoretical free speed. Real robots typically reach noticeably less: measure it."""
@@ -248,6 +277,18 @@ def battery_terminal_voltage(open_circuit_v: float, total_current_a: float, resi
 
 def wire_voltage_drop(current_a: float, length_m_round_trip: float, ohm_per_m: float) -> float:
     return current_a * length_m_round_trip * ohm_per_m
+
+
+def awg_ohm_per_m(awg: int, temp_c: float = 20.0) -> float:
+    """Resistance of solid-equivalent annealed copper of a given AWG size.
+
+    Diameter from the AWG definition (ASTM B258): d = 0.127 mm * 92**((36 - n) / 39).
+    Resistivity: IACS annealed copper, 1.7241e-8 ohm*m at 20 C, coefficient 0.00393 per C.
+    Stranded wire runs a few percent higher; prefer the wire maker's ohm/m when it's known.
+    """
+    d_m = 0.127e-3 * 92 ** ((36 - awg) / 39)
+    rho = 1.7241e-8 * (1 + 0.00393 * (temp_c - 20.0))
+    return rho / (math.pi * d_m ** 2 / 4)
 
 
 # ---------------------------------------------------------------- sensitivity

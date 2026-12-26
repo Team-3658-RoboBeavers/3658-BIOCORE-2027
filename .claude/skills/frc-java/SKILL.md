@@ -22,6 +22,8 @@ performance, (3) code students can maintain, (4) fast practical progress.**
    - Command framework: v2 (`edu.wpi.first.wpilibj2.command`, `Subsystem`) vs v3
      (`org.wpilib.command3`, `Mechanism`). They are not interchangeable.
    - Java version, test framework, CI workflow, safety/commissioning flags in `Constants`.
+   - Hardware policies in `CLAUDE.md` (for 3658 in 2027: all motors are Kraken X60/X44 on Phoenix 6
+     `TalonFX`; every CTRE device has a 2027 Phoenix Pro license activated in Tuner X, so FOC is the normal mode).
 3. If the repo has no `CLAUDE.md`, propose one after the first survey.
 
 ## 2. Verify APIs and season facts. Never guess.
@@ -70,6 +72,10 @@ performance, (3) code students can maintain, (4) fast practical progress.**
   `org.wpilib.telemetry.Telemetry.log(...)` (duplicates are skipped automatically).
 - Comments explain *why* (a non-obvious decision or workaround), not *what*.
 - For framework-specific patterns see [references/commands-v3.md](references/commands-v3.md).
+- Motor control, FOC, gains and current limits: [references/control-tuning.md](references/control-tuning.md).
+  Vision pose fusion: [references/pose-fusion.md](references/pose-fusion.md). Logs:
+  [references/log-analysis.md](references/log-analysis.md). Autonomous: repo `docs/Choreo-Autonomous.md`.
+  Competition releases and event hotfixes: [references/release.md](references/release.md).
 
 ## 5. Workflow for a change
 

@@ -33,6 +33,14 @@ unless you ran it and saw the result.
 ## Hardware (proposed, not yet discovered on a real robot)
 
 - SDS MK5i L2 swerve: Kraken X60 drive, Kraken X44 steer, CANcoders, Pigeon2, all on `CAN_S0`.
+- **Motor policy (team decision, 2026-12-26): every motor on the robot is a Kraken X60 or a Kraken
+  X44**, each with its integrated Talon FX, controlled with Phoenix 6 `TalonFX`. No other motors or
+  motor controllers without a reviewed change request. **CTRE licenses: the team holds 2027-season Phoenix Pro
+  licenses for all its CTRE devices, registered with CTRE and activated on each device in Phoenix
+  Tuner X** (team, 2026-12-26). So Field Oriented Control (FOC, Pro-only) is the normal mode. Per CTRE,
+  Pro features work only when device firmware and the Phoenix API match the license year. The repo
+  pins Phoenix `26.70.0-alpha-2`; confirm in Tuner X that each device shows Pro active on that
+  firmware. A replacement device needs its license activated before it goes on the robot.
 - `CAN_S1` intake, `CAN_S2` indexer (empty mechanism stubs), `CAN_S3` scoring and `CAN_S4`
   auxiliary reserved. Bus objects live in `RobotCAN.java`; IDs are unique per bus.
 - Four PhotonVision cameras (`3658-front/rear/left/right`) on two Orange Pi 5s.
@@ -89,10 +97,30 @@ without explicit approval from a team member for that specific action.
   patterns, review checklist). It loads automatically for FRC work or with `/frc-java`.
 - `.claude/agents/frc-code-reviewer.md`: a read-only robot-safety reviewer. Give it the
   `git diff main...HEAD` output (it can't run git) before opening a PR.
+- `.claude/agents/frc-design-reviewer.md`: a read-only reviewer for mechanism, CAD, electrical and
+  calculation packages (not Java). Give it the design write-up, parameter table and calculations.
+- `.claude/agents/frc-rules-checker.md`: a read-only checker of game-rule claims against
+  `docs/engineering/knowledge-base/game/` (manual, Team Updates, Q&A). Until the manual is added
+  there, it reports every game claim as unverified.
+- More read-only agents (Phase 4): `frc-integration-auditor` (whole-robot budgets, CAN map,
+  interfaces), `frc-calc-verifier` (recomputes calculations with frc_calcs.py),
+  `frc-readiness-auditor` (safety, FMEA, event readiness), `frc-performance-analyst` (scouting,
+  logs and tests to ranked improvements) and `frc-docs-auditor` (stale facts, sources, untested
+  claims). When to run each: `docs/engineering/agent-workflow.md`. Agent verdicts are advice;
+  mentors and students decide.
 - Engineering skills (not robot code): `.claude/skills/frc-engineering-calcs/` (tested Python
   calculations; run `python -I .claude/skills/frc-engineering-calcs/scripts/test_frc_calcs.py`
-  after changing them), `frc-robot-architecture/` and `frc-test-and-reliability/`. Their sources,
+  after changing them), `frc-robot-architecture/`, `frc-test-and-reliability/`, `frc-mechanism-design/`, `frc-cad/`,
+  `frc-game-strategy/`, `frc-electrical/`, `frc-manufacturing/`, `frc-team-operations/` and
+  `frc-scouting-analytics/`. Their sources,
   the team profile and the master skills index are in `docs/engineering/`.
+
+## Mentor mode
+
+When a student asks to learn ("teach me", "explain why", "help me figure out") rather than to get
+an answer: explain the principle first, ask them to predict the result before showing it, let
+them make the choice and explain the trade-offs of it, point out what to measure to check it, and
+leave the decision with them. Keep the same accuracy rules: no invented numbers or rules.
 
 This repo is the source of truth. The skill is also uploaded to the lead programmer's claude.ai
 account (so it works in chat on any device), and the agent has a personal copy on their laptop.

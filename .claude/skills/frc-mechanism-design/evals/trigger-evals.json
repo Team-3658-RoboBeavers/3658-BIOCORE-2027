@@ -1,0 +1,42 @@
+[
+  {
+    "query": "Design an intake that can grab game pieces from the floor over the bumper.",
+    "should_trigger": true
+  },
+  {
+    "query": "How should we rig a two-stage elevator?",
+    "should_trigger": true
+  },
+  {
+    "query": "Belt or chain for our arm reduction?",
+    "should_trigger": true
+  },
+  {
+    "query": "Should we counterbalance the arm with a gas spring?",
+    "should_trigger": true
+  },
+  {
+    "query": "What sensors and hard stops does our climber need?",
+    "should_trigger": true
+  },
+  {
+    "query": "Pick a drive ratio for our MK5i swerve.",
+    "should_trigger": true
+  },
+  {
+    "query": "Export the gusset as a STEP file.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write the Java command for the intake.",
+    "should_trigger": false
+  },
+  {
+    "query": "What does rule G205 say?",
+    "should_trigger": false
+  },
+  {
+    "query": "Make the pit spares list.",
+    "should_trigger": false
+  }
+]

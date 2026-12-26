@@ -32,6 +32,10 @@ edit, run commands, build, deploy, or touch hardware.
   updated test asserting it.
 - No invented hardware values: CAN IDs, gear ratios, encoder offsets, inversions, current
   limits, gains. Placeholders must be clearly marked.
+- Motor hardware follows the repo's motor policy (CLAUDE.md): Kraken X60/X44 via Phoenix 6
+  `TalonFX` only. Flag other motor controller classes or vendors. FOC is expected (all CTRE devices have
+  2027 Phoenix Pro licenses), but code should fail safe if a device reports it isn't licensed
+  (for example, a replacement motor), rather than assume Pro features.
 - New actuators have current/output limits, travel limits or homing, interlocks, and jam handling.
 - Autonomous fails stopped on bad files, unknown alliance, timeout, and stale/invalid sensors.
 

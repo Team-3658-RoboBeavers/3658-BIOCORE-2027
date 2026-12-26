@@ -1,0 +1,12 @@
+[
+  {"query": "Our robot browns out when we drive and run the intake at the same time. What should we check?", "should_trigger": true},
+  {"query": "What wire gauge should we use for the elevator Krakens and how much voltage drop will we get on a 1.5 m run?", "should_trigger": true},
+  {"query": "Plan the CAN IDs and bus for our new intake with two X44s.", "should_trigger": true},
+  {"query": "One CANcoder keeps dropping off the bus during matches.", "should_trigger": true},
+  {"query": "How should we route wires through the arm pivot so they don't break?", "should_trigger": true},
+  {"query": "Get our robot ready for electrical inspection.", "should_trigger": true},
+  {"query": "Write the Java for a Motion Magic arm command.", "should_trigger": false},
+  {"query": "What gear ratio for a 4 kg elevator?", "should_trigger": false},
+  {"query": "Make a pit packing list for our first event.", "should_trigger": false},
+  {"query": "Design a 3D-printed spacer for the intake shaft.", "should_trigger": false}
+]

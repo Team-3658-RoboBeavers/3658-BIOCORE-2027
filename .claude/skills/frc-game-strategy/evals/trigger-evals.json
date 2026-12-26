@@ -1,0 +1,42 @@
+[
+  {
+    "query": "What are the scoring rules in the 2027 game?",
+    "should_trigger": true
+  },
+  {
+    "query": "How many points is the endgame worth this year?",
+    "should_trigger": true
+  },
+  {
+    "query": "Build an expected points model for our robot concepts.",
+    "should_trigger": true
+  },
+  {
+    "query": "Team Update 2 changed the extension rule, what do we need to change?",
+    "should_trigger": true
+  },
+  {
+    "query": "Should we play defense in eliminations?",
+    "should_trigger": true
+  },
+  {
+    "query": "What's the best autonomous strategy for BIOCORE?",
+    "should_trigger": true
+  },
+  {
+    "query": "Calculate the shooter exit velocity.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a test plan for the intake.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix the CAN error on the drivetrain.",
+    "should_trigger": false
+  },
+  {
+    "query": "Model a bracket in CAD.",
+    "should_trigger": false
+  }
+]

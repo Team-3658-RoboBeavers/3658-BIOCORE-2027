@@ -32,6 +32,18 @@ class MotorModel(unittest.TestCase):
         self.assertAlmostEqual(g.free_speed_rpm, 6000)
         self.assertAlmostEqual(g.kt, X60.kt)
 
+    def test_awg_resistance_matches_standard_table(self):
+        # Standard solid-copper values at 20 C (mohm/m): 6 AWG 1.296, 10 AWG 3.277, 12 AWG 5.211, 18 AWG 20.95
+        for awg, mohm in ((6, 1.296), (10, 3.277), (12, 5.211), (18, 20.95)):
+            self.assertAlmostEqual(fc.awg_ohm_per_m(awg) * 1000, mohm, delta=mohm * 0.005)
+        self.assertGreater(fc.awg_ohm_per_m(12, temp_c=60), fc.awg_ohm_per_m(12))
+
+    def test_team_motor_policy(self):
+        self.assertIs(fc.team_motor("x60"), fc.MOTORS["kraken_x60_foc"])  # Pro licensed: FOC default
+        self.assertIs(fc.team_motor("Kraken X44", foc=False), fc.MOTORS["kraken_x44"])
+        with self.assertRaises(ValueError):
+            fc.team_motor("neo")
+
     def test_every_motor_has_a_source(self):
         for m in fc.MOTORS.values():
             self.assertTrue(m.source.startswith("WCP docs"), m.name)
@@ -42,6 +54,17 @@ class Drivetrain(unittest.TestCase):
         # 6000 rpm / 6 = 1000 rpm at a 4 in wheel -> pi*0.1016 m * 1000/60
         v = fc.drive_free_speed_mps(X60, 6.0, 4 * fc.IN)
         self.assertAlmostEqual(v, math.pi * 0.1016 * 1000 / 60, places=9)
+
+    def test_matches_sds_published_mk5i_free_speeds(self):
+        # SDS gear-ratio table, Kraken X60 rows (ft/s, rounded to 0.1)
+        published = {("kraken_x60_foc", "R1"): 14.4, ("kraken_x60_foc", "R2"): 16.8,
+                     ("kraken_x60_foc", "R3"): 19.2, ("kraken_x60", "R1"): 14.9,
+                     ("kraken_x60", "R2"): 17.4, ("kraken_x60", "R3"): 19.9}
+        mk5i = fc.SDS_MK5I
+        for (motor, ratio), fps in published.items():
+            v = fc.drive_free_speed_mps(fc.MOTORS[motor], mk5i["drive_ratio"][ratio],
+                                        mk5i["wheel_diameter_m"])
+            self.assertAlmostEqual(v / 0.3048, fps, delta=0.05, msg=(motor, ratio))
 
     def test_traction_limit(self):
         self.assertAlmostEqual(fc.traction_limit_n(50, 1.0), 50 * 9.80665)

@@ -1,0 +1,12 @@
+[
+  {"query": "Make a BOM template for the robot with costs and order status.", "should_trigger": true},
+  {"query": "What spares should we bring to our first event?", "should_trigger": true},
+  {"query": "Build a schedule from Kickoff to our first competition.", "should_trigger": true},
+  {"query": "Make a pit packing list.", "should_trigger": true},
+  {"query": "How should we set up our pit and run between-match checks?", "should_trigger": true},
+  {"query": "Track our budget and what's been ordered from WCP.", "should_trigger": true},
+  {"query": "Design an elevator for a 5 kg load.", "should_trigger": false},
+  {"query": "Our robot browns out when the shooter spins up.", "should_trigger": false},
+  {"query": "Which 3D printing material for a motor mount?", "should_trigger": false},
+  {"query": "Explain the scoring rules for BIOCORE.", "should_trigger": false}
+]

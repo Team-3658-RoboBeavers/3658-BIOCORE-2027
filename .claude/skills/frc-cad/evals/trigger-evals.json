@@ -1,0 +1,42 @@
+[
+  {
+    "query": "Model a gusset plate for 2x1 tube in CAD.",
+    "should_trigger": true
+  },
+  {
+    "query": "Make a CAD-ready parameter table for the intake side plates.",
+    "should_trigger": true
+  },
+  {
+    "query": "Export the arm plate as STEP so we can import it into Onshape.",
+    "should_trigger": true
+  },
+  {
+    "query": "What does our elevator carriage weigh in CAD?",
+    "should_trigger": true
+  },
+  {
+    "query": "Check if the arm hits the bumper anywhere in its range in the CAD.",
+    "should_trigger": true
+  },
+  {
+    "query": "Set up a BOM structure for our CAD parts.",
+    "should_trigger": true
+  },
+  {
+    "query": "Calculate the arm holding current.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which robot concept should we build?",
+    "should_trigger": false
+  },
+  {
+    "query": "Tune the shooter velocity PID.",
+    "should_trigger": false
+  },
+  {
+    "query": "Summarize Team Update 3.",
+    "should_trigger": false
+  }
+]
