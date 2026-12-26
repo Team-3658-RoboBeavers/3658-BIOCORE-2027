@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "updated": "2026-12-26",
   "phase": "Phase 8 master index",
   "skills": [
@@ -22,8 +22,10 @@
         "WPILib simulation"
       ],
       "verification": {
-        "summary": "In use since 2026-12-03 (claude.ai and robot repo). Triggering NOT TESTED in evals.",
-        "evidence": []
+        "summary": "In use since 2026-12-03 (claude.ai and robot repo). Triggering measured: 5/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26).",
+        "evidence": [
+          "docs/engineering/validation/validation-report.md"
+        ]
       },
       "docs": [
         ".claude/skills/frc-java/references/commands-v3.md",
@@ -52,10 +54,11 @@
         ".claude/skills/frc-engineering-calcs/scripts/frc_calcs.py"
       ],
       "verification": {
-        "summary": "Script tests PASS 27/27 (includes SDS published MK5i free speeds). Triggering NOT TESTED.",
+        "summary": "Script tests PASS 27/27 (includes SDS published MK5i free speeds). Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26).",
         "evidence": [
           "docs/engineering/records/test-log.md",
-          ".claude/skills/frc-engineering-calcs/scripts/test_frc_calcs.py"
+          ".claude/skills/frc-engineering-calcs/scripts/test_frc_calcs.py",
+          "docs/engineering/validation/validation-report.md"
         ]
       },
       "docs": [
@@ -84,10 +87,11 @@
         ".claude/skills/frc-robot-architecture/scripts/check_workflow.py"
       ],
       "verification": {
-        "summary": "Workflow checker tests PASS 5/5; content review only. Triggering NOT TESTED.",
+        "summary": "Workflow checker tests PASS 5/5; content review only. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 1/2 (Phase 9, 2026-12-26).",
         "evidence": [
           "docs/engineering/records/test-log.md",
-          ".claude/skills/frc-robot-architecture/scripts/test_check_workflow.py"
+          ".claude/skills/frc-robot-architecture/scripts/test_check_workflow.py",
+          "docs/engineering/validation/validation-report.md"
         ]
       },
       "docs": [
@@ -120,8 +124,10 @@
         "docs/engineering/records/test-log.md"
       ],
       "verification": {
-        "summary": "Content review only. Triggering NOT TESTED.",
-        "evidence": []
+        "summary": "Content review only. Triggering measured: 4/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26).",
+        "evidence": [
+          "docs/engineering/validation/validation-report.md"
+        ]
       },
       "docs": [
         ".claude/skills/frc-test-and-reliability/references/test-plan.md",
@@ -149,9 +155,10 @@
         ".claude/skills/frc-engineering-calcs/scripts/frc_calcs.py"
       ],
       "verification": {
-        "summary": "Content review only; calc-verifier trial found its numeric claims consistent. Triggering NOT TESTED.",
+        "summary": "Content review only; calc-verifier trial found its numeric claims consistent. Triggering measured: 5/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26).",
         "evidence": [
-          "docs/engineering/records/test-log.md"
+          "docs/engineering/records/test-log.md",
+          "docs/engineering/validation/validation-report.md"
         ]
       },
       "docs": [
@@ -187,11 +194,12 @@
         "Onshape (by hand)"
       ],
       "verification": {
-        "summary": "3D Builds part, assembly, clash, mass, STEP, STL, revisions and vendor STEP import PASS; Onshape live auth and document list PASS; Onshape client offline tests PASS 6/6; 3MF and Onshape mass NOT TESTED. Triggering NOT TESTED.",
+        "summary": "3D Builds part, assembly, clash, mass, STEP, STL, revisions and vendor STEP import PASS; Onshape live auth and document list PASS; Onshape client offline tests PASS 6/6; 3MF and Onshape mass NOT TESTED. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 1/2 (Phase 9, 2026-12-26).",
         "evidence": [
           ".claude/skills/frc-cad/references/cad-validation.md",
           "docs/engineering/records/test-log.md",
-          ".claude/skills/frc-cad/scripts/test_onshape_client.py"
+          ".claude/skills/frc-cad/scripts/test_onshape_client.py",
+          "docs/engineering/validation/validation-report.md"
         ]
       },
       "docs": [
@@ -221,11 +229,12 @@
         ".claude/skills/frc-game-strategy/scripts/check_citations.py"
       ],
       "verification": {
-        "summary": "Scoring model tests PASS 4/4; citation checker tests PASS 6/6. Game content pending until Kickoff. Triggering NOT TESTED.",
+        "summary": "Scoring model tests PASS 4/4; citation checker tests PASS 6/6. Game content pending until Kickoff. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26).",
         "evidence": [
           "docs/engineering/records/test-log.md",
           ".claude/skills/frc-game-strategy/scripts/test_match_model.py",
-          ".claude/skills/frc-game-strategy/scripts/test_check_citations.py"
+          ".claude/skills/frc-game-strategy/scripts/test_check_citations.py",
+          "docs/engineering/validation/validation-report.md"
         ]
       },
       "docs": [
@@ -254,9 +263,10 @@
         ".claude/skills/frc-engineering-calcs/scripts/frc_calcs.py"
       ],
       "verification": {
-        "summary": "Wire-resistance function covered by the calcs tests (PASS); content review only. Rule values after Kickoff. Triggering NOT TESTED.",
+        "summary": "Wire-resistance function covered by the calcs tests (PASS); content review only. Rule values after Kickoff. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26).",
         "evidence": [
-          "docs/engineering/records/test-log.md"
+          "docs/engineering/records/test-log.md",
+          "docs/engineering/validation/validation-report.md"
         ]
       },
       "docs": [
@@ -282,8 +292,10 @@
         "Team shop tools (team-profile.md)"
       ],
       "verification": {
-        "summary": "Content review only. Triggering NOT TESTED.",
-        "evidence": []
+        "summary": "Content review only. Triggering measured: 6/6 should-load, 4/4 should-not-load (Phase 9, 2026-12-26).",
+        "evidence": [
+          "docs/engineering/validation/validation-report.md"
+        ]
       },
       "docs": [
         ".claude/skills/frc-manufacturing/references/dfm.md",
@@ -312,11 +324,12 @@
         "xlsx skill (spreadsheets)"
       ],
       "verification": {
-        "summary": "Source checker tests PASS 6/6; index builder tests PASS 5/5; registry and index checks PASS. Triggering NOT TESTED.",
+        "summary": "Source checker tests PASS 6/6; index builder tests PASS 5/5; registry and index checks PASS. Triggering measured: 6/6 should-load, 4/4 should-not-load (Phase 9, 2026-12-26).",
         "evidence": [
           "docs/engineering/records/test-log.md",
           ".claude/skills/frc-team-operations/scripts/test_check_sources.py",
-          ".claude/skills/frc-team-operations/scripts/test_build_index.py"
+          ".claude/skills/frc-team-operations/scripts/test_build_index.py",
+          "docs/engineering/validation/validation-report.md"
         ]
       },
       "docs": [
@@ -344,10 +357,11 @@
         ".claude/skills/frc-scouting-analytics/scripts/scouting_analytics.py"
       ],
       "verification": {
-        "summary": "Analytics tests PASS 5/5 (OPR recovers known contributions). Game fields after Kickoff. Triggering NOT TESTED.",
+        "summary": "Analytics tests PASS 5/5 (OPR recovers known contributions). Game fields after Kickoff. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26).",
         "evidence": [
           "docs/engineering/records/test-log.md",
-          ".claude/skills/frc-scouting-analytics/scripts/test_scouting_analytics.py"
+          ".claude/skills/frc-scouting-analytics/scripts/test_scouting_analytics.py",
+          "docs/engineering/validation/validation-report.md"
         ]
       },
       "docs": [
@@ -559,7 +573,7 @@
   "maintenance": [
     "Edit docs/engineering/skills-index.json, then run python -I .claude/skills/frc-team-operations/scripts/build_index.py to regenerate MASTER-INDEX.md. Never edit MASTER-INDEX.md by hand.",
     "CI (engineering-checks) fails if the index is stale, a skill or agent is missing, a path doesn't exist, or a PASS claim has no test-log row.",
-    "After any skill change: run its script tests and update its verification entry. Trigger evals: Phase 9.",
+    "After any skill change: run its script tests and update its verification entry. Trigger evals: rerun docs/engineering/validation/run_trigger_evals.py after changing a skill description.",
     "Re-verify sources at Kickoff, each Team Update and each vendor release (sources.md)."
   ],
   "not_built": [

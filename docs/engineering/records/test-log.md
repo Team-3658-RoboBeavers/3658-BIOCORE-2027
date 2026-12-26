@@ -22,3 +22,8 @@ rows here too, with the robot code commit and who ran them.
 | 2026-12-26 | engineering-checks CI commands, run locally (Python 3.14) | 7 skill test suites + check_citations + check_sources + check_workflow | PASS (all) | Claude |
 | 2026-12-26 | Index builder tests | `python -I .claude/skills/frc-team-operations/scripts/test_build_index.py` | PASS 5/5 | Claude |
 | 2026-12-26 | Master index generated and checked (11 skills, 8 agents, 12 routes) | `python -I .claude/skills/frc-team-operations/scripts/build_index.py --check` | PASS, 0 problems | Claude |
+| 2026-12-26 | Phase 9 trigger evals, baseline (110 queries, 11 skills) | `docs/engineering/validation/run_trigger_evals.py` (1 turn) | 94/110: should-load 50/66, should-not-load 44/44 | Claude |
+| 2026-12-26 | Phase 9 trigger evals, final setup (after description fixes and CLAUDE.md "Skills first") | `run_trigger_evals.py --turns 4` | should-load 62/66, should-not-load 44/44, held-out 16/18 | Claude |
+| 2026-12-26 | Phase 9 task evals (10 areas) | `docs/engineering/validation/run_task_evals.py`, graded against `tasks.json` rubrics | 10/10 PASS (T10 had one wrong fault name, fixed); numbers in T01/T03 reproduced with frc_calcs | Claude |
+| 2026-12-26 | Phase 9 API check, skills vs pinned jars | javap over Phoenix 6 26.70.0-alpha-2, WPILib 2027.0.0-alpha-8 jars | PASS: all referenced names exist (Utils.fpgaToCurrentTime documented as absent) | Claude |
+| 2026-12-26 | Phase 9 generated-file check | JSON parse; STEP header/schema; STL size | PASS: 19/19 JSON, STEP AP214 3 solids, STL 2,128 triangles | Claude |

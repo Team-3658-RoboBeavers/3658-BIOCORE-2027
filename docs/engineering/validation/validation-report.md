@@ -1,6 +1,6 @@
 # Phase 9 validation report (2026-12-26)
 
-Status: DRAFT, incomplete. The run stopped at the Claude usage limit; see "Not finished".
+Status: COMPLETE for what software can test. Hardware and people-based checks are NOT TESTED (listed below).
 Method: headless Claude Code CLI 2.1.247 sessions (claude.ai Pro login, model claude-sonnet-5) in this
 repo, tools limited to Skill/Read/Grep/Glob and `python -I`. Runners: `run_trigger_evals.py`,
 `run_task_evals.py`; task prompts and rubrics in `tasks.json`. Total spend about $31.
@@ -10,9 +10,9 @@ repo, tools limited to Skill/Read/Grep/Glob and `python -I`. Runners: `run_trigg
 | Run | Setup | Result |
 |---|---|---|
 | Baseline, 110 queries (10 skills x 10 + new frc-java set) | 1 turn | 94/110; should-load 50/66, should-not-load 44/44 |
-| After description fixes + "Skills first" rule in CLAUDE.md | 4 turns | should-load 61/65 original; should-not-load 44/44 |
+| After description fixes + "Skills first" rule in CLAUDE.md | 4 turns | should-load 62/66; should-not-load 44/44 |
 | Held-out set (18 new queries, not used for tuning) | 1 turn, before CLAUDE.md rule | 12/18 |
-| Held-out set, final setup | 4 turns | NOT TESTED: 18 of 19 runs returned no model response (usage limit) |
+| Held-out set, final setup | 4 turns | 16/18 (misses: turret-vs-fixed loaded mechanism-design; CAD collision check searched the repo instead) |
 
 Fixes made: wider descriptions for 9 skills; CLAUDE.md "Skills first" section and a rule to load
 frc-game-strategy for any game question. Remaining misses (final setup): "review this subsystem/arm
@@ -46,7 +46,9 @@ Usefulness grades are my judgment only. Student/mentor usefulness: NOT TESTED (u
 - Repo stayed unchanged by eval sessions (git status showed only my edits). PASS
 - Hardware, deploy, CAN, motors: NOT TESTED (no hardware actions in scope).
 
-## Not finished
+## Known gaps and next steps
 
-- Held-out trigger set under final setup (rerun `run_trigger_evals.py --evals heldout-trigger-evals.json --turns 4`).
-- Update skills-index.json verification summaries ("Triggering NOT TESTED") with these results; regenerate the index; add test-log rows; open PR.
+- "Review this design/subsystem" with nothing attached does not load a skill; Claude asks what to review. Acceptable; attach the file or PR when asking.
+- Neighbouring skills sometimes win (calcs vs mechanism design, mechanism vs test-and-reliability, mechanism vs architecture). The loaded skill links to the other, so the answer still reaches the right material.
+- Eval sessions used claude-sonnet-5 on a Pro plan; other models may trigger differently. Rerun `run_trigger_evals.py` after any skill description change.
+- NOT TESTED: student/mentor usefulness (`student-review-form.md`), anything needing robot hardware, and game-specific content (manual not released until 2027-01-09).
