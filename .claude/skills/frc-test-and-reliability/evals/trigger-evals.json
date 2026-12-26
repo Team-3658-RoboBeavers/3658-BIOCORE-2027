@@ -1,0 +1,42 @@
+[
+  {
+    "query": "Write a test plan for our shooter prototype.",
+    "should_trigger": true
+  },
+  {
+    "query": "Do an FMEA on our intake.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our elevator belt keeps skipping in matches, help us figure out why.",
+    "should_trigger": true
+  },
+  {
+    "query": "Are we ready for the district event next week?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review this arm design before we cut parts.",
+    "should_trigger": true
+  },
+  {
+    "query": "How many trials do we need to compare two intake roller speeds?",
+    "should_trigger": true
+  },
+  {
+    "query": "Calculate the elevator gear ratio.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a new CAN device to RobotCAN.java.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which robot concept should we build?",
+    "should_trigger": false
+  },
+  {
+    "query": "Draft an email to our sponsor.",
+    "should_trigger": false
+  }
+]
