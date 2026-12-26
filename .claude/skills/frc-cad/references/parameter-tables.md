@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | plate_t | 0.125 | in | stiffness calc (frc-engineering-calcs) | calc + stock on hand? | 0.090–0.250 |
 | hole_d | 0.201 | in | 10-32 free-fit clearance (#7 drill) | standard drill chart. Verify against the team's chart | — |
-| hole_pitch | 0.5 | in | tube and MK5i hole grid | SDS MK5i page (S-006) | — |
+| hole_pitch | 0.5 | in | tube and MK5i hole grid | TODO: VERIFY against the SDS MK5i drawing (S-006 was checked only for ratios, steer, wheel, weight) | — |
 
 Every row has a source or is marked ASSUMED or rough. The table is the single source of truth.
 The CAD model, drawings and code constants (where a dimension matters to software, such as a

@@ -15,7 +15,7 @@ Investigated 2026-12-26. Re-check when a tool, plan or connector changes.
 | Tool | How Claude reaches it | State |
 |---|---|---|
 | 3D Builds artifact (Partdown text CAD, local kernel) | claude-artifacts server, "3D Builds" type | Working, tested |
-| Onshape (team CAD) | **No connector** (MCP registry searched 2026-12-26). The official REST API ("Onshape API Explorer", developer docs at onshape-public.github.io) authenticates with OAuth2 or **API keys**. Keys act as the user who made them; individual accounts are capped at 2 active keys; the docs list per-plan API call limits | NEEDS SETUP |
+| Onshape (team CAD) | **No connector** (MCP registry searched 2026-12-26). The official REST API ("Onshape API Explorer", developer docs at onshape-public.github.io) authenticates with OAuth2 or **API keys**. Keys act as the user who made them; individual accounts are capped at 2 active keys; the docs list per-plan API call limits [S-015] | **Set up read-only**: live auth + document list PASS (2026-12-26); mass and writes NOT TESTED |
 | Onshape in the built-in browser | User signs in to the browser pane | Possible for viewing and simple clicks. Clicking through modeling isn't a dependable automation, so treat it as HUMAN |
 | SolidWorks, Autodesk Fusion | Not installed on the lead laptop. Both have desktop scripting APIs that need the program installed | — (spec-only) |
 | Local Python CAD (CadQuery, build123d) | Not installed | NEEDS SETUP (install needs approval). Overlaps with 3D Builds, so not recommended |
@@ -34,7 +34,7 @@ Investigated 2026-12-26. Re-check when a tool, plan or connector changes.
 | 9 | Engineering drawings | **—** no dimensioned drawings. Build it tab gives full-size PDF templates and cut files only | AUTO (documented): create drawings from templates, add notes, centerlines, datums, symbols. Dimensioning not confirmed | **HUMAN (recommended)** | HUMAN |
 | 10 | Design revisions | **AUTO ✔** every save is a version with a change note; history and restore in the page | AUTO (documented): release management (revisions, release candidates, part numbers) | HUMAN (versions, branches, releases) | HUMAN (PDM) |
 
-## Recommended team workflow (until Onshape API access exists)
+## Recommended team workflow (while Onshape API access is read-only)
 1. **Concept and sizing:** frc-mechanism-design + frc-engineering-calcs → parameter table.
 2. **Fast parametric model in 3D Builds** (automatic): parts, assembly, clash and clearance
    checks, mass vs. the weight budget.

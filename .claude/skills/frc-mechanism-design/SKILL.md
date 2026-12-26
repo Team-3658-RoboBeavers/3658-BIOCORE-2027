@@ -28,7 +28,9 @@ skill holds the design method. Numbers come from **frc-engineering-calcs**, deci
    also check the trapezoidal case so an unlicensed replacement motor isn't a safety problem. If neither
    fits, change the ratio, add a motor, or counterbalance. Never switch motor families without a
    change request. Leave room for the motor body and its wiring: X60 is 60 mm in diameter, X44 is
-   44 mm, both about 75 mm long including the Talon FX (WCP specs).
+   44 mm, both about 75 mm long including the Talon FX (WCP specs: X60 + Talon FX 60 mm diameter,
+   63.5 mm over the wire bump, 75 mm long, 11× #10-32 on a 2 in bolt circle, 3/4 in pilot; [S-016],
+   matched by the vendor STEP in frc-cad references/cad-validation.md).
 6. **Prefer proven, simple, adjustable designs** early. Build in adjustment (compression, center
    distance, hard-stop position) because the first prototype is never right.
 

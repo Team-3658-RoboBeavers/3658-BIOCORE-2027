@@ -5,11 +5,11 @@
 | Skill | Category | Status | Activates on | Depends on | Agents | Verification |
 |---|---|---|---|---|---|---|
 | frc-java | B, H05–H07 | Live (claude.ai + robot repo). **2d: control-tuning, pose-fusion, log-analysis references** | Any FRC/WPILib Java code work | Robot repo CLAUDE.md and docs | frc-code-reviewer | In use since 2026-12-03 |
-| frc-engineering-calcs | D, A24–A25, H11 | **Built 2a**, MK5i data added 2b | Design questions needing numbers | docs/engineering/knowledge-base/sources.md | frc-design-reviewer | 25/25 script tests pass (incl. SDS published MK5i free speeds); triggering NOT TESTED |
+| frc-engineering-calcs | D, A24–A25, H11 | **Built 2a**, MK5i data added 2b | Design questions needing numbers | docs/engineering/knowledge-base/sources.md | frc-design-reviewer | 27/27 script tests pass (incl. SDS published MK5i free speeds); triggering NOT TESTED |
 | frc-robot-architecture | A01, A26–A27, E25, F01–F07, F11–F12, F17–F18 | **Built 2a** (`.claude/skills/`) | Robot concept, requirements, trade studies, budgets, freeze | calcs, game manual (after Kickoff) | (frc-design-reviewer) | Content review only; triggering NOT TESTED |
 | frc-test-and-reliability | A36, A39–A40, F08–F10, F13–F16, F19, D18–D19 | **Built 2a** (`.claude/skills/`) | Test plans, FMEA, failure analysis, design reviews, readiness | calcs, architecture | frc-code-reviewer, (frc-design-reviewer) | Content review only; triggering NOT TESTED |
 | frc-mechanism-design | A08–A23, A35 | **Built 2b** | Mechanism design questions | calcs, architecture | frc-design-reviewer | Content review only; triggering NOT TESTED |
-| frc-cad | A02–A07, A33, A37–A38 | **Built 2b; Phase 3 capability matrix** | CAD models, drawings, exports, BOM structure | 3D Builds (verified), Onshape REST API (documented, needs keys) | frc-design-reviewer | 3D Builds: part, assembly, clash detection, mass, STEP (part + assembly), STL, revisions, vendor STEP import (Kraken X60) PASS; 3MF, Onshape NOT TESTED |
+| frc-cad | A02–A07, A33, A37–A38 | **Built 2b; Phase 3 capability matrix** | CAD models, drawings, exports, BOM structure | 3D Builds (verified), Onshape REST API (read-only client; live auth PASS) | frc-design-reviewer | 3D Builds: part, assembly, clash detection, mass, STEP (part + assembly), STL, revisions, vendor STEP import (Kraken X60), Onshape live auth + doc list PASS; 3MF, Onshape mass NOT TESTED |
 | frc-game-strategy | E01–E12, E18–E24 | **Shell 2b; intake + citation checker 2c**; game content after Kickoff | Rules, scoring, match strategy | Official manual (S-009), knowledge-base/game/ | frc-rules-checker | 4/4 scoring-model + 6/6 citation-checker tests pass; triggering NOT TESTED |
 | frc-electrical | C01–C20, B38 | **Built 2d**; rule values after Kickoff | Wiring, power, CAN, inspection | Manual electrical rules, repo CAN docs | frc-design-reviewer, frc-rules-checker | awg_ohm_per_m test passes; triggering NOT TESTED |
 | frc-manufacturing | A28–A32, A34, G01–G02, G10–G11 | **Built 2d**; shop tools recorded (router, printers, mill, lathe, drill press) | DFM, machining, printing, QC | team-profile.md shop tools (OPEN) | frc-design-reviewer | Content review only; triggering NOT TESTED |
@@ -26,11 +26,11 @@
 | frc-code-reviewer | Java robot code (PRs) | In use since 2026-12-03 |
 | frc-design-reviewer | Mechanism, CAD, electrical, calculation packages (read-only, recomputes critical numbers) | **Built 2b**; loads in new sessions. NOT TESTED |
 | frc-rules-checker | Rule claims vs. the stored official manual, Team Updates, Q&A | **Built 2c**; status-gated until the manual is added. NOT TESTED |
-| frc-integration-auditor | Whole robot: budgets, CAN map, power channels, interfaces, conflicting facts | **Built 4**; read-only |
-| frc-calc-verifier | Recomputes calculations with frc_calcs.py (Python only) | **Built 4** |
-| frc-readiness-auditor | Safety, FMEA, batteries, spares, checklists before inspection and events | **Built 4**; read-only |
-| frc-performance-analyst | Scouting, match, log and test data to ranked improvements (Python only) | **Built 4** |
-| frc-docs-auditor | Sources, untested claims, stale facts, links, secrets (citation checker only) | **Built 4** |
+| frc-integration-auditor | Whole robot: budgets, CAN map, power channels, interfaces, conflicting facts | **Built 4**; trial run 2026-12-26 (records/test-log.md), read-only |
+| frc-calc-verifier | Recomputes calculations with frc_calcs.py (Python only) | **Built 4**; trial run 2026-12-26 (records/test-log.md) |
+| frc-readiness-auditor | Safety, FMEA, batteries, spares, checklists before inspection and events | **Built 4**; trial run 2026-12-26 (records/test-log.md), read-only |
+| frc-performance-analyst | Scouting, match, log and test data to ranked improvements (Python only) | **Built 4**; trial run 2026-12-26 (records/test-log.md) |
+| frc-docs-auditor | Sources, untested claims, stale facts, links, secrets (citation checker only) | **Built 4**; trial run 2026-12-26 (records/test-log.md) |
 
 Roles, gates and sign-offs: `agent-workflow.md`. Education mentor role: "Mentor mode" in the robot repo `CLAUDE.md`.
 
@@ -48,6 +48,8 @@ Roles, gates and sign-offs: `agent-workflow.md`. Education mentor role: "Mentor 
 | "Recommend the highest-value improvement before our next competition." | **frc-robot-architecture** (decision matrix) | **frc-test-and-reliability** (readiness, FMEA), scouting |
 | "Is the robot ready for the event?" | **frc-test-and-reliability** | frc-java (release checklist) |
 | "Will the robot tip with the elevator up?" | **frc-engineering-calcs** | architecture budgets.md |
+
+Script test results: `records/test-log.md`.
 
 ## Maintenance
 - Skills live in this repo under `.claude/skills/`; this index and the knowledge base live in `docs/engineering/`. Changes go by PR.

@@ -44,6 +44,11 @@ didn't write the work.
 3. When agents disagree, the humans at the gate decide, and the decision is written down.
 4. Save the agent report with the review notes so the record shows what was checked.
 
+## Where records live (default paths agents look for)
+Create these as the season starts; agents report a missing one instead of guessing:
+`docs/engineering/records/fmea.md`, `test-log.md`, `battery-log.md`, `checklists.md`,
+`defects.md`, `change-log.md`, `power-map.md`, and scouting exports in `docs/engineering/records/scouting/`.
+
 ## Limits
 - The calc verifier, performance analyst and docs auditor can run Python. Claude Code can't
   restrict an agent to Python only, so their instructions forbid git, builds, deploys, network

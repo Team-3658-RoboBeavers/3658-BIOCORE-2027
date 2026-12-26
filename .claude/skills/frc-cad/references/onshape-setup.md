@@ -1,6 +1,6 @@
 # Onshape API setup (read-only first)
 
-Source: Onshape help "My Account - Developer" and developer docs "API Keys" / "API Limits"
+Source [S-015]: Onshape help "My Account - Developer" and developer docs "API Keys" / "API Limits"
 (read 2026-12-26). The client is `scripts/onshape_client.py` (GET-only, 6 tests).
 
 ## 1. A mentor creates the key (in Onshape, by hand)

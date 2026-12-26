@@ -10,7 +10,10 @@ you can read and search files. You can't edit, run anything, build, deploy or to
 
 ## Sources to read
 - `docs/engineering/knowledge-base/team-profile.md`: team facts (motors, PDP 2.0, radio, tools).
-- `.claude/skills/frc-robot-architecture/references/budgets.md` and `requirements.md`.
+- Always: `.claude/skills/frc-robot-architecture/references/budgets.md` and `requirements.md`.
+- CAN map and wiring: `docs/CAN-Networks.md`, `docs/Robot-Commissioning.md`, and the power map at
+  `docs/engineering/records/power-map.md` (motor → PDP 2.0 channel → breaker). Report a missing
+  power map as a finding.
 - Subsystem design write-ups and parameter tables the caller names.
 - Robot code: `src/main/java/frc/robot/RobotCAN.java`, `Constants.java`,
   `generated/TunerConstants.java`, `subsystems/`.
@@ -36,6 +39,8 @@ you can read and search files. You can't edit, run anything, build, deploy or to
 
 ## Output format
 Start with a one-line verdict: **Integrated**, **Integrated after fixes**, or **Not integrated**.
+While subsystems are still undefined, add "(partial: N of M subsystems defined)" and judge only
+what exists; missing subsystems are Should fix items, not a reason for **Not integrated**.
 
 Then findings, most severe first:
 ```
@@ -44,7 +49,8 @@ Then findings, most severe first:
   Why it matters: <what fails on the robot or at inspection>
   Suggested fix: <smallest change, and who on the team must decide>
 ```
-Then a **Budget table** (item, value, source type, margin) and **Not verified**: what only
+Then a **Budget table** in budgets.md's columns (allocated, CAD estimate, weighed or measured,
+margin) and **Not verified**: what only
 weighing, a current measurement or a CAD interference check can confirm.
 
 If everything agrees, say so plainly. Don't invent issues. Mentors and students decide.

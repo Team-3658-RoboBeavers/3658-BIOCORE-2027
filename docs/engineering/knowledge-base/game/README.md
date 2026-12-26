@@ -28,7 +28,7 @@ fix every stale citation it lists.
 
 ## Citation check
 From the repo root:
-`python .claude/skills/frc-game-strategy/scripts/check_citations.py docs .claude`
+`python -I .claude/skills/frc-game-strategy/scripts/check_citations.py docs .claude`
 It lists rule citations that have no version tag, and citations older than a Team Update that
 changed that rule. It doesn't judge whether a claim is correct; the frc-rules-checker agent and
 people do that.

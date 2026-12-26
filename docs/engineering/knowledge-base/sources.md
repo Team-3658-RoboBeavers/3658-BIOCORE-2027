@@ -8,9 +8,9 @@ Re-review anything older than one release cycle before relying on it.
 | ID | Source | URL / location | Published / version | Season | Applies to | Status | Last reviewed |
 |---|---|---|---|---|---|---|---|
 | S-001 | WCP Kraken X60 motor performance | https://docs.wcproducts.com/welcome/electronics/kraken-x60/kraken-x60-motor/overview-and-features/motor-performance.md | No date on page | any | Kraken X60 | **Verified** (values in frc_calcs.MOTORS) | 2026-12-26 |
-| S-002 | WCP Kraken X60 physical specifications | …/kraken-x60-motor/overview-and-features/physical-specifications.md | No date on page | any | Kraken X60 | **Verified** (mass, dimensions) | 2026-12-26 |
+| S-002 | WCP Kraken X60 physical specifications | https://docs.wcproducts.com/welcome/electronics/kraken-x60/kraken-x60-motor/overview-and-features/physical-specifications | No date on page | any | Kraken X60 | **Verified** (mass, dimensions) | 2026-12-26 |
 | S-003 | WCP Kraken X44 motor performance | https://docs.wcproducts.com/welcome/electronics/kraken-x44/kraken-x44-motor/overview-and-features/motor-performance.md | No date on page | any | Kraken X44 | **Verified** | 2026-12-26 |
-| S-004 | WCP Kraken X44 physical specifications | …/kraken-x44-motor/overview-and-features/physical-specifications.md | No date on page | any | Kraken X44 | **Verified** | 2026-12-26 |
+| S-004 | WCP Kraken X44 physical specifications | https://docs.wcproducts.com/welcome/electronics/kraken-x44/kraken-x44-motor/overview-and-features/physical-specifications.md | No date on page | any | Kraken X44 | **Verified** | 2026-12-26 |
 | S-005 | CTRE Minion product page | https://store.ctr-electronics.com/products/minion-brushless-motor | — | any | Minion | **Partial**. Not used: the team runs Kraken X60/X44 only | 2026-12-26 |
 | S-006 | SDS MK5i product page | https://www.swervedrivespecialties.com/products/mk5i-swerve-module | — | any | MK5i swerve | **Verified** (ratios, steer, wheel, weight → fc.SDS_MK5I; published free speeds reproduced by test) | 2026-12-26 |
 | S-007 | Robot repo CLAUDE.md and docs/ (CAN-Networks, Choreo-Autonomous, PhotonVision-Setup, Robot-Commissioning, Software-Compatibility) | github.com/Team-3658-RoboBeavers/3658-BIOCORE-2027 | main @ PR #9 | 2027 | Team stack | **Team source of truth** (internal) | 2026-12-26 |

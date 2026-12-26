@@ -7,11 +7,11 @@
 | 2026-12-26 | STEP export | **PASS**: AP214 exact B-rep in mm. 18 cylindrical faces = 12 holes + 6 corner rounds | `--step` output |
 | 2026-12-26 | STEP round trip (re-import the exported STEP) | **PASS**: identical bounds and volume (32,070 mm³) | Kernel output |
 | 2026-12-26 | DXF / SVG export for a router part | **LIMITATION**: refused unless the part is `made by laser` | Kernel error message |
-| — | STEP import into Onshape | NOT TESTED (no Onshape access set up) | — |
+| — | STEP import into Onshape | NOT TESTED (not yet attempted) | — |
 | 2026-12-26 | Vendor STEP import: WCP-0940 Kraken X60 + Talon FX, official WCP STEP (wcproducts.info, 15.7 MB, AP214 from SolidWorks 2022, sha256 819d2d0c…) | **PASS with warnings**: imported as 6 bodies, looks correct, built in ~7 s. Kernel warned parts of the file weren't read cleanly (bad edges on some faces; small overlaps already in the vendor file) | Kernel output; artifact version "Vendor Kraken X60 import test" |
-| 2026-12-26 | Measurements of the imported motor vs. WCP's spec page | **PASS**: 11 holes on r = 25.40 mm (2 in bolt circle) every 30°; pilot boss r = 9.525 mm (3/4 in), 4.68 mm tall vs. 4.76 spec; body 74.6 mm long vs. 75 mm; 60.1 mm dia vs. 60 mm | `--faces` on the imported body |
+| 2026-12-26 | Measurements of the imported motor vs. WCP's spec page [S-002] | **PASS**: 11 holes on r = 25.40 mm (2 in bolt circle) every 30°; pilot boss r = 9.525 mm (3/4 in), 4.68 mm tall vs. 4.76 spec; body 74.6 mm long vs. 75 mm; 60.1 mm dia vs. 60 mm | `--faces` on the imported body |
 | 2026-12-26 | Clearance between vendor motor and a made part | **PASS**: exact `clearance` = 13.27 mm; confirmed by ray probes (nearest point diagonal at the Talon FX end's taper: √(8.8² + 10²) = 13.3 mm). Lesson: a placement estimate from the outer diameter was wrong; always measure | `--check clearance`, `--probe` |
-| — | Mass of imported vendor parts | Not given: STEP has no material. Use the vendor's published weight (X60 + Talon FX 1.2 lb) or set a material | — |
+| — | Mass of imported vendor parts | Not given: STEP has no material. Use the vendor's published weight (X60 + Talon FX 1.2 lb [S-002]) or set a material | — |
 | 2026-12-26 | Assembly: gusset + two 2×1×1/16 in tube stubs, fixed joints | **PASS**: built, 3 bodies | Same artifact, version "Assembly test v1" |
 | 2026-12-26 | Interference check: tube deliberately placed 0.1 in into the other | **PASS (detected)**: quick check 1.6 mm overlap; exact `no_collisions` FAILS as expected. Plate resting on tubes not flagged | Kernel output |
 | 2026-12-26 | Interference check after fix (butt joint) | **PASS**: `no_collisions` passes; `clearance` = 0 mm | Kernel output |

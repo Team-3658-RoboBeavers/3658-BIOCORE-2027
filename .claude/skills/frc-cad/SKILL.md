@@ -38,7 +38,7 @@ which need a person.
    SolidWorks or Fusion modeling steps from the table.
 4. **Check:** mass vs. the weight budget (frc-robot-architecture budgets.md), CG location,
    clearance and interference through the range of motion, min wall, hole positions on the team's
-   grid (0.5 in pitch for 2×1 tube and MK5i mounting).
+   grid (0.5 in pitch for 2×1 tube and MK5i mounting; TODO: VERIFY the MK5i pitch on SDS's drawing).
 5. **Export:** STEP for Onshape, CAM or other CAD. STL or 3MF for 3D printing. Say which export
    was verified and which was not.
 6. **Hand-off:** the team imports the STEP into **Onshape** (the team's CAD, team-profile.md) for drawings, robot
