@@ -16,7 +16,7 @@ only a specification was produced, call it a "CAD-ready specification", not a mo
 
 | Path | Can do | Status |
 |---|---|---|
-| **3D Builds artifact** (claude-artifacts server, "3D Builds" type) | Text-based parametric CAD (Partdown): parts and assemblies, params, holes, fillets, joints. Mass and volume. Clearance and collision checks. Exports **STEP** (AP214, exact B-rep, with assembly structure), STL, 3MF. Imports STEP and STL | **Verified**: parts, assembly, parameter changes, clash detection (found a planted 1.6 mm overlap), mass vs. hand calcs, STEP (part and assembly) and STL export, revisions. Vendor STEP import and 3MF not yet tested. See references/cad-validation.md |
+| **3D Builds artifact** (claude-artifacts server, "3D Builds" type) | Text-based parametric CAD (Partdown): parts and assemblies, params, holes, fillets, joints. Mass and volume. Clearance and collision checks. Exports **STEP** (AP214, exact B-rep, with assembly structure), STL, 3MF. Imports STEP and STL | **Verified**: parts, assembly, parameter changes, clash detection (found a planted 1.6 mm overlap), mass vs. hand calcs, STEP (part and assembly) and STL export, revisions. Vendor STEP import tested (WCP Kraken X60: features matched WCP's spec, with read warnings). 3MF not yet tested. See references/cad-validation.md |
 | 3D Builds: DXF and SVG | Exported only for parts marked `made by laser` (or cut operations listed in a Build it tab) | Verified as a limitation. For router or waterjet plates, export STEP and make the DXF in Onshape or CAM |
 | 3D Builds: dimensioned drawings | Not supported. Build it can export full-size PDF templates | Use Onshape drawings |
 | **Onshape** (team CAD) | No connector exists. The official REST API covers parts, features, assemblies and mates, mass properties, import/export, drawings and releases, with API keys a person creates | **NOT TESTED**: needs setup. Matrix and setup steps in references/cad-integrations.md |
@@ -49,8 +49,10 @@ Motors are Kraken X60 and X44 only (team policy). Use WCP's official CAD for bot
 motor clearance and wiring access around them.
 Download from the vendor's own page (SDS publishes MK5i CAD, a layout drawing and an assembly
 guide on its product page). Record the source and date in docs/engineering/knowledge-base/sources.md.
-3D Builds can import a STEP for fit checks (`import("file.step")`). Not yet tested with a
-vendor file.
+3D Builds imports vendor STEP for fit and clearance checks (tested with WCP's Kraken X60 STEP,
+WCP-0940). Check key features (bolt circle, pilot, length) against the vendor drawing, because
+the kernel can warn that parts of a file weren't read cleanly. Mass comes from the vendor's
+published weight, since a STEP carries no material.
 
 ## Explaining to students
 Show which params drive the design and let students change one and rebuild. Make them check the
