@@ -16,14 +16,17 @@ only a specification was produced, call it a "CAD-ready specification", not a mo
 
 | Path | Can do | Status |
 |---|---|---|
-| **3D Builds artifact** (claude-artifacts server, "3D Builds" type) | Text-based parametric CAD (Partdown): parts and assemblies, params, holes, fillets, joints. Mass and volume. Clearance and collision checks. Exports **STEP** (AP214, exact B-rep), STL, 3MF. Imports STEP and STL | **Verified** for a plate part: built, mass matched a hand calculation, STEP exported and re-imported with identical volume. See references/cad-validation.md |
+| **3D Builds artifact** (claude-artifacts server, "3D Builds" type) | Text-based parametric CAD (Partdown): parts and assemblies, params, holes, fillets, joints. Mass and volume. Clearance and collision checks. Exports **STEP** (AP214, exact B-rep, with assembly structure), STL, 3MF. Imports STEP and STL | **Verified**: parts, assembly, parameter changes, clash detection (found a planted 1.6 mm overlap), mass vs. hand calcs, STEP (part and assembly) and STL export, revisions. Vendor STEP import and 3MF not yet tested. See references/cad-validation.md |
 | 3D Builds: DXF and SVG | Exported only for parts marked `made by laser` (or cut operations listed in a Build it tab) | Verified as a limitation. For router or waterjet plates, export STEP and make the DXF in Onshape or CAM |
 | 3D Builds: dimensioned drawings | Not supported. Build it can export full-size PDF templates | Use Onshape drawings |
-| **Onshape** | No connector installed. Possible paths: the built-in browser with the user's own sign-in, or the Onshape REST API with API keys the user creates | **NOT TESTED**. Endpoint details: TODO: VERIFY against Onshape's API docs when built |
+| **Onshape** (team CAD) | No connector exists. The official REST API covers parts, features, assemblies and mates, mass properties, import/export, drawings and releases, with API keys a person creates | **NOT TESTED**: needs setup. Matrix and setup steps in references/cad-integrations.md |
 | SolidWorks, Autodesk Fusion | Not installed on the lead laptop | Spec-only: parameter tables + modeling steps |
 | Local Python CAD (CadQuery) | Not installed. Would need the team's OK to install | Not available |
 
-The team's CAD platform is still an open question (docs/engineering/knowledge-base/team-profile.md).
+The team's CAD platform is **Onshape** (team-profile.md), the source of truth for the robot. For each of the ten
+CAD workflows (create, modify, assemble, constrain, import, interference, mass, export, drawings,
+revisions), references/cad-integrations.md says which run automatically, which need setup and
+which need a person.
 
 ## Workflow
 

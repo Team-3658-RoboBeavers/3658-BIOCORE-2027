@@ -20,6 +20,7 @@ Re-review anything older than one release cycle before relying on it.
 | S-012 | WPILib 2027.1-1.0-beta release notes | https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta | 2026-12-19 | 2027 | WPILib | **Official** (not adopted; see docs/Software-Compatibility.md) | 2026-12-26 |
 | S-013 | CTRE Phoenix 6 feature breakdown (free vs. Pro) | https://v6.docs.ctr-electronics.com/en/stable/docs/migration/new-to-phoenix.html#feature-breakdown | stable docs (2026 season) | 2026; re-check for 2027 | Talon FX features: FOC is Pro-only | **Official** | 2026-12-26 |
 | S-014 | The Blue Alliance developer API docs (Read API v3) | https://www.thebluealliance.com/apidocs | v3 | current | Base URL, X-TBA-Auth-Key auth, ETag caching | **Community (widely used)** | 2026-12-26 |
+| S-015 | Onshape developer documentation (REST API guides, authentication, API keys) | https://onshape-public.github.io/docs/ | current | current | API capability matrix for frc-cad | **Official** | 2026-12-26 |
 | S-010 | 2027 official field drawings and CAD | Released at Kickoff | — | 2027 | Field geometry | **Pending** | — |
 
 ## Pending categories (add as they are read, never pre-filled)
