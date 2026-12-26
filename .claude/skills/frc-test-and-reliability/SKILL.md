@@ -1,6 +1,6 @@
 ---
 name: frc-test-and-reliability
-description: Testing, validation and reliability engineering for FRC Team 3658 robots - prototype experiment plans, mechanism performance tests, integration tests, FMEA (failure mode and effects analysis), design reviews, failure analysis after a breakdown, design for rapid repair, competition readiness checks, and continuous improvement from test and match data. Use for "how do we test this", "is it ready", "why did it break", "what could fail", "review this design", "prototype plan", or before any event.
+description: Testing, validation and reliability engineering for FRC Team 3658 robots - prototype experiment plans, mechanism performance tests, integration tests, FMEA (failure mode and effects analysis), design reviews, failure analysis after a breakdown, design for rapid repair, competition readiness checks, and continuous improvement from test and match data. Use for "how do we test this", "is it ready", "why did it break", "what could fail", "review this design", "prototype plan", or before any event. Also for "are we ready for the event", reviewing a design before parts are cut, inspection prep, and fixing repeat failures.
 ---
 
 # FRC testing and reliability

@@ -1,6 +1,6 @@
 ---
 name: frc-game-strategy
-description: 2027 FRC BIOCORE game analysis and match strategy for Team 3658 - reading and citing the official game manual, rule interpretation, tracking Team Updates and Q&A, scoring opportunity and cycle-time analysis, expected match contribution, autonomous/teleop/endgame strategy, alliance and defensive strategy, and design-to-game alignment. Use for any question about the 2027 game rules, scoring, field, match strategy, or what the robot should prioritize.
+description: 2027 FRC BIOCORE game analysis and match strategy for Team 3658 - reading and citing the official game manual, rule interpretation, tracking Team Updates and Q&A, scoring opportunity and cycle-time analysis, expected match contribution, autonomous/teleop/endgame strategy, alliance and defensive strategy, and design-to-game alignment. Use for any question about the 2027 game rules, scoring, field, match strategy, or what the robot should prioritize. Use it even before Kickoff: it checks whether the manual is stored and stops invented rules. Also for point values, endgame or auto scoring, penalties, Team Update or Q&A changes and what they mean for the design.
 ---
 
 # FRC game strategy (BIOCORE 2027)

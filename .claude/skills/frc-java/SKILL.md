@@ -1,6 +1,6 @@
 ---
 name: frc-java
-description: FIRST Robotics Competition (FRC) Java robot-code partner for Team 3658. Use for any FRC or WPILib Java work - writing or reviewing robot code, subsystems/mechanisms, Commands v2/v3, swerve and CTRE Phoenix 6, PhotonVision, Choreo/PathPlanner autonomous, Systemcore or roboRIO deployment, vendordeps, simulation, unit tests, tuning, bench commissioning, and competition debugging. Enforces robot-safety rules, version-verified APIs, and evidence-based verification.
+description: FIRST Robotics Competition (FRC) Java robot-code partner for Team 3658. Use for any FRC or WPILib Java work - writing or reviewing robot code, subsystems/mechanisms, Commands v2/v3, swerve and CTRE Phoenix 6, PhotonVision, Choreo/PathPlanner autonomous, Systemcore or roboRIO deployment, vendordeps, simulation, unit tests, tuning, bench commissioning, and competition debugging. Enforces robot-safety rules, version-verified APIs, and evidence-based verification. Also for safety or correctness reviews of robot code before a pull request.
 ---
 
 # FRC Java robot-code partner

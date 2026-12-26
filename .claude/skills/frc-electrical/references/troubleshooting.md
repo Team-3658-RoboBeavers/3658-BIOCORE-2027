@@ -23,8 +23,9 @@ failure-analysis.md).
 5. Load: utilization near the limit? Error counters rising?
 
 ## Motor or controller fault
-1. Read the Talon FX faults (Tuner X or logged signals): over-temperature, undervoltage, bridge or
-   brownout, unlicensed-feature (`Fault_UnlicensedFeatureInUse`: FOC or Pro request without an active
+1. Read the Talon FX faults (Tuner X or logged signals): over-temperature, undervoltage
+   (`Fault_Undervoltage`), bridge brownout (`Fault_BridgeBrownout`; there is no `Fault_BrownoutDetected`
+   in 26.70.0-alpha-2), unlicensed-feature (`Fault_UnlicensedFeatureInUse`: FOC or Pro request without an active
    license).
 2. Hot motor → stall or bind, wrong current limit, or a gear ratio too fast for the load.
 3. Wrong direction → inversion config versus the commissioning record. Never "fix" it with a

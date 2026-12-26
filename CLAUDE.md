@@ -85,6 +85,16 @@ that test with the commissioning evidence. Never just flip the boolean or skip t
 The 2027 game details (rules, field dimensions, AprilTag layout, scoring) are unknown until
 official FIRST releases, and Team Updates may change them. Cite the rule or section when it matters.
 Do not reuse previous-season field geometry.
+For any question about game rules, scoring, Team Updates or match strategy, load the
+`frc-game-strategy` skill before answering, even before the manual is out: it holds the Kickoff intake steps.
+
+## Skills first
+
+When a request matches a skill in `.claude/skills/` (robot code, calculations, mechanisms, CAD,
+electrical, manufacturing, testing and reviews, robot architecture, game strategy, scouting, team
+operations), load that skill before searching the repo or answering. The intended routing is in
+`docs/engineering/MASTER-INDEX.md`; Phase 9 measured how often it actually happens
+(`docs/engineering/validation/validation-report.md`).
 
 ## Hardware actions
 

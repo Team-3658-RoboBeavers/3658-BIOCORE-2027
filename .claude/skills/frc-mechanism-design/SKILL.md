@@ -1,6 +1,6 @@
 ---
 name: frc-mechanism-design
-description: FRC mechanism engineering for Team 3658 - swerve drivetrain and chassis, intakes, indexers and game-piece transport, shooters and launchers, elevators, arms and linkages, climbers, pneumatics, springs and counterbalances, and power transmission (gearboxes, belts, chain, shafts, bearings, couplings). Use when designing, choosing, sizing or improving a mechanism, comparing mechanism concepts, picking motors and gearing for one, or planning a mechanism's sensors, hard stops and serviceability.
+description: FRC mechanism engineering for Team 3658 - swerve drivetrain and chassis, intakes, indexers and game-piece transport, shooters and launchers, elevators, arms and linkages, climbers, pneumatics, springs and counterbalances, and power transmission (gearboxes, belts, chain, shafts, bearings, couplings). Use when designing, choosing, sizing or improving a mechanism, comparing mechanism concepts, picking motors and gearing for one, or planning a mechanism's sensors, hard stops and serviceability. Also for counterbalancing (gas springs, constant-force springs, surgical tubing) and mechanism-level design choices.
 ---
 
 # FRC mechanism design

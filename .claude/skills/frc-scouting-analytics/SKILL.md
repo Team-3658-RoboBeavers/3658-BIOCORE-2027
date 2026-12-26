@@ -1,6 +1,6 @@
 ---
 name: frc-scouting-analytics
-description: FRC scouting and match analytics for Team 3658 - scouting form and app design, scouting data model and data quality, pre-scouting from public data (The Blue Alliance API), team performance summaries, OPR-style contribution estimates, consistency and reliability metrics, pick lists and alliance-selection preparation, match strategy briefs against specific opponents, and scouting staffing for a small team at district events. Use for any question about scouting, team or match statistics, pick lists, or alliance selection.
+description: FRC scouting and match analytics for Team 3658 - scouting form and app design, scouting data model and data quality, pre-scouting from public data (The Blue Alliance API), team performance summaries, OPR-style contribution estimates, consistency and reliability metrics, pick lists and alliance-selection preparation, match strategy briefs against specific opponents, and scouting staffing for a small team at district events. Use for any question about scouting, team or match statistics, pick lists, or alliance selection. Also for pulling team lists, rankings or match results from The Blue Alliance or the FRC Events API, and writing a strategy brief for a specific upcoming match or opponents.
 ---
 
 # FRC scouting and analytics (Team 3658)

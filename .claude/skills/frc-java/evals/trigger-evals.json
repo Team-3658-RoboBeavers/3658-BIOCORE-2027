@@ -1,0 +1,12 @@
+[
+  {"query": "Write a Commands v3 command that runs the intake until the beam break trips.", "should_trigger": true},
+  {"query": "Our swerve drifts to the left during autonomous with Choreo. How do we debug it?", "should_trigger": true},
+  {"query": "How do I set a stator current limit on a Talon FX in Phoenix 6?", "should_trigger": true},
+  {"query": "Add PhotonVision pose estimates to our drivetrain odometry.", "should_trigger": true},
+  {"query": "Can you review this subsystem for safety problems before I open a PR?", "should_trigger": true},
+  {"query": "How do I run our robot code in WPILib simulation to test the auto path?", "should_trigger": true},
+  {"query": "What gear ratio should our elevator use with two Kraken X60s?", "should_trigger": false},
+  {"query": "Draw a CAD model of a 2x1 tube gusset.", "should_trigger": false},
+  {"query": "Build us a pick list from our scouting data.", "should_trigger": false},
+  {"query": "What breaker size should the PDP channel for the intake motor use?", "should_trigger": false}
+]
