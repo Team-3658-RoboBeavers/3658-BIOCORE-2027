@@ -23,12 +23,30 @@ URLs:
 Assumption: nominal voltage is 12 V. It is not published on these pages; 12 V is the FRC and
 WPILib convention.
 
-## Not yet verified (TODO: VERIFY before use)
+## SDS MK5i swerve module (verified 2026-12-26) → `fc.SDS_MK5I`
 
-| Item | Why it matters | Status |
-|---|---|---|
-| CTRE Minion | Candidate mechanism motor | Store page returned HTTP 429 on 2026-12-26. Retry later. |
-| SDS MK5i drive and steer ratios, wheel diameter | The team's drivetrain (memory: MK5i L2) | SDS page returned HTTP 429 on 2026-12-26. Retry later. |
-| CTRE Motor Testing Lab curves | More detailed than the summary specs | Not read yet |
+Source: https://www.swervedrivespecialties.com/products/mk5i-swerve-module (ratios are published
+as an image on that page, "MK5n_Gear_Ratios", which is shared with the MK5n).
 
-Until these are verified, any calculation using them must label the inputs ASSUMED.
+| Item | Value |
+|---|---|
+| Drive ratios (tooth counts) | R1 7.03:1 (12:54, 32:25, 15:30) · R2 6.03:1 (14:54, 32:25, 15:30) · R3 5.27:1 (16:54, 32:25, 15:30) |
+| Published free speed, Kraken X60 FOC / non-FOC (ft/s) | R1 14.4 / 14.9 · R2 16.8 / 17.4 · R3 19.2 / 19.9 |
+| Steering ratio | 26:1 |
+| Wheel | 4 in OD × 2.25 in wide tread (nominal; measure the effective diameter) |
+| Weight | ~4.1 lb without motors and encoder; ~6.1 lb ready to run (X60 drive, X44 steer, encoder) |
+
+`test_matches_sds_published_mk5i_free_speeds` reproduces all six published free speeds to ±0.05 ft/s.
+That's an independent check of the motor and drivetrain math.
+
+Naming note: SDS calls the MK5 ratios R1/R2/R3. The robot repo calls its ratio "L2" (the MK4-era
+name), but its value (54/14)(25/32)(30/15) = 6.0268 is the MK5i **R2**.
+
+## Partially verified
+
+| Item | Published | Missing (blocks the motor model) | Source |
+|---|---|---|---|
+| CTRE Minion | Stall torque 3.1 N·m, peak power 610 W, 0.65 lb, 1.5 in dia × 2.85 in | Free speed, stall current, free current | https://store.ctr-electronics.com/products/minion-brushless-motor, read 2026-12-26 |
+
+Minion is **not** in `fc.MOTORS`. Don't back-calculate the missing values. Use CTRE's motor
+testing data once it's found and cited.

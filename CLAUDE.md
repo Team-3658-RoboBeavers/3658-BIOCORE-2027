@@ -89,9 +89,12 @@ without explicit approval from a team member for that specific action.
   patterns, review checklist). It loads automatically for FRC work or with `/frc-java`.
 - `.claude/agents/frc-code-reviewer.md`: a read-only robot-safety reviewer. Give it the
   `git diff main...HEAD` output (it can't run git) before opening a PR.
+- `.claude/agents/frc-design-reviewer.md`: a read-only reviewer for mechanism, CAD, electrical and
+  calculation packages (not Java). Give it the design write-up, parameter table and calculations.
 - Engineering skills (not robot code): `.claude/skills/frc-engineering-calcs/` (tested Python
   calculations; run `python -I .claude/skills/frc-engineering-calcs/scripts/test_frc_calcs.py`
-  after changing them), `frc-robot-architecture/` and `frc-test-and-reliability/`. Their sources,
+  after changing them), `frc-robot-architecture/`, `frc-test-and-reliability/`, `frc-mechanism-design/`, `frc-cad/` and
+  `frc-game-strategy/`. Their sources,
   the team profile and the master skills index are in `docs/engineering/`.
 
 This repo is the source of truth. The skill is also uploaded to the lead programmer's claude.ai

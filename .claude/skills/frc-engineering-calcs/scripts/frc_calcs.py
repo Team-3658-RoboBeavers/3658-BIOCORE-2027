@@ -89,6 +89,23 @@ MOTORS: dict[str, DCMotor] = {
 }
 
 
+_SDS_MK5I = ("SDS MK5i product page + gear-ratio image (MK5n_Gear_Ratios.png), read 2026-12-26: "
+             "https://www.swervedrivespecialties.com/products/mk5i-swerve-module")
+
+# Exact ratios from the published tooth counts; SDS rounds them to 7.03 / 6.03 / 5.27.
+# Wheel diameter is the nominal 4 in tread OD; effective diameter shrinks with wear, so measure it.
+SDS_MK5I = {
+    "drive_ratio": {
+        "R1": (54 / 12) * (25 / 32) * (30 / 15),
+        "R2": (54 / 14) * (25 / 32) * (30 / 15),
+        "R3": (54 / 16) * (25 / 32) * (30 / 15),
+    },
+    "steer_ratio": 26.0,
+    "wheel_diameter_m": 4 * 0.0254,
+    "source": _SDS_MK5I,
+}
+
+
 # ---------------------------------------------------------------- drivetrain
 def drive_free_speed_mps(motor: DCMotor, ratio: float, wheel_diameter_m: float) -> float:
     """Theoretical free speed. Real robots typically reach noticeably less: measure it."""

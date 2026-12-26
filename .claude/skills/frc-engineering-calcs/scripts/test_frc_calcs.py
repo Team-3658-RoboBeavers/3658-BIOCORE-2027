@@ -43,6 +43,17 @@ class Drivetrain(unittest.TestCase):
         v = fc.drive_free_speed_mps(X60, 6.0, 4 * fc.IN)
         self.assertAlmostEqual(v, math.pi * 0.1016 * 1000 / 60, places=9)
 
+    def test_matches_sds_published_mk5i_free_speeds(self):
+        # SDS gear-ratio table, Kraken X60 rows (ft/s, rounded to 0.1)
+        published = {("kraken_x60_foc", "R1"): 14.4, ("kraken_x60_foc", "R2"): 16.8,
+                     ("kraken_x60_foc", "R3"): 19.2, ("kraken_x60", "R1"): 14.9,
+                     ("kraken_x60", "R2"): 17.4, ("kraken_x60", "R3"): 19.9}
+        mk5i = fc.SDS_MK5I
+        for (motor, ratio), fps in published.items():
+            v = fc.drive_free_speed_mps(fc.MOTORS[motor], mk5i["drive_ratio"][ratio],
+                                        mk5i["wheel_diameter_m"])
+            self.assertAlmostEqual(v / 0.3048, fps, delta=0.05, msg=(motor, ratio))
+
     def test_traction_limit(self):
         self.assertAlmostEqual(fc.traction_limit_n(50, 1.0), 50 * 9.80665)
 

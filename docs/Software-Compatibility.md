@@ -1,7 +1,33 @@
 # Software Compatibility Snapshot
 
-Last checked December 2, 2026 against the official Systemcore testing matrix, release pages, and
-FIRST blog. The original November 17 review is kept below for history.
+Last checked December 26, 2026 against the official Systemcore testing matrix and release pages.
+Earlier reviews are kept below for history.
+
+## December 26, 2026 review
+
+**Result: WPILib `2027.1-1.0-beta` was released on Dec 19, but this project should stay on
+alpha-8 for now.** The official matrix
+([SystemcoreTesting](https://github.com/wpilibsuite/SystemcoreTesting#third-party-library-compatibility-by-wpilib-version))
+lists **no beta-compatible PhotonLib or ChoreoLib** (both ❌), and the beta is not compatible
+with alpha-8 vendordeps.
+
+| Component | Repo pin | Latest found Dec 26 | Action |
+| --- | --- | --- | --- |
+| WPILib / GradleRIO | 2027.0.0-alpha-8 | `2027.1-1.0-beta` (Dec 19) | Wait for PhotonLib and ChoreoLib beta releases, then migrate in its own PR |
+| Phoenix 6 | 26.70.0-alpha-2 | Matrix: `v27.0.0-beta-1` for WPILib 2027.1-1.x | Only together with the WPILib migration |
+| ChoreoLib | 2027.0.0-alpha-3 | alpha-3; no 2027.1 release | None |
+| PhotonLib | dev-…-89-g4b8d9b50 | Dev tag now holds `dev-v2027.0.0-alpha-2-110-g10c8298f` (alpha-8 line) | Unchanged plan: update when the Orange Pis are flashed |
+| Systemcore OS | Image 14–18 | Beta WPILib needs a `2027.1.x` image; alpha-8 needs 14–18 | **Check the image on new units on arrival**: a 2027.1.x image won't run alpha-8 code |
+| Driver Station | 2027 alpha-8 | `2027.1.0-beta` pairs with the beta; the NI DS is not compatible with 2027.1.x images | Match the DS to the image |
+
+Breaking changes in the beta that matter here (from its release notes):
+
+- **Field coordinate system changed:** origin (0,0) at the center of the field, +X toward
+  **blue** (rotated 180° from earlier). It affects Choreo paths, vision poses, alliance logic and
+  autonomous. Re-check all of them during migration.
+- `TimedRobot` `*Init`/`*Exit` methods are renamed to `*Start`/`*End`.
+- The project must be re-imported (the WPILib import tool applies automated fixes), and the
+  vendordeps must be re-added.
 
 ## December 2, 2026 review
 

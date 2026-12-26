@@ -11,11 +11,13 @@ Re-review anything older than one release cycle before relying on it.
 | S-002 | WCP Kraken X60 physical specifications | …/kraken-x60-motor/overview-and-features/physical-specifications.md | No date on page | any | Kraken X60 | **Verified** (mass, dimensions) | 2026-12-26 |
 | S-003 | WCP Kraken X44 motor performance | https://docs.wcproducts.com/welcome/electronics/kraken-x44/kraken-x44-motor/overview-and-features/motor-performance.md | No date on page | any | Kraken X44 | **Verified** | 2026-12-26 |
 | S-004 | WCP Kraken X44 physical specifications | …/kraken-x44-motor/overview-and-features/physical-specifications.md | No date on page | any | Kraken X44 | **Verified** | 2026-12-26 |
-| S-005 | CTRE Minion product page | https://store.ctr-electronics.com/products/minion-brushless-motor | — | any | Minion | **Not retrieved** (HTTP 429) | — |
-| S-006 | SDS MK5i product page | https://www.swervedrivespecialties.com/products/mk5i-swerve-module | — | any | MK5i swerve | **Not retrieved** (HTTP 429) | — |
+| S-005 | CTRE Minion product page | https://store.ctr-electronics.com/products/minion-brushless-motor | — | any | Minion | **Partial**: stall torque, peak power, mass only | 2026-12-26 |
+| S-006 | SDS MK5i product page | https://www.swervedrivespecialties.com/products/mk5i-swerve-module | — | any | MK5i swerve | **Verified** (ratios, steer, wheel, weight → fc.SDS_MK5I; published free speeds reproduced by test) | 2026-12-26 |
 | S-007 | Robot repo CLAUDE.md and docs/ (CAN-Networks, Choreo-Autonomous, PhotonVision-Setup, Robot-Commissioning, Software-Compatibility) | github.com/Team-3658-RoboBeavers/3658-BIOCORE-2027 | main @ PR #9 | 2027 | Team stack | **Team source of truth** (internal) | 2026-12-26 |
 | S-008 | WPILib documentation | https://docs.wpilib.org | Must match pinned GradleRIO 2027.0.0-alpha-8 | 2027 | Software | Official. Pages are cited per use in frc-java; not catalogued here yet | — |
 | S-009 | 2027 FRC Game Manual (BIOCORE) | Released at Kickoff, 2027-01-09 | — | 2027 | Rules, field, scoring | **Pending**: add on release, then track Team Updates | — |
+| S-011 | SystemcoreTesting README: software and vendordep compatibility matrix | https://github.com/wpilibsuite/SystemcoreTesting | read 2026-12-26 | 2027 | WPILib ↔ vendordep ↔ Systemcore image | **Official** | 2026-12-26 |
+| S-012 | WPILib 2027.1-1.0-beta release notes | https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta | 2026-12-19 | 2027 | WPILib | **Official** (not adopted; see docs/Software-Compatibility.md) | 2026-12-26 |
 | S-010 | 2027 official field drawings and CAD | Released at Kickoff | — | 2027 | Field geometry | **Pending** | — |
 
 ## Pending categories (add as they are read, never pre-filled)
