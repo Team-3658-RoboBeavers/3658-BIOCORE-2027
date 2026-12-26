@@ -1,4 +1,4 @@
-# Master skills index, v7 (2026-12-26, Phase 4 agents)
+# Master skills index, v8 (2026-12-26, Phase 5 knowledge base)
 
 ## Skills
 
@@ -50,6 +50,10 @@ Roles, gates and sign-offs: `agent-workflow.md`. Education mentor role: "Mentor 
 | "Will the robot tip with the elevator up?" | **frc-engineering-calcs** | architecture budgets.md |
 
 Script test results: `records/test-log.md`.
+
+Knowledge base (Phase 5): `knowledge-base/catalog.md` (18 categories), `sources.md` (44 sources with
+season, hardware, software version, type, status, review date; checked by
+`frc-team-operations/scripts/check_sources.py`), `engineering-standards.md` (decided and OPEN).
 
 ## Maintenance
 - Skills live in this repo under `.claude/skills/`; this index and the knowledge base live in `docs/engineering/`. Changes go by PR.

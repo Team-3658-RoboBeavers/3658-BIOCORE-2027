@@ -34,6 +34,12 @@ manual. Mark them "per manual, TBD" until it's added (rules gate in frc-game-str
 | Pit setup, pit operations, emergency repair | references/pit-and-events.md |
 | Spares and packing lists | references/spares-packing.md |
 
+## Knowledge base upkeep
+The team's sources live in `docs/engineering/knowledge-base/` (catalog.md, sources.md,
+engineering-standards.md). When a source is added or reviewed, update its row and run
+`python -I .claude/skills/frc-team-operations/scripts/check_sources.py` (add `--online` at Kickoff,
+after Team Updates and before events). Record decided standards only; leave OPEN items to the team.
+
 ## Related
 frc-cad (BOM from CAD) · frc-manufacturing (part log) · frc-test-and-reliability (readiness) ·
 frc-robot-architecture (design-freeze gates) · xlsx skill (spreadsheets)
