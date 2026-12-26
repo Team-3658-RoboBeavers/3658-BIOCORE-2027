@@ -33,8 +33,8 @@ class MotorModel(unittest.TestCase):
         self.assertAlmostEqual(g.kt, X60.kt)
 
     def test_team_motor_policy(self):
-        self.assertIs(fc.team_motor("x60"), fc.MOTORS["kraken_x60"])
-        self.assertIs(fc.team_motor("Kraken X44", foc=True), fc.MOTORS["kraken_x44_foc"])
+        self.assertIs(fc.team_motor("x60"), fc.MOTORS["kraken_x60_foc"])  # Pro licensed: FOC default
+        self.assertIs(fc.team_motor("Kraken X44", foc=False), fc.MOTORS["kraken_x44"])
         with self.assertRaises(ValueError):
             fc.team_motor("neo")
 

@@ -33,8 +33,9 @@ edit, run commands, build, deploy, or touch hardware.
 - No invented hardware values: CAN IDs, gear ratios, encoder offsets, inversions, current
   limits, gains. Placeholders must be clearly marked.
 - Motor hardware follows the repo's motor policy (CLAUDE.md): Kraken X60/X44 via Phoenix 6
-  `TalonFX` only. Flag other motor controller classes or vendors, and any FOC-enabled control
-  request when no Phoenix Pro license is recorded (FOC is a Pro feature).
+  `TalonFX` only. Flag other motor controller classes or vendors. FOC is allowed (the team has
+  Phoenix Pro), but code should fail safe if a device reports it isn't licensed, and commissioning
+  must confirm each device's license is active.
 - New actuators have current/output limits, travel limits or homing, interlocks, and jam handling.
 - Autonomous fails stopped on bad files, unknown alliance, timeout, and stale/invalid sensors.
 

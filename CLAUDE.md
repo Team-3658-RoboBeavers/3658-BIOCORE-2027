@@ -35,9 +35,10 @@ unless you ran it and saw the result.
 - SDS MK5i L2 swerve: Kraken X60 drive, Kraken X44 steer, CANcoders, Pigeon2, all on `CAN_S0`.
 - **Motor policy (team decision, 2026-12-26): every motor on the robot is a Kraken X60 or a Kraken
   X44**, each with its integrated Talon FX, controlled with Phoenix 6 `TalonFX`. No other motors or
-  motor controllers without a reviewed change request. Field Oriented Control (FOC) is a Phoenix Pro
-  feature (CTRE feature breakdown); whether the team has a Pro license is not recorded, so don't
-  rely on FOC.
+  motor controllers without a reviewed change request. The team has a **Phoenix Pro license** (confirmed
+  2026-12-26), so Field Oriented Control (FOC, Pro-only) is available. Per CTRE, a license enables Pro
+  features only when the device firmware and API match the license year, and it must be activated on
+  each device in Tuner X. Check that during commissioning before relying on FOC.
 - `CAN_S1` intake, `CAN_S2` indexer (empty mechanism stubs), `CAN_S3` scoring and `CAN_S4`
   auxiliary reserved. Bus objects live in `RobotCAN.java`; IDs are unique per bus.
 - Four PhotonVision cameras (`3658-front/rear/left/right`) on two Orange Pi 5s.

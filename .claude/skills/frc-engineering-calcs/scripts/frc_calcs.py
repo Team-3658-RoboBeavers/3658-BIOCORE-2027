@@ -89,12 +89,12 @@ MOTORS: dict[str, DCMotor] = {
 }
 
 
-# Team decision 2026-12-26: every motor is a Kraken X60 or X44. FOC needs a Phoenix Pro license,
-# which isn't confirmed, so trapezoidal data is the default.
+# Team decision 2026-12-26: every motor is a Kraken X60 or X44, and the team has Phoenix Pro, so FOC
+# data is the default. Check designs with foc=False too, in case a device's license isn't active.
 TEAM_MOTORS = ("x60", "x44")
 
 
-def team_motor(model: str, foc: bool = False) -> DCMotor:
+def team_motor(model: str, foc: bool = True) -> DCMotor:
     model = model.lower().replace("kraken", "").replace("_", "").strip()
     if model not in TEAM_MOTORS:
         raise ValueError(f"team uses only Kraken X60/X44, not {model!r}")

@@ -5,9 +5,9 @@ Only values read from a manufacturer page go in `scripts/frc_calcs.py` → `MOTO
 to CTRE's Motor Testing Lab for "the most up to date motor data"), so re-check them at Kickoff and
 before any final design decision.
 
-**Team policy (2026-12-26): Kraken X60 and X44 are the only motors on the robot.** Trapezoidal rows
-are the default. FOC rows apply only with a Phoenix Pro license (CTRE feature breakdown), which is
-not confirmed.
+**Team policy (2026-12-26): Kraken X60 and X44 are the only motors on the robot.** The team has a
+Phoenix Pro license (2026-12-26), so the **FOC rows are the default**. Check designs against the
+trapezoidal rows too, in case a device's license isn't active.
 
 ## Verified (read 2026-12-26)
 

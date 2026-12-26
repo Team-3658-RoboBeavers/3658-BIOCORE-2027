@@ -38,12 +38,14 @@ Every result here is a **theoretical prediction** until the team measures it.
 
 Every motor on the 2027 robot is a **Kraken X60 or Kraken X44** (team decision 2026-12-26, robot
 repo CLAUDE.md). For any motor sizing:
-- Use `fc.team_motor("x60")` or `fc.team_motor("x44")`. Compare both when the choice isn't
+- Use `fc.team_motor("x60")` or `fc.team_motor("x44")` (FOC data by default). Compare both when the choice isn't
   obvious, and pick the smaller one only if it meets the requirement with margin. That saves
   weight: about 1.2 lb vs. 0.75 lb each, including the Talon FX.
-- **Use the trapezoidal (non-FOC) data by default.** FOC is a Phoenix Pro feature (CTRE feature
-  breakdown, S-013), and the team's Pro license isn't confirmed (team-profile.md). Show FOC
-  results only as a labeled "if Pro-licensed" alternative (`foc=True`).
+- **FOC data is the default.** The team has a Phoenix Pro license (team-profile.md), and FOC is a
+  Pro feature (CTRE feature breakdown, S-013). Also check the design still works on the
+  trapezoidal data (`foc=False`). If a device's license isn't active or doesn't match its firmware
+  year, the motor won't get FOC performance, so that check is the safety margin. Say which data
+  each result uses.
 - Don't size with any other motor. If no Kraken configuration can meet the requirement, say so
   and suggest more motors, a different ratio, or a counterbalance. A different motor would need a
   change request.
