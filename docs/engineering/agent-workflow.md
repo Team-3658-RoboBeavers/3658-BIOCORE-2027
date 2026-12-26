@@ -45,7 +45,7 @@ didn't write the work.
 4. Save the agent report with the review notes so the record shows what was checked.
 
 ## Where records live (default paths agents look for)
-Create these as the season starts; agents report a missing one instead of guessing:
+Templates exist (Phase 6); fill them during the season. Agents report an empty one instead of guessing:
 `docs/engineering/records/fmea.md`, `test-log.md`, `battery-log.md`, `checklists.md`,
 `defects.md`, `change-log.md`, `power-map.md`, and scouting exports in `docs/engineering/records/scouting/`.
 

@@ -10,8 +10,10 @@
 | Integration review | Built subsystems, bench-tested | Integration test plan passed |
 | Competition readiness | Driver practice hours, reliability tests | Readiness checklist (frc-test-and-reliability) |
 
-Reviews are run by people. Claude can prepare the packet and the frc-design-reviewer agent
-(once built) can give a read-only second opinion. **The team decides.**
+Reviews are run by people. Claude can prepare the packet, and the review agents in
+`docs/engineering/agent-workflow.md` (design reviewer, calc verifier, rules checker, integration
+auditor) give read-only second opinions. **The team decides.** Stage-by-stage workflow:
+`docs/engineering/robot-workflow.md`.
 
 ## Design freeze
 - After freeze, changes go through change control. The default answer to "can we change it?" is
