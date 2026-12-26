@@ -1,4 +1,4 @@
-# Master skills index, v12 (2026-12-26, Phase 8 master index)
+# Master skills index, v13 (2026-12-26, Phase 8 master index)
 
 Generated from `docs/engineering/skills-index.json` by
 `python -I .claude/skills/frc-team-operations/scripts/build_index.py`. **Do not edit by hand.**
@@ -16,7 +16,7 @@ Generated from `docs/engineering/skills-index.json` by
 | frc-game-strategy | E01–E12, E18–E24 | Game analysis and match strategy from the official manual: rule citations, Team Updates, scoring and cycle-time models, design-to-game alignment. | frc-rules-checker, frc-performance-analyst | Scoring model tests PASS 4/4; citation checker tests PASS 6/6. Game content pending until Kickoff. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). |
 | frc-electrical | C01–C20, B38 | Electrical and controls hardware: Systemcore, PDP 2.0, breakers, battery and brownout, wire gauge and drop, CAN topology, Kraken/Talon FX wiring, sensors, radio, troubleshooting, inspection. | frc-integration-auditor, frc-design-reviewer, frc-rules-checker | Wire-resistance function covered by the calcs tests (PASS); content review only. Rule values after Kickoff. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). |
 | frc-manufacturing | A28–A32, A34, G01–G02, G10–G11 | Design for manufacturability with the team's shop tools: CNC router, 3D printers, manual mill and lathe, drill press and bandsaw; fasteners, fits and quality control. | frc-design-reviewer | Content review only. Triggering measured: 6/6 should-load, 4/4 should-not-load (Phase 9, 2026-12-26). |
-| frc-team-operations | G03–G09, G12–G17, G20 | BOM and budget (under $5k), ordering and lead times, build schedule to Chelsea (Mar 12–14) and Lakeview (Apr 1–3), pit operations, spares, packing, and knowledge-base upkeep. | frc-docs-auditor | Source checker tests PASS 6/6; index builder tests PASS 5/5; registry and index checks PASS. Triggering measured: 6/6 should-load, 4/4 should-not-load (Phase 9, 2026-12-26). |
+| frc-team-operations | G03–G09, G12–G17, G20 | BOM and budget (under $5k), ordering and lead times, build schedule to Chelsea (Mar 12–14) and Lakeview (Apr 1–3), pit operations, spares, packing, and knowledge-base upkeep, and the season maintenance process (version drift, Team Updates, skill issues). | frc-docs-auditor | Source checker tests PASS 6/6; index builder tests PASS 5/5; version checker tests PASS 6/6; registry and index checks PASS. Triggering measured: 6/6 should-load, 4/4 should-not-load (Phase 9, 2026-12-26). |
 | frc-scouting-analytics | E13–E17, F20, H13, B50 | Scouting forms and data quality, TBA pre-scouting, team summaries, OPR-style estimates, pick lists and match briefs. | frc-performance-analyst | Analytics tests PASS 5/5 (OPR recovers known contributions). Game fields after Kickoff. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). |
 
 Not built as skills:
@@ -138,14 +138,14 @@ Not built as skills:
 ### frc-team-operations
 
 - **Category:** G03–G09, G12–G17, G20
-- **Purpose:** BOM and budget (under $5k), ordering and lead times, build schedule to Chelsea (Mar 12–14) and Lakeview (Apr 1–3), pit operations, spares, packing, and knowledge-base upkeep.
-- **Activates on:** BOM, budget, ordering, schedule, pit, spares, packing lists, source registry upkeep. Master skills index upkeep.
+- **Purpose:** BOM and budget (under $5k), ordering and lead times, build schedule to Chelsea (Mar 12–14) and Lakeview (Apr 1–3), pit operations, spares, packing, and knowledge-base upkeep, and the season maintenance process (version drift, Team Updates, skill issues).
+- **Activates on:** BOM, budget, ordering, schedule, pit, spares, packing lists, source registry upkeep. Master skills index upkeep. Version drift and weekly maintenance checks.
 - **Depends on:** docs/engineering/knowledge-base/team-profile.md, docs/engineering/knowledge-base/sources.md
 - **Agents:** frc-docs-auditor
-- **Supported tools:** .claude/skills/frc-team-operations/scripts/check_sources.py, .claude/skills/frc-team-operations/scripts/build_index.py, xlsx skill (spreadsheets)
-- **Verification:** Source checker tests PASS 6/6; index builder tests PASS 5/5; registry and index checks PASS. Triggering measured: 6/6 should-load, 4/4 should-not-load (Phase 9, 2026-12-26). Evidence: docs/engineering/records/test-log.md, .claude/skills/frc-team-operations/scripts/test_check_sources.py, .claude/skills/frc-team-operations/scripts/test_build_index.py, docs/engineering/validation/validation-report.md
-- **Documentation:** .claude/skills/frc-team-operations/references/bom-budget.md, .claude/skills/frc-team-operations/references/schedule.md, .claude/skills/frc-team-operations/references/pit-and-events.md, .claude/skills/frc-team-operations/references/spares-packing.md, docs/engineering/knowledge-base/catalog.md
-- **Maintenance:** Run the source checker (with --online) at Kickoff, after Team Updates and before events.
+- **Supported tools:** .claude/skills/frc-team-operations/scripts/check_sources.py, .claude/skills/frc-team-operations/scripts/build_index.py, .claude/skills/frc-team-operations/scripts/check_versions.py, xlsx skill (spreadsheets)
+- **Verification:** Source checker tests PASS 6/6; index builder tests PASS 5/5; version checker tests PASS 6/6; registry and index checks PASS. Triggering measured: 6/6 should-load, 4/4 should-not-load (Phase 9, 2026-12-26). Evidence: docs/engineering/records/test-log.md, .claude/skills/frc-team-operations/scripts/test_check_sources.py, .claude/skills/frc-team-operations/scripts/test_build_index.py, .claude/skills/frc-team-operations/scripts/test_check_versions.py, docs/engineering/validation/validation-report.md
+- **Documentation:** .claude/skills/frc-team-operations/references/bom-budget.md, .claude/skills/frc-team-operations/references/schedule.md, .claude/skills/frc-team-operations/references/pit-and-events.md, .claude/skills/frc-team-operations/references/spares-packing.md, docs/engineering/knowledge-base/catalog.md, docs/engineering/maintenance.md, docs/engineering/records/skill-issues.md, docs/engineering/final-deliverables/README.md
+- **Maintenance:** Weekly: check_versions.py --online and check_sources.py --online (docs/engineering/maintenance.md); review records/skill-issues.md.
 
 ### frc-scouting-analytics
 
@@ -206,3 +206,4 @@ actually loads these skills is tested by trigger evals (Phase 9).
 - CI (engineering-checks) fails if the index is stale, a skill or agent is missing, a path doesn't exist, or a PASS claim has no test-log row.
 - After any skill change: run its script tests and update its verification entry. Trigger evals: rerun docs/engineering/validation/run_trigger_evals.py after changing a skill description.
 - Re-verify sources at Kickoff, each Team Update and each vendor release (sources.md).
+- Continuous improvement process and event freeze: docs/engineering/maintenance.md.

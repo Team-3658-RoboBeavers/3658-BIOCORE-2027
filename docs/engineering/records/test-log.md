@@ -27,3 +27,5 @@ rows here too, with the robot code commit and who ran them.
 | 2026-12-26 | Phase 9 task evals (10 areas) | `docs/engineering/validation/run_task_evals.py`, graded against `tasks.json` rubrics | 10/10 PASS (T10 had one wrong fault name, fixed); numbers in T01/T03 reproduced with frc_calcs | Claude |
 | 2026-12-26 | Phase 9 API check, skills vs pinned jars | javap over Phoenix 6 26.70.0-alpha-2, WPILib 2027.0.0-alpha-8 jars | PASS: all referenced names exist (Utils.fpgaToCurrentTime documented as absent) | Claude |
 | 2026-12-26 | Phase 9 generated-file check | JSON parse; STEP header/schema; STL size | PASS: 19/19 JSON, STEP AP214 3 solids, STL 2,128 triangles | Claude |
+| 2026-12-26 | Version checker tests | `python -I .claude/skills/frc-team-operations/scripts/test_check_versions.py` | PASS 6/6 | Claude |
+| 2026-12-26 | Pinned version consistency, offline + online | `check_versions.py --online` | PASS offline (4 components, 0 problems); online: WPILib 2027.1-1.0-beta newer; Phoenix 6 jsonUrl HTTP 404; ChoreoLib current | Claude |

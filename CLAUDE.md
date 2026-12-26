@@ -121,6 +121,9 @@ without explicit approval from a team member for that specific action.
 - Master skills index: `docs/engineering/MASTER-INDEX.md`, generated from
   `docs/engineering/skills-index.json` by `.claude/skills/frc-team-operations/scripts/build_index.py`
   (never edit the index by hand).
+- Season maintenance (Phase 10): `docs/engineering/maintenance.md` (what to watch, weekly check,
+  event freeze; recommend changes, never apply them silently). Skill problems go in
+  `docs/engineering/records/skill-issues.md`. Final deliverables index: `docs/engineering/final-deliverables/README.md`.
 - Quality standards (mandatory for all engineering outputs, with evidence labels):
   `docs/engineering/quality-standards.md`. CI job "engineering-checks" runs the skill tests and checkers.
 - Season workflow: `docs/engineering/robot-workflow.md` (13 stages from game analysis to at-event
