@@ -2,6 +2,10 @@
 
 Manual status: NOT YET ADDED (official manual expected at Kickoff, 2027-01-09)
 
+Known before Kickoff [S-018]: the game is officially named **BIOCORE presented by Haas**, part of
+the FIRST CANOPY season. Kickoff is 2027-01-09 at 12:00 ET, when FIRST also releases the game manual
+encryption code. Nothing else about the game (rules, field, scoring, timing) is known yet.
+
 Until the status line above names a manual version, skills and agents must treat every
 game-specific claim as unverified and must not invent rules, dimensions, scores or timing.
 

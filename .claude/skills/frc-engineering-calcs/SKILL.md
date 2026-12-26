@@ -1,6 +1,6 @@
 ---
 name: frc-engineering-calcs
-description: FRC robot engineering calculations for Team 3658 - motor and gear ratio selection, mechanism speed and torque, elevator/arm/drivetrain/shooter timing, current draw, projectile trajectories, center of gravity and tipping, beam deflection and stress, battery voltage sag, wire voltage drop, sensitivity analysis and safety factors. Use whenever a design question needs numbers ("what gear ratio", "how fast will it lift", "will it tip", "how much current", "will this tube bend"), or to check someone else's calculation. Uses tested Python scripts and sourced motor data, and separates theory from measured results.
+description: FRC robot engineering calculations for Team 3658 - motor and gear ratio selection, mechanism speed and torque, elevator/arm/drivetrain/shooter timing, current draw, projectile trajectories, center of gravity and tipping, beam deflection and stress, battery voltage sag, wire voltage drop, sensitivity analysis and safety factors. Use whenever a design question needs numbers ("what gear ratio", "how fast will it lift", "will it tip", "how much current", "will this tube bend"), or to check someone else's calculation. Uses tested Python scripts and sourced motor data, and separates theory from measured results. Also for "check my math", free speed, holding current, battery or breaker load estimates.
 ---
 
 # FRC engineering calculations

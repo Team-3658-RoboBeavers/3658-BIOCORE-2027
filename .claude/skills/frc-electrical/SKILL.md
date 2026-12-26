@@ -1,6 +1,6 @@
 ---
 name: frc-electrical
-description: FRC robot electrical and controls-hardware engineering for Team 3658 - Systemcore integration, power distribution and breakers, battery and brownout analysis, wire gauge and voltage drop, CAN bus topology and device IDs, Kraken X60/X44 and Talon FX wiring and current limits, sensors, radio and camera power, wiring standards and routing through moving joints, electrical troubleshooting, and electrical inspection readiness. Use for any question about robot wiring, power, CAN, brownouts, electrical layout or electrical rules.
+description: FRC robot electrical and controls-hardware engineering for Team 3658 - Systemcore integration, power distribution and breakers, battery and brownout analysis, wire gauge and voltage drop, CAN bus topology and device IDs, Kraken X60/X44 and Talon FX wiring and current limits, sensors, radio and camera power, wiring standards and routing through moving joints, electrical troubleshooting, and electrical inspection readiness. Use for any question about robot wiring, power, CAN, brownouts, electrical layout or electrical rules. Also for planning CAN IDs and buses for new mechanisms and breaker or PDP channel choices.
 ---
 
 # FRC electrical (Team 3658, 2027)

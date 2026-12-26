@@ -1,6 +1,6 @@
 ---
 name: frc-robot-architecture
-description: Whole-robot architecture and design decision-making for FRC Team 3658 - turning the game into measurable robot requirements, generating and comparing robot concepts, weighted decision matrices, trade studies, prioritizing capabilities, weight and center-of-gravity budgets, design freeze gates, and engineering change control. Use for "what robot should we build", "compare these designs", "which mechanism is worth it", "set our requirements", "weight budget", kickoff strategy-to-design work, or any decision that affects more than one subsystem.
+description: Whole-robot architecture and design decision-making for FRC Team 3658 - turning the game into measurable robot requirements, generating and comparing robot concepts, weighted decision matrices, trade studies, prioritizing capabilities, weight and center-of-gravity budgets, design freeze gates, and engineering change control. Use for "what robot should we build", "compare these designs", "which mechanism is worth it", "set our requirements", "weight budget", kickoff strategy-to-design work, or any decision that affects more than one subsystem. Also for choosing between mechanism options (elevator vs. arm, add a climber or improve the intake), going from Kickoff to a robot design, and whether a feature is worth its time, weight or cost.
 ---
 
 # FRC robot architecture and design decisions

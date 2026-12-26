@@ -1,4 +1,4 @@
-# Master skills index, v11 (2026-12-26, Phase 8 master index)
+# Master skills index, v12 (2026-12-26, Phase 8 master index)
 
 Generated from `docs/engineering/skills-index.json` by
 `python -I .claude/skills/frc-team-operations/scripts/build_index.py`. **Do not edit by hand.**
@@ -7,17 +7,17 @@ Generated from `docs/engineering/skills-index.json` by
 
 | Skill | Category | Purpose | Agents | Verification |
 |---|---|---|---|---|
-| frc-java | B Software, H05–H07 | Robot code partner: Commands v3, CTRE Phoenix 6 swerve, PhotonVision, Choreo, Systemcore, tests, tuning, commissioning and competition debugging, with robot-safety rules and version-verified APIs. | frc-code-reviewer | In use since 2026-12-03 (claude.ai and robot repo). Triggering NOT TESTED in evals. |
-| frc-engineering-calcs | D Calculations, A24–A25, H11 | Tested Python calculations: motor and ratio selection, mechanism timing, current, trajectories, CG and tipping, deflection and stress, battery sag, wire drop, sensitivity. | frc-calc-verifier, frc-design-reviewer | Script tests PASS 27/27 (includes SDS published MK5i free speeds). Triggering NOT TESTED. |
-| frc-robot-architecture | A01, A26–A27, E25, F01–F07, F11–F12, F17–F18 | Whole-robot decisions: requirements, concepts, decision matrices, trade studies, weight and CG budgets, design gates, change control and the 13-stage workflow. | frc-integration-auditor, frc-design-reviewer, frc-calc-verifier | Workflow checker tests PASS 5/5; content review only. Triggering NOT TESTED. |
-| frc-test-and-reliability | A36, A39–A40, F08–F10, F13–F16, F19, D18–D19 | Test plans, FMEA, design reviews, failure analysis, repairability and competition readiness. | frc-readiness-auditor, frc-design-reviewer, frc-code-reviewer | Content review only. Triggering NOT TESTED. |
-| frc-mechanism-design | A08–A23, A35 | Mechanism engineering: swerve and chassis, intakes, indexers, shooters, elevators, arms, climbers, pneumatics, springs and power transmission, for Kraken X60/X44. | frc-design-reviewer, frc-calc-verifier | Content review only; calc-verifier trial found its numeric claims consistent. Triggering NOT TESTED. |
-| frc-cad | A02–A07, A33, A37–A38 | CAD: editable part and assembly models, parameter tables, STEP/STL exports, mass properties, clearance checks, vendor CAD import, Onshape API (read-only), drawings and BOM structure. | frc-design-reviewer, frc-integration-auditor | 3D Builds part, assembly, clash, mass, STEP, STL, revisions and vendor STEP import PASS; Onshape live auth and document list PASS; Onshape client offline tests PASS 6/6; 3MF and Onshape mass NOT TESTED. Triggering NOT TESTED. |
-| frc-game-strategy | E01–E12, E18–E24 | Game analysis and match strategy from the official manual: rule citations, Team Updates, scoring and cycle-time models, design-to-game alignment. | frc-rules-checker, frc-performance-analyst | Scoring model tests PASS 4/4; citation checker tests PASS 6/6. Game content pending until Kickoff. Triggering NOT TESTED. |
-| frc-electrical | C01–C20, B38 | Electrical and controls hardware: Systemcore, PDP 2.0, breakers, battery and brownout, wire gauge and drop, CAN topology, Kraken/Talon FX wiring, sensors, radio, troubleshooting, inspection. | frc-integration-auditor, frc-design-reviewer, frc-rules-checker | Wire-resistance function covered by the calcs tests (PASS); content review only. Rule values after Kickoff. Triggering NOT TESTED. |
-| frc-manufacturing | A28–A32, A34, G01–G02, G10–G11 | Design for manufacturability with the team's shop tools: CNC router, 3D printers, manual mill and lathe, drill press and bandsaw; fasteners, fits and quality control. | frc-design-reviewer | Content review only. Triggering NOT TESTED. |
-| frc-team-operations | G03–G09, G12–G17, G20 | BOM and budget (under $5k), ordering and lead times, build schedule to Chelsea (Mar 12–14) and Lakeview (Apr 1–3), pit operations, spares, packing, and knowledge-base upkeep. | frc-docs-auditor | Source checker tests PASS 6/6; index builder tests PASS 5/5; registry and index checks PASS. Triggering NOT TESTED. |
-| frc-scouting-analytics | E13–E17, F20, H13, B50 | Scouting forms and data quality, TBA pre-scouting, team summaries, OPR-style estimates, pick lists and match briefs. | frc-performance-analyst | Analytics tests PASS 5/5 (OPR recovers known contributions). Game fields after Kickoff. Triggering NOT TESTED. |
+| frc-java | B Software, H05–H07 | Robot code partner: Commands v3, CTRE Phoenix 6 swerve, PhotonVision, Choreo, Systemcore, tests, tuning, commissioning and competition debugging, with robot-safety rules and version-verified APIs. | frc-code-reviewer | In use since 2026-12-03 (claude.ai and robot repo). Triggering measured: 5/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). |
+| frc-engineering-calcs | D Calculations, A24–A25, H11 | Tested Python calculations: motor and ratio selection, mechanism timing, current, trajectories, CG and tipping, deflection and stress, battery sag, wire drop, sensitivity. | frc-calc-verifier, frc-design-reviewer | Script tests PASS 27/27 (includes SDS published MK5i free speeds). Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). |
+| frc-robot-architecture | A01, A26–A27, E25, F01–F07, F11–F12, F17–F18 | Whole-robot decisions: requirements, concepts, decision matrices, trade studies, weight and CG budgets, design gates, change control and the 13-stage workflow. | frc-integration-auditor, frc-design-reviewer, frc-calc-verifier | Workflow checker tests PASS 5/5; content review only. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 1/2 (Phase 9, 2026-12-26). |
+| frc-test-and-reliability | A36, A39–A40, F08–F10, F13–F16, F19, D18–D19 | Test plans, FMEA, design reviews, failure analysis, repairability and competition readiness. | frc-readiness-auditor, frc-design-reviewer, frc-code-reviewer | Content review only. Triggering measured: 4/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). |
+| frc-mechanism-design | A08–A23, A35 | Mechanism engineering: swerve and chassis, intakes, indexers, shooters, elevators, arms, climbers, pneumatics, springs and power transmission, for Kraken X60/X44. | frc-design-reviewer, frc-calc-verifier | Content review only; calc-verifier trial found its numeric claims consistent. Triggering measured: 5/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). |
+| frc-cad | A02–A07, A33, A37–A38 | CAD: editable part and assembly models, parameter tables, STEP/STL exports, mass properties, clearance checks, vendor CAD import, Onshape API (read-only), drawings and BOM structure. | frc-design-reviewer, frc-integration-auditor | 3D Builds part, assembly, clash, mass, STEP, STL, revisions and vendor STEP import PASS; Onshape live auth and document list PASS; Onshape client offline tests PASS 6/6; 3MF and Onshape mass NOT TESTED. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 1/2 (Phase 9, 2026-12-26). |
+| frc-game-strategy | E01–E12, E18–E24 | Game analysis and match strategy from the official manual: rule citations, Team Updates, scoring and cycle-time models, design-to-game alignment. | frc-rules-checker, frc-performance-analyst | Scoring model tests PASS 4/4; citation checker tests PASS 6/6. Game content pending until Kickoff. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). |
+| frc-electrical | C01–C20, B38 | Electrical and controls hardware: Systemcore, PDP 2.0, breakers, battery and brownout, wire gauge and drop, CAN topology, Kraken/Talon FX wiring, sensors, radio, troubleshooting, inspection. | frc-integration-auditor, frc-design-reviewer, frc-rules-checker | Wire-resistance function covered by the calcs tests (PASS); content review only. Rule values after Kickoff. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). |
+| frc-manufacturing | A28–A32, A34, G01–G02, G10–G11 | Design for manufacturability with the team's shop tools: CNC router, 3D printers, manual mill and lathe, drill press and bandsaw; fasteners, fits and quality control. | frc-design-reviewer | Content review only. Triggering measured: 6/6 should-load, 4/4 should-not-load (Phase 9, 2026-12-26). |
+| frc-team-operations | G03–G09, G12–G17, G20 | BOM and budget (under $5k), ordering and lead times, build schedule to Chelsea (Mar 12–14) and Lakeview (Apr 1–3), pit operations, spares, packing, and knowledge-base upkeep. | frc-docs-auditor | Source checker tests PASS 6/6; index builder tests PASS 5/5; registry and index checks PASS. Triggering measured: 6/6 should-load, 4/4 should-not-load (Phase 9, 2026-12-26). |
+| frc-scouting-analytics | E13–E17, F20, H13, B50 | Scouting forms and data quality, TBA pre-scouting, team summaries, OPR-style estimates, pick lists and match briefs. | frc-performance-analyst | Analytics tests PASS 5/5 (OPR recovers known contributions). Game fields after Kickoff. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). |
 
 Not built as skills:
 
@@ -35,7 +35,7 @@ Not built as skills:
 - **Depends on:** CLAUDE.md, docs/Software-Compatibility.md, docs/Robot-Commissioning.md
 - **Agents:** frc-code-reviewer
 - **Supported tools:** javap against the pinned vendordep jars, ./gradlew build (CI), WPILib simulation
-- **Verification:** In use since 2026-12-03 (claude.ai and robot repo). Triggering NOT TESTED in evals. Evidence: —
+- **Verification:** In use since 2026-12-03 (claude.ai and robot repo). Triggering measured: 5/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). Evidence: docs/engineering/validation/validation-report.md
 - **Documentation:** .claude/skills/frc-java/references/commands-v3.md, .claude/skills/frc-java/references/review-checklist.md, .claude/skills/frc-java/references/verification.md, .claude/skills/frc-java/references/control-tuning.md, .claude/skills/frc-java/references/pose-fusion.md, .claude/skills/frc-java/references/log-analysis.md, .claude/skills/frc-java/references/release.md
 - **Maintenance:** Re-check APIs at every WPILib or vendordep version change; after editing, re-upload frc-java-skill.zip to claude.ai and sync the personal agent copy.
 
@@ -47,7 +47,7 @@ Not built as skills:
 - **Depends on:** docs/engineering/knowledge-base/sources.md
 - **Agents:** frc-calc-verifier, frc-design-reviewer
 - **Supported tools:** .claude/skills/frc-engineering-calcs/scripts/frc_calcs.py
-- **Verification:** Script tests PASS 27/27 (includes SDS published MK5i free speeds). Triggering NOT TESTED. Evidence: docs/engineering/records/test-log.md, .claude/skills/frc-engineering-calcs/scripts/test_frc_calcs.py
+- **Verification:** Script tests PASS 27/27 (includes SDS published MK5i free speeds). Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). Evidence: docs/engineering/records/test-log.md, .claude/skills/frc-engineering-calcs/scripts/test_frc_calcs.py, docs/engineering/validation/validation-report.md
 - **Documentation:** .claude/skills/frc-engineering-calcs/references/formulas.md, .claude/skills/frc-engineering-calcs/references/motor-data.md, .claude/skills/frc-engineering-calcs/references/uncertainty.md
 - **Maintenance:** Run the tests after any change; update motor data only from a registered source (sources.md).
 
@@ -59,7 +59,7 @@ Not built as skills:
 - **Depends on:** frc-engineering-calcs, docs/engineering/robot-workflow.md, docs/engineering/knowledge-base/game/README.md
 - **Agents:** frc-integration-auditor, frc-design-reviewer, frc-calc-verifier
 - **Supported tools:** .claude/skills/frc-robot-architecture/scripts/check_workflow.py
-- **Verification:** Workflow checker tests PASS 5/5; content review only. Triggering NOT TESTED. Evidence: docs/engineering/records/test-log.md, .claude/skills/frc-robot-architecture/scripts/test_check_workflow.py
+- **Verification:** Workflow checker tests PASS 5/5; content review only. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 1/2 (Phase 9, 2026-12-26). Evidence: docs/engineering/records/test-log.md, .claude/skills/frc-robot-architecture/scripts/test_check_workflow.py, docs/engineering/validation/validation-report.md
 - **Documentation:** .claude/skills/frc-robot-architecture/references/requirements.md, .claude/skills/frc-robot-architecture/references/concepts.md, .claude/skills/frc-robot-architecture/references/decision-matrix.md, .claude/skills/frc-robot-architecture/references/budgets.md, .claude/skills/frc-robot-architecture/references/gates.md, docs/engineering/robot-workflow.md
 - **Maintenance:** Update requirements and budgets after Kickoff; keep gate dates aligned with the build schedule.
 
@@ -71,7 +71,7 @@ Not built as skills:
 - **Depends on:** frc-engineering-calcs, frc-robot-architecture, docs/engineering/records/test-log.md
 - **Agents:** frc-readiness-auditor, frc-design-reviewer, frc-code-reviewer
 - **Supported tools:** docs/engineering/records/fmea.md, docs/engineering/records/test-log.md
-- **Verification:** Content review only. Triggering NOT TESTED. Evidence: —
+- **Verification:** Content review only. Triggering measured: 4/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). Evidence: docs/engineering/validation/validation-report.md
 - **Documentation:** .claude/skills/frc-test-and-reliability/references/test-plan.md, .claude/skills/frc-test-and-reliability/references/fmea.md, .claude/skills/frc-test-and-reliability/references/design-review.md, .claude/skills/frc-test-and-reliability/references/failure-analysis.md, .claude/skills/frc-test-and-reliability/references/readiness.md
 - **Maintenance:** Run the readiness check two weeks and two days before each event; keep the FMEA current after design changes.
 
@@ -83,7 +83,7 @@ Not built as skills:
 - **Depends on:** frc-engineering-calcs, frc-robot-architecture
 - **Agents:** frc-design-reviewer, frc-calc-verifier
 - **Supported tools:** .claude/skills/frc-engineering-calcs/scripts/frc_calcs.py
-- **Verification:** Content review only; calc-verifier trial found its numeric claims consistent. Triggering NOT TESTED. Evidence: docs/engineering/records/test-log.md
+- **Verification:** Content review only; calc-verifier trial found its numeric claims consistent. Triggering measured: 5/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). Evidence: docs/engineering/records/test-log.md, docs/engineering/validation/validation-report.md
 - **Documentation:** .claude/skills/frc-mechanism-design/references/drivetrain.md, .claude/skills/frc-mechanism-design/references/intake-indexer.md, .claude/skills/frc-mechanism-design/references/shooter.md, .claude/skills/frc-mechanism-design/references/elevator.md, .claude/skills/frc-mechanism-design/references/arm.md, .claude/skills/frc-mechanism-design/references/climber.md, .claude/skills/frc-mechanism-design/references/pneumatics-springs.md, .claude/skills/frc-mechanism-design/references/power-transmission.md
 - **Maintenance:** Re-check rule-dependent advice after Kickoff; verify the MK5i hole pitch (TODO: VERIFY).
 
@@ -95,7 +95,7 @@ Not built as skills:
 - **Depends on:** frc-mechanism-design, frc-manufacturing, 3D Builds artifact type, Onshape REST API
 - **Agents:** frc-design-reviewer, frc-integration-auditor
 - **Supported tools:** 3D Builds (Partdown text CAD), .claude/skills/frc-cad/scripts/onshape_client.py, Onshape (by hand)
-- **Verification:** 3D Builds part, assembly, clash, mass, STEP, STL, revisions and vendor STEP import PASS; Onshape live auth and document list PASS; Onshape client offline tests PASS 6/6; 3MF and Onshape mass NOT TESTED. Triggering NOT TESTED. Evidence: .claude/skills/frc-cad/references/cad-validation.md, docs/engineering/records/test-log.md, .claude/skills/frc-cad/scripts/test_onshape_client.py
+- **Verification:** 3D Builds part, assembly, clash, mass, STEP, STL, revisions and vendor STEP import PASS; Onshape live auth and document list PASS; Onshape client offline tests PASS 6/6; 3MF and Onshape mass NOT TESTED. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 1/2 (Phase 9, 2026-12-26). Evidence: .claude/skills/frc-cad/references/cad-validation.md, docs/engineering/records/test-log.md, .claude/skills/frc-cad/scripts/test_onshape_client.py, docs/engineering/validation/validation-report.md
 - **Documentation:** .claude/skills/frc-cad/references/cad-integrations.md, .claude/skills/frc-cad/references/cad-validation.md, .claude/skills/frc-cad/references/3d-builds-workflow.md, .claude/skills/frc-cad/references/parameter-tables.md, .claude/skills/frc-cad/references/onshape-setup.md
 - **Maintenance:** Add a validation row for every new CAD capability claim; keep Onshape keys in environment variables only.
 
@@ -107,7 +107,7 @@ Not built as skills:
 - **Depends on:** docs/engineering/knowledge-base/game/README.md, docs/engineering/knowledge-base/sources.md
 - **Agents:** frc-rules-checker, frc-performance-analyst
 - **Supported tools:** .claude/skills/frc-game-strategy/scripts/match_model.py, .claude/skills/frc-game-strategy/scripts/check_citations.py
-- **Verification:** Scoring model tests PASS 4/4; citation checker tests PASS 6/6. Game content pending until Kickoff. Triggering NOT TESTED. Evidence: docs/engineering/records/test-log.md, .claude/skills/frc-game-strategy/scripts/test_match_model.py, .claude/skills/frc-game-strategy/scripts/test_check_citations.py
+- **Verification:** Scoring model tests PASS 4/4; citation checker tests PASS 6/6. Game content pending until Kickoff. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). Evidence: docs/engineering/records/test-log.md, .claude/skills/frc-game-strategy/scripts/test_match_model.py, .claude/skills/frc-game-strategy/scripts/test_check_citations.py, docs/engineering/validation/validation-report.md
 - **Documentation:** .claude/skills/frc-game-strategy/references/manual-analysis.md, .claude/skills/frc-game-strategy/references/scoring-model.md, docs/engineering/knowledge-base/game/rules-index.md
 - **Maintenance:** Run Kickoff intake on 2027-01-09; log every Team Update and re-run the rules checker on affected docs.
 
@@ -119,7 +119,7 @@ Not built as skills:
 - **Depends on:** frc-engineering-calcs, docs/CAN-Networks.md, docs/engineering/records/power-map.md
 - **Agents:** frc-integration-auditor, frc-design-reviewer, frc-rules-checker
 - **Supported tools:** .claude/skills/frc-engineering-calcs/scripts/frc_calcs.py
-- **Verification:** Wire-resistance function covered by the calcs tests (PASS); content review only. Rule values after Kickoff. Triggering NOT TESTED. Evidence: docs/engineering/records/test-log.md
+- **Verification:** Wire-resistance function covered by the calcs tests (PASS); content review only. Rule values after Kickoff. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). Evidence: docs/engineering/records/test-log.md, docs/engineering/validation/validation-report.md
 - **Documentation:** .claude/skills/frc-electrical/references/power-and-wiring.md, .claude/skills/frc-electrical/references/can-network.md, .claude/skills/frc-electrical/references/inspection.md, .claude/skills/frc-electrical/references/troubleshooting.md
 - **Maintenance:** Add breaker and wiring rules from the manual after Kickoff; keep the power map current.
 
@@ -131,7 +131,7 @@ Not built as skills:
 - **Depends on:** docs/engineering/knowledge-base/team-profile.md
 - **Agents:** frc-design-reviewer
 - **Supported tools:** Team shop tools (team-profile.md)
-- **Verification:** Content review only. Triggering NOT TESTED. Evidence: —
+- **Verification:** Content review only. Triggering measured: 6/6 should-load, 4/4 should-not-load (Phase 9, 2026-12-26). Evidence: docs/engineering/validation/validation-report.md
 - **Documentation:** .claude/skills/frc-manufacturing/references/dfm.md, .claude/skills/frc-manufacturing/references/machining.md, .claude/skills/frc-manufacturing/references/3d-printing.md, .claude/skills/frc-manufacturing/references/fasteners-joints.md, .claude/skills/frc-manufacturing/references/qc.md
 - **Maintenance:** Record stock materials and fastener standards once the team decides (engineering-standards.md OPEN list).
 
@@ -143,7 +143,7 @@ Not built as skills:
 - **Depends on:** docs/engineering/knowledge-base/team-profile.md, docs/engineering/knowledge-base/sources.md
 - **Agents:** frc-docs-auditor
 - **Supported tools:** .claude/skills/frc-team-operations/scripts/check_sources.py, .claude/skills/frc-team-operations/scripts/build_index.py, xlsx skill (spreadsheets)
-- **Verification:** Source checker tests PASS 6/6; index builder tests PASS 5/5; registry and index checks PASS. Triggering NOT TESTED. Evidence: docs/engineering/records/test-log.md, .claude/skills/frc-team-operations/scripts/test_check_sources.py, .claude/skills/frc-team-operations/scripts/test_build_index.py
+- **Verification:** Source checker tests PASS 6/6; index builder tests PASS 5/5; registry and index checks PASS. Triggering measured: 6/6 should-load, 4/4 should-not-load (Phase 9, 2026-12-26). Evidence: docs/engineering/records/test-log.md, .claude/skills/frc-team-operations/scripts/test_check_sources.py, .claude/skills/frc-team-operations/scripts/test_build_index.py, docs/engineering/validation/validation-report.md
 - **Documentation:** .claude/skills/frc-team-operations/references/bom-budget.md, .claude/skills/frc-team-operations/references/schedule.md, .claude/skills/frc-team-operations/references/pit-and-events.md, .claude/skills/frc-team-operations/references/spares-packing.md, docs/engineering/knowledge-base/catalog.md
 - **Maintenance:** Run the source checker (with --online) at Kickoff, after Team Updates and before events.
 
@@ -155,7 +155,7 @@ Not built as skills:
 - **Depends on:** docs/engineering/knowledge-base/game/README.md, The Blue Alliance API v3
 - **Agents:** frc-performance-analyst
 - **Supported tools:** .claude/skills/frc-scouting-analytics/scripts/scouting_analytics.py
-- **Verification:** Analytics tests PASS 5/5 (OPR recovers known contributions). Game fields after Kickoff. Triggering NOT TESTED. Evidence: docs/engineering/records/test-log.md, .claude/skills/frc-scouting-analytics/scripts/test_scouting_analytics.py
+- **Verification:** Analytics tests PASS 5/5 (OPR recovers known contributions). Game fields after Kickoff. Triggering measured: 6/6 should-load, 4/4 should-not-load, held-out 2/2 (Phase 9, 2026-12-26). Evidence: docs/engineering/records/test-log.md, .claude/skills/frc-scouting-analytics/scripts/test_scouting_analytics.py, docs/engineering/validation/validation-report.md
 - **Documentation:** .claude/skills/frc-scouting-analytics/references/form-design.md, .claude/skills/frc-scouting-analytics/references/data-sources.md, .claude/skills/frc-scouting-analytics/references/event-scouting.md, .claude/skills/frc-scouting-analytics/references/pick-list.md
 - **Maintenance:** Add game-specific fields after Kickoff; keep the TBA key in an environment variable.
 
@@ -204,5 +204,5 @@ actually loads these skills is tested by trigger evals (Phase 9).
 
 - Edit docs/engineering/skills-index.json, then run python -I .claude/skills/frc-team-operations/scripts/build_index.py to regenerate MASTER-INDEX.md. Never edit MASTER-INDEX.md by hand.
 - CI (engineering-checks) fails if the index is stale, a skill or agent is missing, a path doesn't exist, or a PASS claim has no test-log row.
-- After any skill change: run its script tests and update its verification entry. Trigger evals: Phase 9.
+- After any skill change: run its script tests and update its verification entry. Trigger evals: rerun docs/engineering/validation/run_trigger_evals.py after changing a skill description.
 - Re-verify sources at Kickoff, each Team Update and each vendor release (sources.md).

@@ -1,6 +1,6 @@
 ---
 name: frc-cad
-description: CAD for FRC Team 3658 robots - creating real editable 3D part and assembly models, CAD-ready parameter tables, STEP/STL/3MF exports, mass properties for the weight budget, clearance and interference checks, vendor CAD import, drawings and BOM structure, and workflows for Onshape, SolidWorks and Fusion. Use when someone asks to model, draw, CAD, export, or check the fit or weight of a robot part, or to turn a mechanism design into manufacturing files.
+description: CAD for FRC Team 3658 robots - creating real editable 3D part and assembly models, CAD-ready parameter tables, STEP/STL/3MF exports, mass properties for the weight budget, clearance and interference checks, vendor CAD import, drawings and BOM structure, and workflows for Onshape, SolidWorks and Fusion. Use when someone asks to model, draw, CAD, export, or check the fit or weight of a robot part, or to turn a mechanism design into manufacturing files. Also for how much a part or assembly weighs in CAD, center of mass from CAD, and whether parts collide.
 ---
 
 # FRC CAD

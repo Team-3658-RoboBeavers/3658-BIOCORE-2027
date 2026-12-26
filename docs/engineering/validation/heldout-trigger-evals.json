@@ -1,0 +1,20 @@
+[
+  {"skill": "frc-game-strategy", "query": "Is it legal to extend outside our frame perimeter this year?", "should_trigger": true},
+  {"skill": "frc-game-strategy", "query": "What should our robot prioritize in auto once the game comes out?", "should_trigger": true},
+  {"skill": "frc-robot-architecture", "query": "Should we build a turret shooter or a fixed one?", "should_trigger": true},
+  {"skill": "frc-robot-architecture", "query": "Help us set measurable requirements for our robot after we read the manual.", "should_trigger": true},
+  {"skill": "frc-test-and-reliability", "query": "Our intake keeps jamming in matches. How do we find the root cause?", "should_trigger": true},
+  {"skill": "frc-test-and-reliability", "query": "Write a test plan to check the shooter's consistency.", "should_trigger": true},
+  {"skill": "frc-scouting-analytics", "query": "Which teams at Chelsea have the most consistent autos?", "should_trigger": true},
+  {"skill": "frc-scouting-analytics", "query": "Design a scouting form our 4 scouters can fill out on tablets.", "should_trigger": true},
+  {"skill": "frc-engineering-calcs", "query": "How long will our 2-motor X60 arm take to swing 90 degrees with a 30:1 reduction?", "should_trigger": true},
+  {"skill": "frc-engineering-calcs", "query": "What safety factor does a 1/8 in wall 1x1 tube have as a 24 in cantilever with 15 lb?", "should_trigger": true},
+  {"skill": "frc-cad", "query": "Export our intake assembly as STEP for the team.", "should_trigger": true},
+  {"skill": "frc-cad", "query": "Do the elevator and intake hit each other when the arm is down?", "should_trigger": true},
+  {"skill": "frc-electrical", "query": "How should we route wires through the arm pivot so they don't break?", "should_trigger": true},
+  {"skill": "frc-electrical", "query": "What wire gauge do we need for a 40 A motor channel?", "should_trigger": true},
+  {"skill": "frc-java", "query": "Our Talon FX shows a fault in Tuner, how do we read it in code?", "should_trigger": true},
+  {"skill": "frc-java", "query": "Add a unit test for the elevator's soft limits.", "should_trigger": true},
+  {"skill": "frc-mechanism-design", "query": "Belt or chain for our shooter flywheel drive?", "should_trigger": true},
+  {"skill": "frc-mechanism-design", "query": "How should we design hard stops for our climber?", "should_trigger": true}
+]
