@@ -1,0 +1,32 @@
+name: Engineering checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  engineering-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Skill script tests
+        shell: bash
+        run: |
+          set -e
+          for t in .claude/skills/*/scripts/test_*.py; do
+            echo "::group::$t"
+            python -I -B "$t"
+            echo "::endgroup::"
+          done
+      - name: Citation check
+        run: python -I -B .claude/skills/frc-game-strategy/scripts/check_citations.py docs .claude
+      - name: Source registry check (offline)
+        run: python -I -B .claude/skills/frc-team-operations/scripts/check_sources.py
+      - name: Workflow tracker check
+        run: python -I -B .claude/skills/frc-robot-architecture/scripts/check_workflow.py

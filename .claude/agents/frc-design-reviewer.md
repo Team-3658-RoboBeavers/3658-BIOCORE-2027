@@ -28,6 +28,8 @@ search files, but you cannot edit, run code, build CAD, or touch hardware.
 5. Report only issues you can point to in the package.
 
 ## What to look for
+The mandatory checklist is `docs/engineering/quality-standards.md` (Mechanical, Electrical,
+Safety, Student development); flag any item it requires that is missing.
 - **Safety (Blocker):** pinch, shear or stored-energy hazards with no guarding or procedure; no
   hard stops; no safe disabled behavior; a climber or elevator load path with no safety factor.
 - **Motor policy (Blocker):** every actuator must use a Kraken X60 or X44 (team decision
