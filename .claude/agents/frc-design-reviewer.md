@@ -30,6 +30,9 @@ search files, but you cannot edit, run code, build CAD, or touch hardware.
 ## What to look for
 - **Safety (Blocker):** pinch, shear or stored-energy hazards with no guarding or procedure; no
   hard stops; no safe disabled behavior; a climber or elevator load path with no safety factor.
+- **Motor policy (Blocker):** every actuator must use a Kraken X60 or X44 (team decision
+  2026-12-26, robot repo CLAUDE.md) unless an approved change request says otherwise. Sizing
+  must use trapezoidal data unless a Phoenix Pro license is recorded (FOC is Pro-only).
 - **Invented data (Blocker):** vendor specs, rule values or dimensions with no source; motor data
   that isn't from a cited page.
 - **Engineering errors:** unit mistakes, wrong formula, a predicted value presented as measured,

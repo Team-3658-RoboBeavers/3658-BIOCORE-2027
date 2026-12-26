@@ -42,6 +42,8 @@ The team's CAD platform is still an open question (docs/engineering/knowledge-ba
    assembly and BOM. Mark every guessed size `// rough:` in the model and in the table.
 
 ## Vendor CAD
+Motors are Kraken X60 and X44 only (team policy). Use WCP's official CAD for both, and model
+motor clearance and wiring access around them.
 Download from the vendor's own page (SDS publishes MK5i CAD, a layout drawing and an assembly
 guide on its product page). Record the source and date in docs/engineering/knowledge-base/sources.md.
 3D Builds can import a STEP for fit checks (`import("file.step")`). Not yet tested with a

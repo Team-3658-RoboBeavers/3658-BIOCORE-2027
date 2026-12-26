@@ -89,6 +89,18 @@ MOTORS: dict[str, DCMotor] = {
 }
 
 
+# Team decision 2026-12-26: every motor is a Kraken X60 or X44. FOC needs a Phoenix Pro license,
+# which isn't confirmed, so trapezoidal data is the default.
+TEAM_MOTORS = ("x60", "x44")
+
+
+def team_motor(model: str, foc: bool = False) -> DCMotor:
+    model = model.lower().replace("kraken", "").replace("_", "").strip()
+    if model not in TEAM_MOTORS:
+        raise ValueError(f"team uses only Kraken X60/X44, not {model!r}")
+    return MOTORS[f"kraken_{model}" + ("_foc" if foc else "")]
+
+
 _SDS_MK5I = ("SDS MK5i product page + gear-ratio image (MK5n_Gear_Ratios.png), read 2026-12-26: "
              "https://www.swervedrivespecialties.com/products/mk5i-swerve-module")
 

@@ -22,6 +22,8 @@ performance, (3) code students can maintain, (4) fast practical progress.**
    - Command framework: v2 (`edu.wpi.first.wpilibj2.command`, `Subsystem`) vs v3
      (`org.wpilib.command3`, `Mechanism`). They are not interchangeable.
    - Java version, test framework, CI workflow, safety/commissioning flags in `Constants`.
+   - Hardware policies in `CLAUDE.md` (for 3658 in 2027: all motors are Kraken X60/X44 on Phoenix 6
+     `TalonFX`; FOC needs a Phoenix Pro license, which isn't confirmed).
 3. If the repo has no `CLAUDE.md`, propose one after the first survey.
 
 ## 2. Verify APIs and season facts. Never guess.

@@ -22,7 +22,13 @@ skill holds the design method. Numbers come from **frc-engineering-calcs**, deci
    (absolute encoder, limit or homing), hard stops, current limits, a safe state on disable,
    interlocks with neighboring mechanisms, and jam detection. These map to the robot repo's
    CLAUDE.md conventions, and the frc-java skill writes the code.
-5. **Prefer proven, simple, adjustable designs** early. Build in adjustment (compression, center
+5. **Motors: Kraken X60 or Kraken X44 only** (team decision 2026-12-26), each with its integrated
+   Talon FX on CAN. Size both with `fc.team_motor(...)` and pick by margin, weight and packaging.
+   Use trapezoidal data unless a Phoenix Pro license is confirmed (FOC is Pro-only). If neither
+   fits, change the ratio, add a motor, or counterbalance. Never switch motor families without a
+   change request. Leave room for the motor body and its wiring: X60 is 60 mm in diameter, X44 is
+   44 mm, both about 75 mm long including the Talon FX (WCP specs).
+6. **Prefer proven, simple, adjustable designs** early. Build in adjustment (compression, center
    distance, hard-stop position) because the first prototype is never right.
 
 ## Workflow for one mechanism
@@ -51,7 +57,7 @@ skill holds the design method. Numbers come from **frc-engineering-calcs**, deci
 ## Mechanism deliverable (what a finished design answer contains)
 
 Concept comparison · chosen design and why · key dimensions as a parameter table (CAD-ready) ·
-motor and ratio with the calculation · material selection · estimated weight and cost (cited
+Kraken model (X60/X44), count and ratio with the calculation · material selection · estimated weight and cost (cited
 or marked estimate) · sensors and controls plan · failure modes (FMEA rows) · maintenance access ·
 integration notes (CG, packaging, wiring, neighboring mechanisms) · the prototype test that
 validates it.

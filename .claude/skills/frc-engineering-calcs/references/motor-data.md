@@ -5,6 +5,10 @@ Only values read from a manufacturer page go in `scripts/frc_calcs.py` → `MOTO
 to CTRE's Motor Testing Lab for "the most up to date motor data"), so re-check them at Kickoff and
 before any final design decision.
 
+**Team policy (2026-12-26): Kraken X60 and X44 are the only motors on the robot.** Trapezoidal rows
+are the default. FOC rows apply only with a Phoenix Pro license (CTRE feature breakdown), which is
+not confirmed.
+
 ## Verified (read 2026-12-26)
 
 | Key | Free speed (RPM) | Stall torque (N·m) | Stall current (A) | Free current (A) | Peak power (W) | Mass | Source |
@@ -48,5 +52,5 @@ name), but its value (54/14)(25/32)(30/15) = 6.0268 is the MK5i **R2**.
 |---|---|---|---|
 | CTRE Minion | Stall torque 3.1 N·m, peak power 610 W, 0.65 lb, 1.5 in dia × 2.85 in | Free speed, stall current, free current | https://store.ctr-electronics.com/products/minion-brushless-motor, read 2026-12-26 |
 
-Minion is **not** in `fc.MOTORS`. Don't back-calculate the missing values. Use CTRE's motor
+Minion is **not** in `fc.MOTORS` and is **not used** (team policy: Kraken only). Don't back-calculate the missing values. Use CTRE's motor
 testing data once it's found and cited.

@@ -24,7 +24,8 @@ Rate each line **Ready / At risk / Not ready / NOT TESTED**, with evidence.
 - [ ] Pre-match and post-match checklists exist and have been rehearsed.
 
 ## Pit
-- [ ] Spares list and tool kit packed (frc-team-operations).
+- [ ] Spares list and tool kit packed (frc-team-operations), including spare Kraken X60 and X44
+      motors with Talon FX firmware matching the robot's Phoenix version.
 - [ ] Repair procedures for the top 5 failure modes.
 
 ## Summary format

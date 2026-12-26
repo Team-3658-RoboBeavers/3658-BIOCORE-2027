@@ -32,6 +32,12 @@ class MotorModel(unittest.TestCase):
         self.assertAlmostEqual(g.free_speed_rpm, 6000)
         self.assertAlmostEqual(g.kt, X60.kt)
 
+    def test_team_motor_policy(self):
+        self.assertIs(fc.team_motor("x60"), fc.MOTORS["kraken_x60"])
+        self.assertIs(fc.team_motor("Kraken X44", foc=True), fc.MOTORS["kraken_x44_foc"])
+        with self.assertRaises(ValueError):
+            fc.team_motor("neo")
+
     def test_every_motor_has_a_source(self):
         for m in fc.MOTORS.values():
             self.assertTrue(m.source.startswith("WCP docs"), m.name)

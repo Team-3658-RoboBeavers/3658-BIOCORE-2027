@@ -22,7 +22,7 @@ Every result here is a **theoretical prediction** until the team measures it.
    ```
    python -I -c "import sys; sys.path.insert(0, r'<skill>/scripts'); import frc_calcs as fc; ..."
    ```
-4. **Motor data comes only from `fc.MOTORS`** (each entry carries its source URL) or from a
+4. **Motor data comes only from `fc.MOTORS`** (Kraken X60 and X44, the team's only motors) (each entry carries its source URL) or from a
    vendor page you read in this session and cite. To add a motor, add it with its source and a test.
    See `references/motor-data.md` for what is verified and what is still missing.
 5. **Report in this order:** governing equation → inputs (units, source) → intermediate values →
@@ -33,6 +33,20 @@ Every result here is a **theoretical prediction** until the team measures it.
    Design with margin. Common FRC practice is to not plan on more than about 80% of the
    theoretical free speed. Treat that as a rule of thumb, not a law, and replace it with your own
    measured ratio once you have data.
+
+## Team motor policy
+
+Every motor on the 2027 robot is a **Kraken X60 or Kraken X44** (team decision 2026-12-26, robot
+repo CLAUDE.md). For any motor sizing:
+- Use `fc.team_motor("x60")` or `fc.team_motor("x44")`. Compare both when the choice isn't
+  obvious, and pick the smaller one only if it meets the requirement with margin. That saves
+  weight: about 1.2 lb vs. 0.75 lb each, including the Talon FX.
+- **Use the trapezoidal (non-FOC) data by default.** FOC is a Phoenix Pro feature (CTRE feature
+  breakdown, S-013), and the team's Pro license isn't confirmed (team-profile.md). Show FOC
+  results only as a labeled "if Pro-licensed" alternative (`foc=True`).
+- Don't size with any other motor. If no Kraken configuration can meet the requirement, say so
+  and suggest more motors, a different ratio, or a counterbalance. A different motor would need a
+  change request.
 
 ## Which function for which question
 

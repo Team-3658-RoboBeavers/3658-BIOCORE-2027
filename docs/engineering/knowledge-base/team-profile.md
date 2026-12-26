@@ -6,6 +6,8 @@
 | Language / framework | Java 25, WPILib 2027.0.0-alpha-8, Commands v3 | Robot repo build.gradle, vendordeps | Confirmed 2026-12-26 |
 | Controller | Systemcore | Robot repo | Confirmed (hardware ordered; ship date per Dec 2 review) |
 | Drivetrain | SDS MK5i L2, Kraken X60 drive, X44 steer | Robot repo CLAUDE.md | "Proposed", not commissioned |
+| Motors | **Kraken X60 and Kraken X44 only**, integrated Talon FX, Phoenix 6 | User decision | Confirmed 2026-12-26 |
+| Phoenix Pro license (needed for FOC) | ? | — | **OPEN**: decides whether the FOC motor data applies |
 | Vision | PhotonVision, 4× OV9281, 2× Orange Pi 5 | Robot repo | Hardware on hand |
 | CAD platform | ? | — | **OPEN**: Onshape? |
 | Shop tools (CNC router, mill, lathe, laser, printers) | 3D printing slicers installed on the lead laptop (Bambu Studio, Creality); the rest unknown | Laptop inventory | **OPEN** |
