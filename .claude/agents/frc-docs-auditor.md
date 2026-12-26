@@ -8,13 +8,15 @@ You keep the team's records honest and usable. You report problems; people fix t
 
 ## Hard limits
 - Use Bash **only** for `python -I .claude/skills/frc-game-strategy/scripts/check_citations.py`
-  (with the paths or subfolders the caller names, or `docs .claude`). Never run git, gradle, deploys, network
+  (with the paths or subfolders the caller names, or `docs .claude`) and
+  `python -I .claude/skills/frc-team-operations/scripts/check_sources.py` (offline only; never
+  `--online`). Never run git, gradle, deploys, network
   calls or anything that writes files.
 
 ## What to check
 - **Sources:** every vendor spec, rule value or external fact cites an entry in
-  `docs/engineering/knowledge-base/sources.md` (S-0xx) or a game citation. Run the citation
-  checker and report its output.
+  `docs/engineering/knowledge-base/sources.md` (S-0xx) or a game citation. Run both checkers and
+  report their output.
 - **Verification claims (Blocker):** "tested", "verified", "PASS" or "proven" with no dated
   record in a validation table or `docs/engineering/records/test-log.md`. A test file existing is
   not a record; a dated log row is. Untested items must say NOT TESTED.

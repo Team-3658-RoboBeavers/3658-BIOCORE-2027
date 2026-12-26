@@ -13,3 +13,6 @@ rows here too, with the robot code commit and who ran them.
 | 2026-12-26 | frc-cad Onshape client (offline) | `python -I .claude/skills/frc-cad/scripts/test_onshape_client.py` | PASS 6/6 | Claude |
 | 2026-12-26 | Citation check, whole repo docs and skills | `python -I .claude/skills/frc-game-strategy/scripts/check_citations.py docs .claude` | PASS: 85 files, no issues | Claude |
 | 2026-12-26 | Phase 4 agent trial runs (5 agents, real repo content) | Each agent definition followed by a general-purpose subagent | All 5 produced reports in format; definitions revised from trial notes (see agent-workflow.md) | Claude |
+| 2026-12-26 | Source checker tests | `python -I .claude/skills/frc-team-operations/scripts/test_check_sources.py` | PASS 6/6 | Claude |
+| 2026-12-26 | Source registry, offline (44 sources; all S-IDs cited in docs/.claude exist) | `python -I .claude/skills/frc-team-operations/scripts/check_sources.py` | PASS, 0 problems | Claude |
+| 2026-12-26 | Source registry URLs, online | `... check_sources.py --online` | PASS: 43 load; S-044 (ASTM) blocked HTTP 403, noted in registry | Claude |
