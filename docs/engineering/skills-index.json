@@ -1,0 +1,579 @@
+{
+  "version": 11,
+  "updated": "2026-12-26",
+  "phase": "Phase 8 master index",
+  "skills": [
+    {
+      "name": "frc-java",
+      "category": "B Software, H05–H07",
+      "purpose": "Robot code partner: Commands v3, CTRE Phoenix 6 swerve, PhotonVision, Choreo, Systemcore, tests, tuning, commissioning and competition debugging, with robot-safety rules and version-verified APIs.",
+      "activates_on": "Any FRC or WPILib Java work: writing or reviewing robot code, autonomous, vision, tuning, logs, deploy questions.",
+      "depends_on": [
+        "CLAUDE.md",
+        "docs/Software-Compatibility.md",
+        "docs/Robot-Commissioning.md"
+      ],
+      "agents": [
+        "frc-code-reviewer"
+      ],
+      "tools": [
+        "javap against the pinned vendordep jars",
+        "./gradlew build (CI)",
+        "WPILib simulation"
+      ],
+      "verification": {
+        "summary": "In use since 2026-12-03 (claude.ai and robot repo). Triggering NOT TESTED in evals.",
+        "evidence": []
+      },
+      "docs": [
+        ".claude/skills/frc-java/references/commands-v3.md",
+        ".claude/skills/frc-java/references/review-checklist.md",
+        ".claude/skills/frc-java/references/verification.md",
+        ".claude/skills/frc-java/references/control-tuning.md",
+        ".claude/skills/frc-java/references/pose-fusion.md",
+        ".claude/skills/frc-java/references/log-analysis.md",
+        ".claude/skills/frc-java/references/release.md"
+      ],
+      "maintenance": "Re-check APIs at every WPILib or vendordep version change; after editing, re-upload frc-java-skill.zip to claude.ai and sync the personal agent copy."
+    },
+    {
+      "name": "frc-engineering-calcs",
+      "category": "D Calculations, A24–A25, H11",
+      "purpose": "Tested Python calculations: motor and ratio selection, mechanism timing, current, trajectories, CG and tipping, deflection and stress, battery sag, wire drop, sensitivity.",
+      "activates_on": "Any design question that needs numbers: gear ratio, speed, torque, current, tipping, deflection.",
+      "depends_on": [
+        "docs/engineering/knowledge-base/sources.md"
+      ],
+      "agents": [
+        "frc-calc-verifier",
+        "frc-design-reviewer"
+      ],
+      "tools": [
+        ".claude/skills/frc-engineering-calcs/scripts/frc_calcs.py"
+      ],
+      "verification": {
+        "summary": "Script tests PASS 27/27 (includes SDS published MK5i free speeds). Triggering NOT TESTED.",
+        "evidence": [
+          "docs/engineering/records/test-log.md",
+          ".claude/skills/frc-engineering-calcs/scripts/test_frc_calcs.py"
+        ]
+      },
+      "docs": [
+        ".claude/skills/frc-engineering-calcs/references/formulas.md",
+        ".claude/skills/frc-engineering-calcs/references/motor-data.md",
+        ".claude/skills/frc-engineering-calcs/references/uncertainty.md"
+      ],
+      "maintenance": "Run the tests after any change; update motor data only from a registered source (sources.md)."
+    },
+    {
+      "name": "frc-robot-architecture",
+      "category": "A01, A26–A27, E25, F01–F07, F11–F12, F17–F18",
+      "purpose": "Whole-robot decisions: requirements, concepts, decision matrices, trade studies, weight and CG budgets, design gates, change control and the 13-stage workflow.",
+      "activates_on": "What robot to build, comparing designs, budgets, design freeze, change requests, what to improve next.",
+      "depends_on": [
+        "frc-engineering-calcs",
+        "docs/engineering/robot-workflow.md",
+        "docs/engineering/knowledge-base/game/README.md"
+      ],
+      "agents": [
+        "frc-integration-auditor",
+        "frc-design-reviewer",
+        "frc-calc-verifier"
+      ],
+      "tools": [
+        ".claude/skills/frc-robot-architecture/scripts/check_workflow.py"
+      ],
+      "verification": {
+        "summary": "Workflow checker tests PASS 5/5; content review only. Triggering NOT TESTED.",
+        "evidence": [
+          "docs/engineering/records/test-log.md",
+          ".claude/skills/frc-robot-architecture/scripts/test_check_workflow.py"
+        ]
+      },
+      "docs": [
+        ".claude/skills/frc-robot-architecture/references/requirements.md",
+        ".claude/skills/frc-robot-architecture/references/concepts.md",
+        ".claude/skills/frc-robot-architecture/references/decision-matrix.md",
+        ".claude/skills/frc-robot-architecture/references/budgets.md",
+        ".claude/skills/frc-robot-architecture/references/gates.md",
+        "docs/engineering/robot-workflow.md"
+      ],
+      "maintenance": "Update requirements and budgets after Kickoff; keep gate dates aligned with the build schedule."
+    },
+    {
+      "name": "frc-test-and-reliability",
+      "category": "A36, A39–A40, F08–F10, F13–F16, F19, D18–D19",
+      "purpose": "Test plans, FMEA, design reviews, failure analysis, repairability and competition readiness.",
+      "activates_on": "How to test something, is it ready, why did it break, FMEA, readiness before an event.",
+      "depends_on": [
+        "frc-engineering-calcs",
+        "frc-robot-architecture",
+        "docs/engineering/records/test-log.md"
+      ],
+      "agents": [
+        "frc-readiness-auditor",
+        "frc-design-reviewer",
+        "frc-code-reviewer"
+      ],
+      "tools": [
+        "docs/engineering/records/fmea.md",
+        "docs/engineering/records/test-log.md"
+      ],
+      "verification": {
+        "summary": "Content review only. Triggering NOT TESTED.",
+        "evidence": []
+      },
+      "docs": [
+        ".claude/skills/frc-test-and-reliability/references/test-plan.md",
+        ".claude/skills/frc-test-and-reliability/references/fmea.md",
+        ".claude/skills/frc-test-and-reliability/references/design-review.md",
+        ".claude/skills/frc-test-and-reliability/references/failure-analysis.md",
+        ".claude/skills/frc-test-and-reliability/references/readiness.md"
+      ],
+      "maintenance": "Run the readiness check two weeks and two days before each event; keep the FMEA current after design changes."
+    },
+    {
+      "name": "frc-mechanism-design",
+      "category": "A08–A23, A35",
+      "purpose": "Mechanism engineering: swerve and chassis, intakes, indexers, shooters, elevators, arms, climbers, pneumatics, springs and power transmission, for Kraken X60/X44.",
+      "activates_on": "Designing, choosing, sizing or improving a mechanism; comparing mechanism concepts.",
+      "depends_on": [
+        "frc-engineering-calcs",
+        "frc-robot-architecture"
+      ],
+      "agents": [
+        "frc-design-reviewer",
+        "frc-calc-verifier"
+      ],
+      "tools": [
+        ".claude/skills/frc-engineering-calcs/scripts/frc_calcs.py"
+      ],
+      "verification": {
+        "summary": "Content review only; calc-verifier trial found its numeric claims consistent. Triggering NOT TESTED.",
+        "evidence": [
+          "docs/engineering/records/test-log.md"
+        ]
+      },
+      "docs": [
+        ".claude/skills/frc-mechanism-design/references/drivetrain.md",
+        ".claude/skills/frc-mechanism-design/references/intake-indexer.md",
+        ".claude/skills/frc-mechanism-design/references/shooter.md",
+        ".claude/skills/frc-mechanism-design/references/elevator.md",
+        ".claude/skills/frc-mechanism-design/references/arm.md",
+        ".claude/skills/frc-mechanism-design/references/climber.md",
+        ".claude/skills/frc-mechanism-design/references/pneumatics-springs.md",
+        ".claude/skills/frc-mechanism-design/references/power-transmission.md"
+      ],
+      "maintenance": "Re-check rule-dependent advice after Kickoff; verify the MK5i hole pitch (TODO: VERIFY)."
+    },
+    {
+      "name": "frc-cad",
+      "category": "A02–A07, A33, A37–A38",
+      "purpose": "CAD: editable part and assembly models, parameter tables, STEP/STL exports, mass properties, clearance checks, vendor CAD import, Onshape API (read-only), drawings and BOM structure.",
+      "activates_on": "Model, draw, CAD, export, or check the fit or weight of a robot part.",
+      "depends_on": [
+        "frc-mechanism-design",
+        "frc-manufacturing",
+        "3D Builds artifact type",
+        "Onshape REST API"
+      ],
+      "agents": [
+        "frc-design-reviewer",
+        "frc-integration-auditor"
+      ],
+      "tools": [
+        "3D Builds (Partdown text CAD)",
+        ".claude/skills/frc-cad/scripts/onshape_client.py",
+        "Onshape (by hand)"
+      ],
+      "verification": {
+        "summary": "3D Builds part, assembly, clash, mass, STEP, STL, revisions and vendor STEP import PASS; Onshape live auth and document list PASS; Onshape client offline tests PASS 6/6; 3MF and Onshape mass NOT TESTED. Triggering NOT TESTED.",
+        "evidence": [
+          ".claude/skills/frc-cad/references/cad-validation.md",
+          "docs/engineering/records/test-log.md",
+          ".claude/skills/frc-cad/scripts/test_onshape_client.py"
+        ]
+      },
+      "docs": [
+        ".claude/skills/frc-cad/references/cad-integrations.md",
+        ".claude/skills/frc-cad/references/cad-validation.md",
+        ".claude/skills/frc-cad/references/3d-builds-workflow.md",
+        ".claude/skills/frc-cad/references/parameter-tables.md",
+        ".claude/skills/frc-cad/references/onshape-setup.md"
+      ],
+      "maintenance": "Add a validation row for every new CAD capability claim; keep Onshape keys in environment variables only."
+    },
+    {
+      "name": "frc-game-strategy",
+      "category": "E01–E12, E18–E24",
+      "purpose": "Game analysis and match strategy from the official manual: rule citations, Team Updates, scoring and cycle-time models, design-to-game alignment.",
+      "activates_on": "Any question about the 2027 game rules, scoring, field or match strategy.",
+      "depends_on": [
+        "docs/engineering/knowledge-base/game/README.md",
+        "docs/engineering/knowledge-base/sources.md"
+      ],
+      "agents": [
+        "frc-rules-checker",
+        "frc-performance-analyst"
+      ],
+      "tools": [
+        ".claude/skills/frc-game-strategy/scripts/match_model.py",
+        ".claude/skills/frc-game-strategy/scripts/check_citations.py"
+      ],
+      "verification": {
+        "summary": "Scoring model tests PASS 4/4; citation checker tests PASS 6/6. Game content pending until Kickoff. Triggering NOT TESTED.",
+        "evidence": [
+          "docs/engineering/records/test-log.md",
+          ".claude/skills/frc-game-strategy/scripts/test_match_model.py",
+          ".claude/skills/frc-game-strategy/scripts/test_check_citations.py"
+        ]
+      },
+      "docs": [
+        ".claude/skills/frc-game-strategy/references/manual-analysis.md",
+        ".claude/skills/frc-game-strategy/references/scoring-model.md",
+        "docs/engineering/knowledge-base/game/rules-index.md"
+      ],
+      "maintenance": "Run Kickoff intake on 2027-01-09; log every Team Update and re-run the rules checker on affected docs."
+    },
+    {
+      "name": "frc-electrical",
+      "category": "C01–C20, B38",
+      "purpose": "Electrical and controls hardware: Systemcore, PDP 2.0, breakers, battery and brownout, wire gauge and drop, CAN topology, Kraken/Talon FX wiring, sensors, radio, troubleshooting, inspection.",
+      "activates_on": "Wiring, power, breakers, CAN, brownouts, radio, electrical inspection.",
+      "depends_on": [
+        "frc-engineering-calcs",
+        "docs/CAN-Networks.md",
+        "docs/engineering/records/power-map.md"
+      ],
+      "agents": [
+        "frc-integration-auditor",
+        "frc-design-reviewer",
+        "frc-rules-checker"
+      ],
+      "tools": [
+        ".claude/skills/frc-engineering-calcs/scripts/frc_calcs.py"
+      ],
+      "verification": {
+        "summary": "Wire-resistance function covered by the calcs tests (PASS); content review only. Rule values after Kickoff. Triggering NOT TESTED.",
+        "evidence": [
+          "docs/engineering/records/test-log.md"
+        ]
+      },
+      "docs": [
+        ".claude/skills/frc-electrical/references/power-and-wiring.md",
+        ".claude/skills/frc-electrical/references/can-network.md",
+        ".claude/skills/frc-electrical/references/inspection.md",
+        ".claude/skills/frc-electrical/references/troubleshooting.md"
+      ],
+      "maintenance": "Add breaker and wiring rules from the manual after Kickoff; keep the power map current."
+    },
+    {
+      "name": "frc-manufacturing",
+      "category": "A28–A32, A34, G01–G02, G10–G11",
+      "purpose": "Design for manufacturability with the team's shop tools: CNC router, 3D printers, manual mill and lathe, drill press and bandsaw; fasteners, fits and quality control.",
+      "activates_on": "How to make a part, which process or material, tolerances, print settings, QC.",
+      "depends_on": [
+        "docs/engineering/knowledge-base/team-profile.md"
+      ],
+      "agents": [
+        "frc-design-reviewer"
+      ],
+      "tools": [
+        "Team shop tools (team-profile.md)"
+      ],
+      "verification": {
+        "summary": "Content review only. Triggering NOT TESTED.",
+        "evidence": []
+      },
+      "docs": [
+        ".claude/skills/frc-manufacturing/references/dfm.md",
+        ".claude/skills/frc-manufacturing/references/machining.md",
+        ".claude/skills/frc-manufacturing/references/3d-printing.md",
+        ".claude/skills/frc-manufacturing/references/fasteners-joints.md",
+        ".claude/skills/frc-manufacturing/references/qc.md"
+      ],
+      "maintenance": "Record stock materials and fastener standards once the team decides (engineering-standards.md OPEN list)."
+    },
+    {
+      "name": "frc-team-operations",
+      "category": "G03–G09, G12–G17, G20",
+      "purpose": "BOM and budget (under $5k), ordering and lead times, build schedule to Chelsea (Mar 12–14) and Lakeview (Apr 1–3), pit operations, spares, packing, and knowledge-base upkeep.",
+      "activates_on": "BOM, budget, ordering, schedule, pit, spares, packing lists, source registry upkeep. Master skills index upkeep.",
+      "depends_on": [
+        "docs/engineering/knowledge-base/team-profile.md",
+        "docs/engineering/knowledge-base/sources.md"
+      ],
+      "agents": [
+        "frc-docs-auditor"
+      ],
+      "tools": [
+        ".claude/skills/frc-team-operations/scripts/check_sources.py",
+        ".claude/skills/frc-team-operations/scripts/build_index.py",
+        "xlsx skill (spreadsheets)"
+      ],
+      "verification": {
+        "summary": "Source checker tests PASS 6/6; index builder tests PASS 5/5; registry and index checks PASS. Triggering NOT TESTED.",
+        "evidence": [
+          "docs/engineering/records/test-log.md",
+          ".claude/skills/frc-team-operations/scripts/test_check_sources.py",
+          ".claude/skills/frc-team-operations/scripts/test_build_index.py"
+        ]
+      },
+      "docs": [
+        ".claude/skills/frc-team-operations/references/bom-budget.md",
+        ".claude/skills/frc-team-operations/references/schedule.md",
+        ".claude/skills/frc-team-operations/references/pit-and-events.md",
+        ".claude/skills/frc-team-operations/references/spares-packing.md",
+        "docs/engineering/knowledge-base/catalog.md"
+      ],
+      "maintenance": "Run the source checker (with --online) at Kickoff, after Team Updates and before events."
+    },
+    {
+      "name": "frc-scouting-analytics",
+      "category": "E13–E17, F20, H13, B50",
+      "purpose": "Scouting forms and data quality, TBA pre-scouting, team summaries, OPR-style estimates, pick lists and match briefs.",
+      "activates_on": "Scouting, pick lists, opponent analysis, match data.",
+      "depends_on": [
+        "docs/engineering/knowledge-base/game/README.md",
+        "The Blue Alliance API v3"
+      ],
+      "agents": [
+        "frc-performance-analyst"
+      ],
+      "tools": [
+        ".claude/skills/frc-scouting-analytics/scripts/scouting_analytics.py"
+      ],
+      "verification": {
+        "summary": "Analytics tests PASS 5/5 (OPR recovers known contributions). Game fields after Kickoff. Triggering NOT TESTED.",
+        "evidence": [
+          "docs/engineering/records/test-log.md",
+          ".claude/skills/frc-scouting-analytics/scripts/test_scouting_analytics.py"
+        ]
+      },
+      "docs": [
+        ".claude/skills/frc-scouting-analytics/references/form-design.md",
+        ".claude/skills/frc-scouting-analytics/references/data-sources.md",
+        ".claude/skills/frc-scouting-analytics/references/event-scouting.md",
+        ".claude/skills/frc-scouting-analytics/references/pick-list.md"
+      ],
+      "maintenance": "Add game-specific fields after Kickoff; keep the TBA key in an environment variable."
+    }
+  ],
+  "agents": [
+    {
+      "name": "frc-code-reviewer",
+      "reviews": "Java robot code changes before a PR merges",
+      "tools": "Read, Grep, Glob",
+      "status": "In use since 2026-12-03"
+    },
+    {
+      "name": "frc-design-reviewer",
+      "reviews": "Mechanism, CAD, electrical and calculation packages",
+      "tools": "Read, Grep, Glob",
+      "status": "Built; not trial-run"
+    },
+    {
+      "name": "frc-rules-checker",
+      "reviews": "Rule claims against the stored manual, Team Updates and Q&A",
+      "tools": "Read, Grep, Glob",
+      "status": "Built; status-gated until the manual is stored"
+    },
+    {
+      "name": "frc-integration-auditor",
+      "reviews": "Whole robot: budgets, CAN map, power map, interfaces, conflicting facts",
+      "tools": "Read, Grep, Glob",
+      "status": "Trial run 2026-12-26"
+    },
+    {
+      "name": "frc-calc-verifier",
+      "reviews": "Recomputes calculations with frc_calcs",
+      "tools": "Read, Grep, Glob, Bash (python only)",
+      "status": "Trial run 2026-12-26"
+    },
+    {
+      "name": "frc-readiness-auditor",
+      "reviews": "Safety, FMEA, batteries, spares, checklists before inspection and events",
+      "tools": "Read, Grep, Glob",
+      "status": "Trial run 2026-12-26"
+    },
+    {
+      "name": "frc-performance-analyst",
+      "reviews": "Scouting, match, log and test data into ranked improvements",
+      "tools": "Read, Grep, Glob, Bash (python only)",
+      "status": "Trial run 2026-12-26"
+    },
+    {
+      "name": "frc-docs-auditor",
+      "reviews": "Sources, evidence labels, untested claims, stale facts, links, secrets",
+      "tools": "Read, Grep, Glob, Bash (checkers only)",
+      "status": "Trial run 2026-12-26"
+    }
+  ],
+  "routing": [
+    {
+      "request": "Design a high-performance swerve drivetrain.",
+      "primary": "frc-mechanism-design",
+      "also": [
+        "frc-engineering-calcs",
+        "frc-robot-architecture"
+      ],
+      "agents": [
+        "frc-calc-verifier",
+        "frc-design-reviewer"
+      ],
+      "note": "Kraken X60/X44 on SDS MK5i; budgets from architecture"
+    },
+    {
+      "request": "Create a CAD-ready intake mechanism.",
+      "primary": "frc-cad",
+      "also": [
+        "frc-mechanism-design",
+        "frc-engineering-calcs",
+        "frc-manufacturing"
+      ],
+      "agents": [
+        "frc-design-reviewer"
+      ],
+      "note": "Parameter table first; game-piece size waits for the manual"
+    },
+    {
+      "request": "Calculate the optimal gear ratio for this elevator.",
+      "primary": "frc-engineering-calcs",
+      "also": [
+        "frc-mechanism-design"
+      ],
+      "agents": [
+        "frc-calc-verifier"
+      ],
+      "note": "simulate_linear and sweep_ratio; FOC and trapezoidal cases"
+    },
+    {
+      "request": "Develop an autonomous scoring routine.",
+      "primary": "frc-java",
+      "also": [
+        "frc-game-strategy"
+      ],
+      "agents": [
+        "frc-code-reviewer",
+        "frc-rules-checker"
+      ],
+      "note": "Choreo paths; PATH_FOLLOWING_VERIFIED stays false until tested; scoring after Kickoff"
+    },
+    {
+      "request": "Analyze our robot logs and identify performance problems.",
+      "primary": "frc-java",
+      "also": [
+        "frc-test-and-reliability"
+      ],
+      "agents": [
+        "frc-performance-analyst"
+      ],
+      "note": "frc-java log-analysis reference; .hoot logs need exporting first"
+    },
+    {
+      "request": "Evaluate our robot against the BIOCORE scoring objectives.",
+      "primary": "frc-game-strategy",
+      "also": [
+        "frc-robot-architecture",
+        "frc-scouting-analytics"
+      ],
+      "agents": [
+        "frc-rules-checker",
+        "frc-performance-analyst"
+      ],
+      "note": "Needs the stored manual (Kickoff 2027-01-09)"
+    },
+    {
+      "request": "Generate a manufacturing-ready bill of materials.",
+      "primary": "frc-team-operations",
+      "also": [
+        "frc-cad",
+        "frc-manufacturing"
+      ],
+      "agents": [
+        "frc-design-reviewer"
+      ],
+      "note": "BOM from Onshape structure; xlsx skill for the spreadsheet"
+    },
+    {
+      "request": "Recommend the highest-value robot improvement before our next competition.",
+      "primary": "frc-robot-architecture",
+      "also": [
+        "frc-test-and-reliability",
+        "frc-scouting-analytics"
+      ],
+      "agents": [
+        "frc-performance-analyst",
+        "frc-readiness-auditor"
+      ],
+      "note": "Decision matrix with measured data; one change request at a time"
+    },
+    {
+      "request": "Is the robot ready for the event?",
+      "primary": "frc-test-and-reliability",
+      "also": [
+        "frc-team-operations",
+        "frc-electrical",
+        "frc-java"
+      ],
+      "agents": [
+        "frc-readiness-auditor",
+        "frc-rules-checker"
+      ],
+      "note": "readiness.md; code release checklist"
+    },
+    {
+      "request": "Will the robot tip with the elevator up?",
+      "primary": "frc-engineering-calcs",
+      "also": [
+        "frc-robot-architecture"
+      ],
+      "agents": [
+        "frc-calc-verifier"
+      ],
+      "note": "static_tip_angle_rad and tip_acceleration_mps2 with CG from CAD"
+    },
+    {
+      "request": "How should we wire the PDP 2.0 and CAN bus?",
+      "primary": "frc-electrical",
+      "also": [
+        "frc-engineering-calcs"
+      ],
+      "agents": [
+        "frc-integration-auditor"
+      ],
+      "note": "Power map template; breaker sizes from the manual"
+    },
+    {
+      "request": "Build our pick list for alliance selection.",
+      "primary": "frc-scouting-analytics",
+      "also": [
+        "frc-game-strategy"
+      ],
+      "agents": [
+        "frc-performance-analyst"
+      ],
+      "note": "check_quality before ranking"
+    }
+  ],
+  "maintenance": [
+    "Edit docs/engineering/skills-index.json, then run python -I .claude/skills/frc-team-operations/scripts/build_index.py to regenerate MASTER-INDEX.md. Never edit MASTER-INDEX.md by hand.",
+    "CI (engineering-checks) fails if the index is stale, a skill or agent is missing, a path doesn't exist, or a PASS claim has no test-log row.",
+    "After any skill change: run its script tests and update its verification entry. Trigger evals: Phase 9.",
+    "Re-verify sources at Kickoff, each Team Update and each vendor release (sources.md)."
+  ],
+  "not_built": [
+    {
+      "item": "Teaching (G18–G19)",
+      "decision": "No separate skill: Mentor mode in CLAUDE.md and the Student development standard in quality-standards.md"
+    },
+    {
+      "item": "Advanced research (H01–H04, H08–H10, H12, H14–H15)",
+      "decision": "Deferred until there is a competitive-benefit case"
+    },
+    {
+      "item": "Not our stack: C++ (B03), RobotPy (B04), Limelight (B22), AdvantageKit (B32), REV (B40), PathPlanner (B13)",
+      "decision": "Not needed; verify against the pinned stack before adopting"
+    }
+  ]
+}

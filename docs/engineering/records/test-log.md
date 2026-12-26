@@ -20,3 +20,5 @@ rows here too, with the robot code commit and who ran them.
 | 2026-12-26 | Workflow tracker (blank season) | `python -I .claude/skills/frc-robot-architecture/scripts/check_workflow.py` | PASS: 0/13 done, 0 problems | Claude |
 | 2026-12-26 | Path check of workflow doc and templates | inline script over backticked paths | PASS (measured-data.md intentionally created on first measurement) | Claude |
 | 2026-12-26 | engineering-checks CI commands, run locally (Python 3.14) | 7 skill test suites + check_citations + check_sources + check_workflow | PASS (all) | Claude |
+| 2026-12-26 | Index builder tests | `python -I .claude/skills/frc-team-operations/scripts/test_build_index.py` | PASS 5/5 | Claude |
+| 2026-12-26 | Master index generated and checked (11 skills, 8 agents, 12 routes) | `python -I .claude/skills/frc-team-operations/scripts/build_index.py --check` | PASS, 0 problems | Claude |
